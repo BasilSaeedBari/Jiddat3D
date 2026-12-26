@@ -112,7 +112,13 @@
 				<div class="rounded-card p-6 bg-white border border-line space-y-2.5 text-sm">
 					<h3 class="font-serif font-bold text-lg text-plum">How the estimate works</h3>
 					<p class="text-xs text-ink-body leading-relaxed">
-						We calculate estimates using our open-source <strong>LayerInvoice</strong> formula: filament weight, machine time (Rs 250/hr), electricity and prep, and a 5% failure buffer.
+						The tool uses our open-source <strong>LayerInvoice</strong> formula with default settings: filament (1.5&times; weight buffer) + machine time (1.5&times; time buffer at Rs 250/hr) + Rs 50 prep + Rs 30/hr electricity, then adds a 5% failure buffer and 25% margin. Totals round to the nearest Rs 10 (minimum order Rs 150). Admin settings can adjust these rates.
+					</p>
+					<p class="text-xs text-ink-body leading-relaxed">
+						<strong>Size check:</strong> If a model is larger than <strong>200 &times; 200 &times; 200 mm</strong>, you&rsquo;ll see a warning so we can talk about splitting or printing options on WhatsApp.
+					</p>
+					<p class="text-xs font-bold text-plum">
+						This price is an estimate &mdash; we always confirm the final price on WhatsApp before printing.
 					</p>
 				</div>
 
@@ -151,7 +157,7 @@
 						<div class="max-w-md mx-auto space-y-2">
 							<h2 class="font-serif font-bold text-2xl text-plum">Your quote will show up here</h2>
 							<p class="text-sm text-ink-body leading-relaxed">
-								Pick a <strong>.3MF</strong>, <strong>.OBJ</strong>, or <strong>.STL</strong> file on the left to see dimensions, estimated print time, filament weight, and rupee total.
+								Pick a <strong>.3MF</strong>, <strong>.OBJ</strong>, or <strong>.STL</strong> file in the upload box to see dimensions, estimated print time, filament weight, and an estimated price (confirmed on WhatsApp).
 							</p>
 						</div>
 						<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg mx-auto pt-2 text-xs text-plum">

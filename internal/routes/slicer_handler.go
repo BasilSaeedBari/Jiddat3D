@@ -366,13 +366,13 @@ func renderQuoteResultHTML(res slicer.SlicedQuoteResult, rawMesh slicer.MeshStat
 	}
 
 	buildVolBanner := ""
-	if res.ExceedsBuildVolume {
+	if res.ExceedsBuildVolume || res.Mesh.SizeX > 200 || res.Mesh.SizeY > 200 || res.Mesh.SizeZ > 200 {
 		buildVolBanner = fmt.Sprintf(`
-			<div class="mt-4 p-3.5 rounded-xl bg-pink/35 border border-pink text-xs text-plum flex items-start gap-2.5">
-				<span class="font-bold shrink-0">Size note</span>
-				<p class="leading-relaxed">This part exceeds the standard <strong>%s</strong> envelope (%.0f &times; %.0f &times; %.0f mm). Message us on WhatsApp to talk about splitting the model or printing options.</p>
+			<div class="mt-4 p-3.5 rounded-xl bg-pink/40 border border-pink text-xs text-plum flex items-start gap-2.5">
+				<span class="font-bold shrink-0">Size warning</span>
+				<p class="leading-relaxed">This model (<strong>%.1f &times; %.1f &times; %.1f mm</strong>) is larger than <strong>200 &times; 200 &times; 200 mm</strong>. Message us on WhatsApp and we can talk about splitting the model or printing options.</p>
 			</div>
-		`, template.HTMLEscapeString(preset.PrinterModel), preset.BuildXMm, preset.BuildYMm, preset.BuildZMm)
+		`, res.Mesh.SizeX, res.Mesh.SizeY, res.Mesh.SizeZ)
 	}
 
 	// Build Filament Radio Options HTML
@@ -572,33 +572,42 @@ func renderQuoteResultHTML(res slicer.SlicedQuoteResult, rawMesh slicer.MeshStat
 				</div>
 			</div>
 
-			<!-- Price Breakdown -->
+			<!-- Price Breakdown (matches calculator.go) -->
 			<div class="border-t border-line pt-5 space-y-2.5">
 				<div class="flex items-center justify-between text-xs text-ink-body">
-					<span>Filament (%.1fg @ Rs %d/g)</span>
+					<span>Filament (%.1fg incl. buffer @ Rs %d/g)</span>
 					<span class="tabular-nums font-semibold">Rs %d</span>
 				</div>
 				<div class="flex items-center justify-between text-xs text-ink-body">
-					<span>Machine time (%.1f hrs @ Rs %d/hr)</span>
+					<span>Machine time (%.1f hrs incl. buffer @ Rs %d/hr)</span>
 					<span class="tabular-nums font-semibold">Rs %d</span>
 				</div>
 				<div class="flex items-center justify-between text-xs text-ink-body">
-					<span>Electricity &amp; prep</span>
+					<span>Bench prep</span>
 					<span class="tabular-nums font-semibold">Rs %d</span>
 				</div>
 				<div class="flex items-center justify-between text-xs text-ink-body">
-					<span>Quality &amp; risk buffer (%d%%)</span>
+					<span>Electricity (%.1f hrs @ Rs %d/hr)</span>
+					<span class="tabular-nums font-semibold">Rs %d</span>
+				</div>
+				<div class="flex items-center justify-between text-xs text-ink-body">
+					<span>Failure allowance (%d%%)</span>
+					<span class="tabular-nums font-semibold">Rs %d</span>
+				</div>
+				<div class="flex items-center justify-between text-xs text-ink-body">
+					<span>Margin (%d%%)</span>
 					<span class="tabular-nums font-semibold">Rs %d</span>
 				</div>
 
-				<div class="p-5 rounded-xl bg-lavender/45 flex items-center justify-between mt-3">
+				<div class="p-5 rounded-xl bg-lavender/45 flex items-center justify-between mt-3 gap-4">
 					<div>
 						<span class="text-xs font-bold text-plum/80 block">Estimated total</span>
 						<span class="text-3xl font-serif font-bold text-plum tabular-nums">Rs %d</span>
+						<span class="text-[11px] text-plum/80 block mt-0.5">Rounded to nearest Rs 10 (min Rs 150)</span>
 					</div>
-					<div class="text-right text-xs text-plum">
-						<span class="font-bold block">Prepaid estimate</span>
-						<span>Karachi workshop</span>
+					<div class="text-right text-xs text-plum shrink-0">
+						<span class="font-bold block">Estimate only</span>
+						<span>Confirmed on WhatsApp</span>
 					</div>
 				</div>
 
@@ -608,7 +617,7 @@ func renderQuoteResultHTML(res slicer.SlicedQuoteResult, rawMesh slicer.MeshStat
 						<span>Confirm this quote on WhatsApp</span>
 					</a>
 					<p class="text-xs text-center text-ink-muted mt-2">
-						Your estimate is prefilled &mdash; attach your 3D file in the chat to confirm with us.
+						This price is an estimate that we confirm on WhatsApp before printing.
 					</p>
 				</div>
 			</div>
@@ -660,8 +669,10 @@ func renderQuoteResultHTML(res slicer.SlicedQuoteResult, rawMesh slicer.MeshStat
 
 		res.BufferedGrams, res.Filament.PricePerGram, res.RawFilamentCost,
 		res.BufferedHours, res.Config.MachineHourlyRate, res.MachineTimeCost,
-		res.LaborCost+res.ElectricityCost,
+		res.LaborCost,
+		res.BufferedHours, res.Config.ElectricityHourly, res.ElectricityCost,
 		res.Config.FailureRatePct, res.FailureAllowance,
+		res.Config.ProfitMultiplierPct, res.ProfitMarkup,
 
 		res.FinalPrice,
 		waURL,
