@@ -1,6 +1,5 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: 'class',
   content: [
     "./ui/templates/**/*.html",
     "./ui/static/js/**/*.js",
@@ -9,114 +8,67 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        // Charcoal Dark Palette
-        workshop: {
-          bg: '#131217',
-          surface: '#1B1921',
-          card: '#23202B',
-          hover: '#2C2836',
-          border: '#343040',
-          subtle: '#17151C',
+        ivory: {
+          DEFAULT: '#FBF7F0',
+          deep: '#F3ECE0',
         },
-        // Warm Stone-Ash Light Palette (pairs cleanly with Dusty Purple & Charcoal)
-        parchment: {
-          bg: '#F1EEEA',
-          surface: '#FAF8F5',
-          card: '#FAF8F5',
-          hover: '#E6E1DB',
-          border: '#D1C9C0',
-          subtle: '#E8E3DC',
-          ink: '#17151C',
-          muted: '#5A5363',
-        },
-        // Dusty Purple (Brand Structural Accent)
         plum: {
-          DEFAULT: '#5A4769',
-          deep: '#3E314A',
-          dark: '#2D2436',
-          light: '#8F7CA0',
-          mist: '#EAE3F0',
+          DEFAULT: '#3B2350',
+          soft: '#553B6B',
+          muted: '#614F70',
+          dark: '#2D1A3D',
+          mist: '#EDE5F5',
         },
-        // Burnished Gold (Primary Focal Accent — replaces orange across all templates)
-        filament: {
-          DEFAULT: '#D4A843',
-          hover: '#E5BC5E',
-          dark: '#9A7218',
-          light: '#E8C97A',
+        purple: {
+          DEFAULT: '#6B3FA0',
+          hover: '#573184',
         },
-        primary: {
-          DEFAULT: '#D4A843',
-          light: '#E5BC5E',
-          dark: '#9A7218',
+        lavender: '#B9A7E6',
+        lilac: '#D9C2E9',
+        sage: {
+          DEFAULT: '#A8BFA0',
+          soft: '#DCE7D8',
         },
-        // Dusty Purple mapped onto secondary accent slots for site-wide coherence
-        teal: {
-          DEFAULT: '#8F7CA0',
-          light: '#A896B8',
-          dark: '#5A4769',
-        },
-        // Restrained WhatsApp Action Green
+        sky: '#BFDDF0',
+        pink: '#F2C4D6',
+        gold: '#C9A24B', // decoration only
         whatsapp: {
-          DEFAULT: '#1D8F4B',
-          dark: '#156E38',
-          hover: '#22A356',
+          DEFAULT: '#2F6B4F',
+          hover: '#24553E',
+          dark: '#1F4935',
         },
-        // Supporting Tokens (all aligned to Gold / Dusty Purple / Charcoal)
-        accent: {
-          gold: '#D4A843',
-          teal: '#8F7CA0',
-          terracotta: '#9A7218',
-          green: '#2A8F56',
-          blue: '#5A4769',
-        },
-        // Canvas & Surface
-        bg: {
-          DEFAULT: '#131217',
-          subtle: '#1B1921',
-          card: '#23202B',
-        },
-        // Typography Colors
         ink: {
-          DEFAULT: '#F2EFE9',
-          muted: '#A39DAE',
-          dim: '#756F80',
-          dark: '#17151C',
+          DEFAULT: '#3B2350',
+          body: '#43334F',
+          muted: '#635470',
+          dim: '#766782',
         },
-        border: {
-          DEFAULT: '#343040',
-          subtle: '#25222E',
-          bright: '#4A435A',
-          light: '#D1C9C0',
+        line: {
+          DEFAULT: '#E2D8CE',
+          strong: '#CBBDC9',
         },
       },
       fontFamily: {
-        sans: ['Figtree', 'system-ui', 'sans-serif'],
-        display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
-        editorial: ['"Instrument Serif"', 'Georgia', 'serif'],
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-        calligraphic: ['"Instrument Serif"', 'Georgia', 'serif'],
-        numeral: ['"Martian Mono"', 'monospace'],
-        mono: ['"Martian Mono"', 'monospace'],
+        sans: ['Nunito', 'system-ui', '-apple-system', 'sans-serif'],
+        serif: ['Fraunces', 'Georgia', 'serif'],
+        display: ['Fraunces', 'Georgia', 'serif'],
         urdu: ['"Noto Nastaliq Urdu"', 'serif'],
       },
       borderRadius: {
-        'nouveau': '10px',
-        'nouveau-sm': '6px',
-        'nouveau-lg': '14px',
-        'nouveau-arch': '10px',
-        'none': '0px',
+        card: '18px',
+        block: '22px',
+        pill: '9999px',
       },
       boxShadow: {
-        'card': '0 10px 30px -12px rgba(0, 0, 0, 0.5)',
-        'card-hover': '0 16px 36px -14px rgba(0, 0, 0, 0.6)',
-        'card-light': '0 8px 24px -12px rgba(23, 21, 28, 0.10)',
-        'card-light-hover': '0 14px 32px -12px rgba(23, 21, 28, 0.16)',
+        photo: '0 10px 28px -14px rgba(59, 35, 80, 0.20)',
+        'photo-hover': '0 18px 36px -14px rgba(59, 35, 80, 0.26)',
+        soft: '0 8px 24px -16px rgba(59, 35, 80, 0.16)',
       },
       fontSize: {
-        'hero': 'clamp(2.6rem, 5.4vw + 0.8rem, 4.85rem)',
-        'h1': 'clamp(2.1rem, 3.4vw + 0.8rem, 3.35rem)',
-        'h2': 'clamp(1.75rem, 2.4vw + 0.8rem, 2.65rem)',
-        'h3': 'clamp(1.25rem, 1.1vw + 0.8rem, 1.55rem)',
+        hero: 'clamp(2.85rem, 5.8vw + 0.6rem, 4.75rem)',
+        h1: 'clamp(2.2rem, 3.6vw + 0.6rem, 3.4rem)',
+        h2: 'clamp(1.85rem, 2.5vw + 0.6rem, 2.65rem)',
+        h3: 'clamp(1.25rem, 1.1vw + 0.75rem, 1.55rem)',
       },
     },
   },

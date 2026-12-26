@@ -1,145 +1,80 @@
 {{ define "content" }}
-<div class="py-16 bg-parchment-bg dark:bg-[#0C0E11] text-parchment-ink dark:text-[#F4F1EA] min-h-screen transition-colors">
-	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-		
-		<!-- Breadcrumbs -->
-		<nav class="flex items-center gap-2 text-xs text-[#635D54] dark:text-[#9DA3AF] font-mono">
-			<a href="/" class="hover:text-filament">Home</a>
-			<span>/</span>
-			<span class="text-parchment-ink dark:text-white font-semibold">About Jiddat3D</span>
+<div class="bg-ivory py-12 sm:py-16 min-h-screen">
+	<div class="max-w-4xl mx-auto px-5 sm:px-8 space-y-12">
+
+		<!-- Breadcrumb -->
+		<nav class="flex items-center gap-2 text-xs font-semibold text-ink-muted" aria-label="Breadcrumb">
+			<a href="/" class="hover:text-purple">Home</a>
+			<span aria-hidden="true">/</span>
+			<span class="text-plum">About</span>
 		</nav>
 
 		<!-- Heading -->
-		<div class="border-b border-[#E2D7C7] dark:border-[#28303F] pb-10">
-			<div class="inline-flex items-center gap-2 px-3 py-1 bg-filament/10 border border-filament/30 rounded-[14px_2px_14px_2px] text-filament font-mono text-xs uppercase tracking-wider mb-2">
-				<span>Our Story & Mission</span>
-			</div>
-			<h1 class="font-display text-4xl sm:text-5xl font-bold text-parchment-ink dark:text-white tracking-tight leading-tight mt-1">
-				We make things.<br>And we <span class="squiggle-underline">teach people to make them.</span>
+		<div class="space-y-4 border-b border-line pb-10">
+			<h1 class="font-serif text-h1 font-bold text-plum leading-[1.06]">
+				We make things &mdash; and teach people to make them.
 			</h1>
-			<p class="text-lg text-[#635D54] dark:text-[#9DA3AF] mt-4 leading-relaxed">
-				For too long, owning a 3D printer in Pakistan meant relying on generic imported catalogs, waiting <span class="font-numeral font-bold text-filament">6</span> weeks for proprietary replacement parts, and struggling without local support. Jiddat3D is an engineering innovation lab designed to pioneer sovereign digital manufacturing in Pakistan.
+			<p class="text-base sm:text-lg text-ink-body leading-relaxed">
+				Jiddat3D is a small 3D printing and hardware workshop in DHA Phase 1, Karachi. Instead of reselling locked imported machines, we build, calibrate, and support open-source hardware locally.
 			</p>
 		</div>
 
-		<!-- Manifesto Box with Art Nouveau border -->
-		<div class="nouveau-card p-8 bg-parchment-surface dark:bg-[#14181F] border-l-4 border-l-filament shadow-xl relative overflow-hidden">
-			<p class="text-base md:text-lg text-parchment-ink dark:text-[#F4F1EA] leading-relaxed italic font-light">
-				"We do not sell ready-made, turn-key imported printers from foreign distributors. We design, calibrate, and build our own specialized 3D printing hardware in Karachi. Jiddat means innovation — sovereign hardware, open-source architectures, and an engineering ecosystem built to empower Pakistani creators."
+		<!-- Founder Quote (from repo) -->
+		<blockquote class="rounded-block bg-lavender/40 p-7 sm:p-10 space-y-4">
+			<p class="font-serif italic text-xl sm:text-2xl text-plum leading-relaxed">
+				&ldquo;We do not sell ready-made, turn-key imported printers from foreign distributors. We design, calibrate, and build our own specialized 3D printing hardware in Karachi.&rdquo;
 			</p>
-			<span class="block mt-4 text-xs font-mono text-filament uppercase tracking-wider">— Basil Saeed Bari, Founder of Jiddat3D</span>
-		</div>
+			<footer class="text-sm font-bold text-plum">&mdash; Basil Saeed Bari, Founder of Jiddat3D</footer>
+		</blockquote>
 
-		<!-- Engineering Innovation Lab: Beyond 3D Printing -->
-		<div class="nouveau-card p-8 bg-gradient-to-br from-parchment-surface via-[#FAF5EC] to-parchment-surface dark:from-[#14181F] dark:via-[#1A202A] dark:to-[#14181F] border border-[#E5DEC9] dark:border-[#28303F] shadow-xl space-y-6">
-			<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E2D7C7] dark:border-[#28303F] pb-4">
-				<div>
-					<span class="text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 rounded-[4px] bg-filament/10 text-filament border border-filament/25 font-bold">Engineering Innovation Service</span>
-					<h2 class="font-display text-2xl font-bold text-parchment-ink dark:text-white mt-1">Our Hardware Horizon</h2>
-				</div>
-				<span class="text-xs font-mono text-[#635D54] dark:text-[#9DA3AF] self-start sm:self-auto">Karachi R&D Facility</span>
-			</div>
-			<p class="text-xs sm:text-sm text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">
-				3D printing is just our first manufacturing frontier. As an engineering innovation lab, Jiddat3D is actively developing hardware tools to make complete desktop fabrication accessible to Pakistani universities, research labs, and product designers:
+		<!-- Open Source Pledge -->
+		<section id="open-source" class="rounded-card bg-white border border-line p-7 sm:p-9 space-y-4 scroll-mt-24">
+			<h2 class="font-serif text-2xl sm:text-3xl font-bold text-plum">100% open-source hardware pledge</h2>
+			<p class="text-base text-ink-body leading-relaxed">
+				If Jiddat3D ever stopped operating tomorrow, your printer should never become a brick. Every configuration, firmware profile, wiring diagram, and printable part stays public, using standard off-the-shelf components you can source and repair anywhere in Pakistan.
 			</p>
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-				<div class="p-4 rounded-[12px_2px_12px_2px] bg-white/70 dark:bg-[#0C0E11]/60 border border-[#E5DEC9] dark:border-[#28303F]">
-					<div class="text-2xl mb-2">🖨️</div>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-sm mb-1">In-House FDM/FFM Printers</h3>
-					<p class="text-[11px] text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">Specialized, bench-assembled Cartesian & CoreXY machines engineered for Pakistan's thermal climate and 220V grid stability.</p>
-				</div>
-				<div class="p-4 rounded-[12px_2px_12px_2px] bg-white/70 dark:bg-[#0C0E11]/60 border border-[#E5DEC9] dark:border-[#28303F]">
-					<div class="text-2xl mb-2">⚡</div>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-sm mb-1">Rapid PCB Prototyping</h3>
-					<p class="text-[11px] text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">In active roadmap: Desktop milling and chemical-free circuit prototyping services so hardware developers don't wait weeks for overseas PCB boards.</p>
-				</div>
-				<div class="p-4 rounded-[12px_2px_12px_2px] bg-white/70 dark:bg-[#0C0E11]/60 border border-[#E5DEC9] dark:border-[#28303F]">
-					<div class="text-2xl mb-2">⚙️</div>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-sm mb-1">Desktop CNC Milling</h3>
-					<p class="text-[11px] text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">Under engineering development: Compact, high-rigidity CNC machines for precision milling of aluminum, brass, acetal, and composite carbon.</p>
-				</div>
-			</div>
-		</div>
+		</section>
 
-		<!-- Open Source Sovereignty Selling Point -->
-		<div class="nouveau-card p-8 bg-parchment-surface dark:bg-[#14181F] border-2 border-filament/30 shadow-xl relative overflow-hidden">
-			<div class="flex items-start gap-4">
-				<div class="w-12 h-12 rounded-[14px_4px_14px_4px] bg-filament/10 text-filament flex items-center justify-center text-2xl shrink-0">
-					🔓
+		<!-- Hardware Horizon -->
+		<section class="space-y-5">
+			<h2 class="font-serif text-2xl sm:text-3xl font-bold text-plum">What we&rsquo;re working on</h2>
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+				<div class="rounded-card bg-white border border-line p-6 space-y-2">
+					<span class="inline-block text-xs font-bold text-whatsapp bg-sage/45 px-2.5 py-0.5 rounded-full">Available</span>
+					<h3 class="font-serif font-bold text-xl text-plum">JXY2-300 printer</h3>
+					<p class="text-sm text-ink-body leading-relaxed">CoreXY Version 2 with sheet metal construction and a 300 &times; 300 &times; 300 mm build volume.</p>
 				</div>
-				<div class="space-y-3">
-					<div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-[8px_2px_8px_2px] bg-filament/10 text-filament text-[10px] font-mono uppercase font-bold tracking-wider">
-						Major Commitment
-					</div>
-					<h2 class="font-display text-2xl font-bold text-parchment-ink dark:text-white">
-						100% Open Source Architecture Guarantee
-					</h2>
-					<p class="text-xs sm:text-sm text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">
-						We believe you should own what you purchase. If tomorrow Jiddat3D ceases to exist, your machine will never become an obsolete brick. Every machine we engineer uses standard off-the-shelf components, open Marlin or Klipper firmware configurations, transparent wiring diagrams, and publicly available CAD slicer profiles.
-					</p>
-					<div class="flex flex-wrap items-center gap-4 text-xs font-mono text-filament font-semibold pt-1">
-						<span>✓ No proprietary lock-in</span>
-						<span>✓ Fully repairable anywhere in Pakistan</span>
-						<span>✓ Free firmware configs forever</span>
-					</div>
+				<div class="rounded-card bg-white border border-line p-6 space-y-2">
+					<span class="inline-block text-xs font-bold text-purple bg-plum-mist px-2.5 py-0.5 rounded-full">In development</span>
+					<h3 class="font-serif font-bold text-xl text-plum">Rapid PCB prototyping</h3>
+					<p class="text-sm text-ink-body leading-relaxed">Desktop milling and chemical-free circuit prototyping in active R&amp;D.</p>
+				</div>
+				<div class="rounded-card bg-white border border-line p-6 space-y-2">
+					<span class="inline-block text-xs font-bold text-purple bg-plum-mist px-2.5 py-0.5 rounded-full">In development</span>
+					<h3 class="font-serif font-bold text-xl text-plum">Desktop CNC milling</h3>
+					<p class="text-sm text-ink-body leading-relaxed">Compact rigid CNC machines for aluminum, brass, acetal, and composites.</p>
 				</div>
 			</div>
-		</div>
+			<p class="text-xs text-ink-muted">
+				Our in-house filament extrusion line and liquid UV resin (MSLA) printing are also <strong>in development</strong>.
+			</p>
+		</section>
 
-		<!-- 3 Core Values -->
-		<div>
-			<h2 class="font-display text-2xl font-bold text-parchment-ink dark:text-white mb-6">
-				Our Core <span class="squiggle-underline">Rules</span>
-			</h2>
-			<div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#635D54] dark:text-[#9DA3AF]">
-				<div class="nouveau-card p-6">
-					<span class="text-3xl mb-3 block">⚖️</span>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-base mb-1">Tell the Truth</h3>
-					<p class="leading-relaxed">If our entry machine fits your lab project better than a high-end CoreXY workstation, we will tell you straight. We never over-sell machine specifications.</p>
-				</div>
-				<div class="nouveau-card p-6">
-					<span class="text-3xl mb-3 block">🛠️</span>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-base mb-1">Be There After the Sale</h3>
-					<p class="leading-relaxed">A printer without spare parts is just a paperweight. We keep nozzles, build plates, belts, stepper drivers, and thermistors in stock in Karachi for immediate dispatch.</p>
-				</div>
-				<div class="nouveau-card p-6">
-					<span class="text-3xl mb-3 block">🎓</span>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-base mb-1">Teach, Don't Just Sell</h3>
-					<p class="leading-relaxed">We run hands-on workshops and train teachers because Pakistan needs creators, innovators, and hardware builders, not passive consumers.</p>
-				</div>
+		<!-- Core Rules -->
+		<section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+			<div class="rounded-card bg-sage/40 p-6 space-y-2">
+				<h3 class="font-serif font-bold text-xl text-plum">Tell the truth</h3>
+				<p class="text-sm text-plum leading-relaxed">We give honest feedback on whether a part or machine actually fits what you need.</p>
 			</div>
-		</div>
-
-		<!-- Commercial & Warranty Policies -->
-		<div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs text-[#635D54] dark:text-[#9DA3AF]">
-			<div class="nouveau-card p-6 border-l-4 border-l-[#17C3B2]">
-				<span class="text-2xl mb-2 block">🛡️</span>
-				<h3 class="font-display font-bold text-parchment-ink dark:text-white text-base mb-1">6-Month & STEAM Education Warranty</h3>
-				<p class="leading-relaxed">
-					All Jiddat-engineered machines carry our 6-Month Working Warranty covering factory manufacturing and assembly defects under transparent bench claim clauses. Partner STEAM schools and universities receive our Dedicated Institutional Education Warranty with teacher training.
-				</p>
+			<div class="rounded-card bg-sky/45 p-6 space-y-2">
+				<h3 class="font-serif font-bold text-xl text-plum">Be there after</h3>
+				<p class="text-sm text-plum leading-relaxed">We keep common spare parts stocked in Karachi so your printer keeps running.</p>
 			</div>
-			<div class="nouveau-card p-6 border-filament/40">
-				<span class="text-2xl mb-2 block">💳</span>
-				<h3 class="font-display font-bold text-parchment-ink dark:text-white text-base mb-1">Prepaid Engineering Builds Only</h3>
-				<p class="leading-relaxed">
-					Because each machine is custom-assembled, bench-calibrated, and print-tested in our Karachi lab before wooden crate packing, we do not operate cash on delivery (COD). All orders are prepaid via direct bank transfer (IBFT) or Raast with official NTN invoices.
-				</p>
+			<div class="rounded-card bg-pink/40 p-6 space-y-2">
+				<h3 class="font-serif font-bold text-xl text-plum">Teach, don&rsquo;t just sell</h3>
+				<p class="text-sm text-plum leading-relaxed">We run workshops and train teachers so more people can build and repair hardware locally.</p>
 			</div>
-		</div>
-
-		<!-- Location & Lab Visit -->
-		<div class="nouveau-card p-8 bg-parchment-surface dark:bg-[#14181F] flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-[#E5DEC9] dark:border-[#28303F]">
-			<div>
-				<h3 class="font-display font-bold text-parchment-ink dark:text-white text-xl">Visit Our Karachi Workshop</h3>
-				<p class="text-xs md:text-sm text-[#635D54] dark:text-[#9DA3AF] mt-1 leading-relaxed">
-					Located in DHA Phase 1, Karachi. Inspect our specialized machines in live operation or discuss your school innovation lab in person (appointment recommended).
-				</p>
-			</div>
-			<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20would%20like%20to%20schedule%20a%20visit%20to%20your%20Karachi%20lab." target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-xs py-3.5 px-6 whitespace-nowrap shadow-lg">
-				Schedule Lab Visit on WhatsApp
-			</a>
-		</div>
+		</section>
 
 	</div>
 </div>

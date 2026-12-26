@@ -1,40 +1,35 @@
 {{ define "content" }}
-<div class="py-16 bg-parchment-bg dark:bg-workshop-bg text-parchment-ink dark:text-ink min-h-screen transition-colors">
-	<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-		
-		<!-- Breadcrumbs -->
-		<nav class="flex items-center gap-2 text-xs text-parchment-muted dark:text-ink-muted font-mono">
-			<a href="/" class="hover:text-gold-focal">Home</a>
-			<span>/</span>
-			<a href="/printers" class="hover:text-gold-focal">Hardware & Services</a>
-			<span>/</span>
-			<span class="text-parchment-ink dark:text-ink font-semibold">Instant 3D Slicer & Quote</span>
+<div class="bg-ivory py-12 sm:py-16 min-h-screen">
+	<div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-10">
+
+		<!-- Breadcrumb -->
+		<nav class="flex items-center gap-2 text-xs font-semibold text-ink-muted" aria-label="Breadcrumb">
+			<a href="/" class="hover:text-purple">Home</a>
+			<span aria-hidden="true">/</span>
+			<a href="/print-service" class="hover:text-purple">Print Service</a>
+			<span aria-hidden="true">/</span>
+			<span class="text-plum">Instant Quote</span>
 		</nav>
 
 		<!-- Heading -->
-		<div class="border-b border-plum/30 dark:border-plum-light/25 pb-10">
-			<div class="inline-flex items-center gap-2 px-3 py-1 bg-plum-mist dark:bg-plum-dark/80 border border-plum/30 dark:border-plum-light/30 rounded-[4px] text-plum dark:text-plum-light font-mono text-xs uppercase tracking-wider mb-3">
-				<span>Server-Side Instant Fabrication Estimator</span>
-			</div>
-			<h1 class="font-display text-4xl sm:text-5xl font-extrabold text-parchment-ink dark:text-ink tracking-tight leading-tight mt-1">
-				Instant 3D Slicer &amp; <span class="font-editorial-italic font-normal text-gold-focal">Live Quotation</span>
+		<div class="max-w-3xl space-y-3 border-b border-line pb-8">
+			<h1 class="font-serif text-h1 font-bold text-plum leading-[1.08]">
+				Instant Quote
 			</h1>
-			<p class="text-base sm:text-lg text-parchment-muted dark:text-ink-muted mt-3 max-w-3xl leading-relaxed">
-				Upload your <span class="font-mono text-gold-focal font-bold">.3mf</span>, <span class="font-mono text-gold-focal font-bold">.obj</span>, or <span class="font-mono text-gold-focal font-bold">.stl</span> file. Our server slices the toolpath in real-time, applies calibrated production profiles, and calculates an immediate rupee price with zero guesswork.
+			<p class="text-base sm:text-lg text-ink-body leading-relaxed">
+				Upload a <strong>.3MF</strong>, <strong>.OBJ</strong>, or <strong>.STL</strong> file. Our server measures the mesh and estimates print time, filament, and cost right away.
 			</p>
 		</div>
 
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-			
-			<!-- Left Column: Preemptive Upload & Dropzone Area -->
+
+			<!-- Left: Upload Form -->
 			<div class="lg:col-span-5 space-y-6">
-				
-				<!-- Drag & Drop Reactive HTMX Form -->
-				<form id="slicer-upload-form" 
-					hx-post="/api/instant-slice" 
-					hx-encoding="multipart/form-data" 
-					hx-target="#quote-result" 
-					hx-indicator="#slicing-indicator" 
+				<form id="slicer-upload-form"
+					hx-post="/api/instant-slice"
+					hx-encoding="multipart/form-data"
+					hx-target="#quote-result"
+					hx-indicator="#slicing-indicator"
 					x-data="{
 						isDragging: false,
 						fileName: '',
@@ -46,10 +41,10 @@
 							this.errorMsg = '';
 							if (file.size > this.maxBytes) {
 								this.status = 'error';
-								this.errorMsg = 'File is ' + (file.size / (1024 * 1024)).toFixed(1) + ' MB (max 100MB)';
+								this.errorMsg = 'File is ' + (file.size / (1024 * 1024)).toFixed(1) + ' MB (max 100 MB)';
 								const target = document.getElementById('quote-result');
 								if (target) {
-									target.innerHTML = '<div class=\'nouveau-card p-6 bg-red-500/10 border border-red-500/40 text-red-600 dark:text-red-400 space-y-2\'><div class=\'font-display font-bold text-sm\'>File Too Large</div><p class=\'text-xs leading-relaxed\'>' + this.errorMsg + '. Please decimate the mesh or send it directly on WhatsApp.</p></div>';
+									target.innerHTML = '<div class=\'rounded-card p-6 bg-red-50 border border-red-200 text-red-900 space-y-2\'><div class=\'font-serif font-bold text-lg\'>File too large</div><p class=\'text-sm leading-relaxed\'>' + this.errorMsg + '. Please simplify the mesh or send it directly on WhatsApp.</p></div>';
 								}
 								return;
 							}
@@ -58,147 +53,118 @@
 						}
 					}"
 					@htmx:before-request="status = 'slicing'; errorMsg = ''"
-					@htmx:before-swap.window="if ($event.detail.target && $event.detail.target.id === 'quote-result' && $event.detail.xhr.status >= 400) { $event.detail.shouldSwap = true; $event.detail.isError = false; if ($event.detail.xhr.status === 413 && !$event.detail.serverResponse.includes('nouveau-card')) { $event.detail.serverResponse = '<div class=\'nouveau-card p-6 bg-red-500/10 border border-red-500/40 text-red-600 dark:text-red-400 space-y-2\'><div class=\'font-display font-bold text-sm\'>File Too Large</div><p class=\'text-xs leading-relaxed\'>Maximum supported upload is 100MB.</p></div>'; } }"
-					@htmx:after-request="if ($event.detail.xhr && $event.detail.xhr.status >= 400) { status = 'error'; errorMsg = ($event.detail.xhr.status === 413 ? 'Too large (max 100MB)' : 'Upload failed'); } else { status = $event.detail.successful ? 'done' : 'error'; }"
+					@htmx:before-swap.window="if ($event.detail.target && $event.detail.target.id === 'quote-result' && $event.detail.xhr.status >= 400) { $event.detail.shouldSwap = true; $event.detail.isError = false; if ($event.detail.xhr.status === 413 && !$event.detail.serverResponse.includes('rounded-card')) { $event.detail.serverResponse = '<div class=\'rounded-card p-6 bg-red-50 border border-red-200 text-red-900 space-y-2\'><div class=\'font-serif font-bold text-lg\'>File too large</div><p class=\'text-sm leading-relaxed\'>Maximum supported upload is 100 MB.</p></div>'; } }"
+					@htmx:after-request="if ($event.detail.xhr && $event.detail.xhr.status >= 400) { status = 'error'; errorMsg = ($event.detail.xhr.status === 413 ? 'Too large (max 100 MB)' : 'Upload failed'); } else { status = $event.detail.successful ? 'done' : 'error'; }"
 					@htmx:send-error="status = 'error'; errorMsg = 'Network error'"
-					class="nouveau-card p-6 bg-parchment-surface dark:bg-workshop-surface border-2 transition-all space-y-4 shadow-xl"
-					:class="isDragging ? 'border-filament bg-filament/[0.04]' : 'border-parchment-border dark:border-workshop-border'">
-					
-					<div class="flex items-center justify-between border-b border-parchment-border dark:border-workshop-border pb-3">
-						<span class="text-xs font-mono uppercase tracking-wider text-parchment-muted dark:text-ink-muted font-bold">Step 1: Upload Model</span>
-						<span class="text-[10px] font-mono text-gold-focal font-bold bg-filament/10 px-2 py-0.5 rounded">Auto-Slicing</span>
+					class="rounded-card p-6 bg-white border border-line shadow-soft space-y-4 transition-colors"
+					:class="isDragging ? 'border-purple bg-plum-mist/40' : ''">
+
+					<div class="flex items-center justify-between border-b border-line pb-3 text-xs">
+						<span class="font-bold text-plum">Upload 3D model</span>
+						<span class="text-purple font-semibold">Auto-calculates</span>
 					</div>
 
-					<!-- Interactive Drop Target -->
-					<div 
+					<div
 						role="button"
 						tabindex="0"
 						aria-label="Upload 3D model (.3mf, .obj, or .stl)"
-						@dragover.prevent="isDragging = true" 
-						@dragleave.prevent="isDragging = false" 
+						@dragover.prevent="isDragging = true"
+						@dragleave.prevent="isDragging = false"
 						@drop.prevent="isDragging = false; if ($event.dataTransfer.files.length) { $refs.fileInput.files = $event.dataTransfer.files; submitFile($event.dataTransfer.files[0]); }"
 						@keydown.enter.prevent="$refs.fileInput.click()"
 						@keydown.space.prevent="$refs.fileInput.click()"
-						class="border-2 border-dashed rounded-[8px] p-8 text-center transition-all cursor-pointer hover:border-filament hover:bg-parchment-hover/40 dark:hover:bg-workshop-hover/40"
-						:class="isDragging ? 'border-filament bg-filament/10' : 'border-plum/35 dark:border-plum-light/30'"
-						@click="$refs.fileInput.click()">
-						
-						<input type="file" 
-							name="model" 
-							x-ref="fileInput" 
-							accept=".3mf,.obj,.stl" 
-							class="hidden" 
+						@click="$refs.fileInput.click()"
+						class="border-2 border-dashed rounded-2xl p-8 text-center transition-colors cursor-pointer hover:border-purple hover:bg-ivory"
+						:class="isDragging ? 'border-purple bg-plum-mist/50' : 'border-line-strong'">
+
+						<input type="file"
+							name="model"
+							x-ref="fileInput"
+							accept=".3mf,.obj,.stl"
+							class="hidden"
 							@change="if ($refs.fileInput.files.length) { submitFile($refs.fileInput.files[0]); }">
 
-						<div class="w-12 h-12 mx-auto rounded-[6px] bg-plum-mist dark:bg-plum-dark/80 border border-plum/30 dark:border-plum-light/30 text-gold-focal flex items-center justify-center mb-3">
-							<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
+						<div class="w-12 h-12 mx-auto rounded-full bg-sky/60 text-plum flex items-center justify-center mb-3">
+							<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
 						</div>
 
-						<h3 class="font-display font-bold text-parchment-ink dark:text-ink text-base">
-							Drop your 3D model here
-						</h3>
-						<p class="text-xs text-parchment-muted dark:text-ink-muted mt-1 leading-relaxed">
-							Or click to browse from your device.<br>
-							Supports <strong class="text-gold-focal font-mono">.3MF</strong>, <strong class="text-gold-focal font-mono">.OBJ</strong>, or <strong class="text-gold-focal font-mono">.STL</strong>
+						<h2 class="font-serif font-bold text-lg text-plum">Drop your file here</h2>
+						<p class="text-xs text-ink-body mt-1 leading-relaxed">
+							Or click to choose from your device.<br>
+							Supports <strong>.3MF</strong>, <strong>.OBJ</strong>, or <strong>.STL</strong> (max 100 MB).
 						</p>
-
-						<div class="mt-4 pt-3 border-t border-parchment-border dark:border-workshop-border flex items-center justify-center gap-3 text-[10px] font-mono text-parchment-muted dark:text-ink-dim">
-							<span>Max: 100MB</span>
-							<span>&bull;</span>
-							<span>Instant Server Compute</span>
-						</div>
 					</div>
 
-					<!-- Selected File Indicator (tracks live HTMX request state) -->
-					<div x-show="fileName" x-cloak class="p-2.5 rounded-[6px] bg-parchment-bg dark:bg-workshop-bg border border-filament/40 flex items-center justify-between gap-2 text-xs font-mono">
-						<span class="text-parchment-ink dark:text-ink truncate max-w-[200px]" x-text="fileName"></span>
-						<span x-show="status === 'slicing'" class="text-[10px] text-gold-focal font-bold">Uploading &amp; Slicing...</span>
-						<span x-show="status === 'done'" class="text-[10px] text-[#3DDC84] font-bold">✓ Sliced</span>
-						<span x-show="status === 'error'" class="text-[10px] text-red-500 dark:text-red-400 font-bold" x-text="errorMsg || 'Error — try another file'"></span>
+					<!-- Selected File Status -->
+					<div x-show="fileName" x-cloak class="p-3 rounded-xl bg-ivory border border-line flex items-center justify-between gap-2 text-xs">
+						<span class="font-semibold text-plum truncate max-w-[180px]" x-text="fileName"></span>
+						<span x-show="status === 'slicing'" class="text-purple font-bold">Calculating...</span>
+						<span x-show="status === 'done'" class="text-whatsapp font-bold">Ready</span>
+						<span x-show="status === 'error'" class="text-red-700 font-bold" x-text="errorMsg || 'Try another file'"></span>
 					</div>
 
-					<p class="text-[11px] text-parchment-muted dark:text-ink-muted leading-relaxed italic">
-						* Preemptive execution: your geometry is analyzed and sliced on our Karachi server immediately upon file selection. You don't need to press start.
+					<p class="text-xs text-ink-muted leading-relaxed">
+						Your file is analyzed automatically as soon as you pick it &mdash; no extra button to press.
 					</p>
 				</form>
 
-				<!-- Engine Architecture Card -->
-				<div class="nouveau-card p-6 bg-parchment-surface dark:bg-workshop-surface border border-parchment-border dark:border-workshop-border shadow-md space-y-3">
-					<h3 class="font-display font-bold text-sm text-parchment-ink dark:text-ink">The LayerInvoice Standard</h3>
-					<p class="text-xs text-parchment-muted dark:text-ink-muted leading-relaxed">
-						We calculate print quotes using our open-source <strong>LayerInvoice</strong> pricing engine. Pricing combines raw filament mass, machine hourly rate (<span class="font-numeral">Rs 250/hr</span>), lab electricity, and a <span class="font-numeral">5%</span> failure safety margin.
+				<!-- Pricing note -->
+				<div class="rounded-card p-6 bg-white border border-line space-y-2.5 text-sm">
+					<h3 class="font-serif font-bold text-lg text-plum">How the estimate works</h3>
+					<p class="text-xs text-ink-body leading-relaxed">
+						We calculate estimates using our open-source <strong>LayerInvoice</strong> formula: filament weight, machine time (Rs 250/hr), electricity and prep, and a 5% failure buffer.
 					</p>
-					<div class="pt-2 border-t border-parchment-border dark:border-workshop-border flex items-center justify-end text-xs font-mono text-gold-focal">
-						<a href="/support#warranty" class="hover:underline">View Warranty &rarr;</a>
-					</div>
 				</div>
 
-				<!-- WhatsApp Assistance Callout -->
-				<div class="p-4 rounded-[8px] bg-[#25D366]/10 border border-[#25D366]/30 text-xs text-parchment-muted dark:text-ink-muted space-y-2">
-					<div class="flex items-center gap-2 text-[#169C49] dark:text-[#25D366] font-bold">
-						<span>Need custom tolerance advice?</span>
-					</div>
+				<!-- WhatsApp fallback -->
+				<div class="rounded-card p-5 bg-lavender/45 space-y-2.5 text-xs text-plum">
+					<div class="font-serif font-bold text-base">Only have a photo or sketch?</div>
 					<p class="leading-relaxed">
-						If your file is an assembly, architectural model, or requires embedded heat-set inserts, send it directly to our engineers on WhatsApp.
+						If you don&rsquo;t have a 3D file, or your model has multiple parts or inserts, send it directly to us on WhatsApp.
 					</p>
-					<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20have%20a%20complex%203D%20model%20to%20review%20before%20printing." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[#169C49] dark:text-[#25D366] font-mono font-bold hover:underline">
+					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27m%20reaching%20out%20from%20the%20Instant%20Quote%20page%20with%20a%20model%20or%20photo." target="_blank" rel="noopener noreferrer" class="font-bold text-whatsapp hover:underline inline-flex items-center gap-1">
 						<span>Chat on 0300-1318112</span> &rarr;
 					</a>
 				</div>
-
 			</div>
 
-			<!-- Right Column: Slicer Result & Calculation Workspace -->
+			<!-- Right: Quote Result Workspace -->
 			<div class="lg:col-span-7">
-				
-				<!-- Slicing Progress Spinner Indicator (Shown only during upload/slicing) -->
+
+				<!-- Loading Indicator -->
 				<div id="slicing-indicator" class="htmx-indicator mb-6">
-					<div class="nouveau-card p-8 bg-parchment-surface dark:bg-workshop-surface border-2 border-filament shadow-2xl text-center space-y-4">
-						<div class="w-12 h-12 mx-auto rounded-full border-4 border-filament/20 border-t-filament animate-spin"></div>
+					<div class="rounded-card p-10 bg-white border-2 border-purple/40 text-center space-y-4 shadow-soft">
+						<div class="w-11 h-11 mx-auto rounded-full border-4 border-lavender border-t-purple animate-spin"></div>
 						<div>
-							<h3 class="font-display font-bold text-lg text-parchment-ink dark:text-ink">Slicing 3D Geometry...</h3>
-							<p class="text-xs text-parchment-muted dark:text-ink-muted mt-1">Analyzing triangle facets, computing solid volume, and generating precision toolpaths.</p>
+							<h3 class="font-serif font-bold text-xl text-plum">Calculating your quote...</h3>
+							<p class="text-sm text-ink-muted mt-1">Reading geometry, measuring volume, and estimating print time.</p>
 						</div>
 					</div>
 				</div>
 
-				<!-- Quote Result Target -->
+				<!-- Target Container (Initial Empty State) -->
 				<div id="quote-result">
-					
-					<!-- Initial Empty State -->
-					<div class="nouveau-card p-10 sm:p-12 bg-parchment-surface dark:bg-workshop-surface border border-parchment-border dark:border-workshop-border text-center space-y-5 shadow-lg">
-						<div class="w-14 h-14 mx-auto rounded-[6px] bg-plum-mist dark:bg-plum-dark/80 border border-plum/30 dark:border-plum-light/30 text-gold-focal flex items-center justify-center">
-							<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>
+					<div class="rounded-card p-10 sm:p-12 bg-white border border-line text-center space-y-5 shadow-soft">
+						<div class="w-14 h-14 mx-auto rounded-full bg-lilac/45 text-plum flex items-center justify-center">
+							<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>
 						</div>
 						<div class="max-w-md mx-auto space-y-2">
-							<h3 class="font-display font-bold text-xl text-parchment-ink dark:text-ink">Your Instant Quote Will Appear Here</h3>
-							<p class="text-xs text-parchment-muted dark:text-ink-muted leading-relaxed">
-								Drop any <strong>.3MF</strong>, <strong>.OBJ</strong>, or <strong>.STL</strong> file in the box to the left. The moment it uploads, this area will immediately populate with exact dimensions, print hours, required filament mass, and an itemized rupee quote.
+							<h2 class="font-serif font-bold text-2xl text-plum">Your quote will show up here</h2>
+							<p class="text-sm text-ink-body leading-relaxed">
+								Pick a <strong>.3MF</strong>, <strong>.OBJ</strong>, or <strong>.STL</strong> file on the left to see dimensions, estimated print time, filament weight, and rupee total.
 							</p>
 						</div>
-
-						<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg mx-auto pt-4 text-xs font-mono text-parchment-muted dark:text-ink-muted">
-							<div class="p-3 rounded-[6px] bg-parchment-bg dark:bg-workshop-bg border border-plum/25 dark:border-plum-light/20">
-								<span class="block text-gold-focal font-bold">Cbot CN-1 &middot; V11</span>
-								<span class="text-[10px]">0.4mm &middot; 1500 mm/s&sup2;</span>
-							</div>
-							<div class="p-3 rounded-[6px] bg-parchment-bg dark:bg-workshop-bg border border-plum/25 dark:border-plum-light/20">
-								<span class="block text-plum dark:text-plum-light font-bold">White Basic PLA</span>
-								<span class="text-[10px]">12 mm&sup3;/s &middot; Rs 8/g</span>
-							</div>
-							<div class="p-3 rounded-[6px] bg-parchment-bg dark:bg-workshop-bg border border-plum/25 dark:border-plum-light/20">
-								<span class="block text-[#169C49] dark:text-[#3DDC84] font-bold">200&sup3; mm Bed</span>
-								<span class="text-[10px]">1-Click WhatsApp</span>
-							</div>
+						<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-lg mx-auto pt-2 text-xs text-plum">
+							<div class="p-3 rounded-xl bg-sky/35 font-semibold">0.4 mm nozzle preset</div>
+							<div class="p-3 rounded-xl bg-lilac/35 font-semibold">PLA, PETG &amp; TPU</div>
+							<div class="p-3 rounded-xl bg-sage/35 font-semibold">Prefilled WhatsApp link</div>
 						</div>
 					</div>
-
 				</div>
 
 			</div>
 
 		</div>
-
 	</div>
 </div>
 {{ end }}

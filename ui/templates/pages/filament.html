@@ -1,225 +1,132 @@
 {{ define "content" }}
-<div class="py-12 bg-parchment-bg dark:bg-[#0C0E12] text-parchment-ink dark:text-[#F4F1EA] min-h-screen transition-colors">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		
-		<!-- Breadcrumbs -->
-		<nav class="flex items-center gap-2 text-xs text-[#635D54] dark:text-[#9DA3AF] mb-8 font-mono">
-			<a href="/" class="hover:text-filament">Home</a>
-			<span>/</span>
-			<span class="text-parchment-ink dark:text-white font-semibold">Filament & Spare Parts</span>
+<div class="bg-ivory py-12 sm:py-16 min-h-screen">
+	<div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
+
+		<!-- Breadcrumb -->
+		<nav class="flex items-center gap-2 text-xs font-semibold text-ink-muted" aria-label="Breadcrumb">
+			<a href="/" class="hover:text-purple">Home</a>
+			<span aria-hidden="true">/</span>
+			<span class="text-plum">Filament &amp; Spares</span>
 		</nav>
 
-		<!-- Header -->
-		<div class="border-b border-[#E2D7C7] dark:border-[#28303F] pb-12 mb-12">
-			<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-				<div>
-					<div class="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 rounded-nouveau-sm text-amber-500 font-mono text-xs uppercase tracking-wider mb-2">
-						<span>In Plan &bull; Deployment in Progress</span>
-					</div>
-					<h1 class="font-display text-h1 font-bold text-parchment-ink dark:text-white tracking-tight mt-1">
-						Filament Line & <span class="squiggle-underline">Essential Spare Parts</span>
-					</h1>
-					<p class="text-[#635D54] dark:text-[#9DA3AF] text-sm md:text-base mt-3 max-w-2xl leading-relaxed">
-						We are formulating our proprietary Karachi-climate-calibrated 1.75mm filament line (designed to resist high humidity and summer heat). Commercial spool dispatch is in plan and under active lab deployment. Stocked replacement spare parts for our machines are available now.
-					</p>
-				</div>
-				<div class="shrink-0">
-					<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20want%20to%20inquire%20about%20lab-tested%20filament%20and%20spare%20parts." target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-xs py-3 px-4 shadow-xl">
-						💬 Inquire on WhatsApp
-					</a>
-				</div>
+		<!-- Heading -->
+		<div class="max-w-3xl space-y-3 border-b border-line pb-10">
+			<span class="inline-block text-xs font-bold text-purple bg-plum-mist px-3 py-1 rounded-full">Filament line in development</span>
+			<h1 class="font-serif text-h1 font-bold text-plum leading-[1.06]">
+				Filament &amp; spare parts
+			</h1>
+			<p class="text-base sm:text-lg text-ink-body leading-relaxed">
+				Our own 1.75 mm filament line is currently in development and testing in Karachi. Stocked spare parts are available now.
+			</p>
+		</div>
+
+		<!-- Filament Line (In development) -->
+		<div class="space-y-6">
+			<div class="flex flex-wrap items-baseline justify-between gap-2">
+				<h2 class="font-serif text-2xl sm:text-3xl font-bold text-plum">Planned Jiddat filament line (1 kg spools)</h2>
+				<span class="text-xs font-bold text-purple">In development &mdash; waitlist only</span>
 			</div>
 
-			<!-- Status Callout Banner -->
-			<div class="mt-8 p-5 rounded-nouveau-sm bg-white dark:bg-[#14181F] border border-[#E2D7C7] dark:border-[#28303F] flex items-start sm:items-center gap-3 text-xs shadow-sm">
-				<span class="text-2xl shrink-0">🔬</span>
-				<div class="text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">
-					<strong class="text-parchment-ink dark:text-white font-semibold">Filament Line Status:</strong> Jiddat-branded 1kg spools are currently undergoing final climate-chamber stress tests in Karachi. You can join the launch waitlist or message our technicians for vetted third-party filament profiles tested on our custom machines.
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-5">
+					<div class="space-y-2">
+						<span class="inline-block text-xs font-bold text-purple bg-plum-mist px-2.5 py-0.5 rounded-full">In development</span>
+						<h3 class="font-serif text-xl font-bold text-plum">PLA+</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Moisture-stabilized formula aimed at clean everyday printing (200&ndash;220&deg;C).</p>
+					</div>
+					<div class="pt-3 border-t border-line flex items-center justify-between gap-2">
+						<span class="text-sm font-bold text-plum">Rs 2,800 target</span>
+						<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20please%20add%20me%20to%20the%20waitlist%20for%20PLA%2B%20filament." target="_blank" rel="noopener noreferrer" class="link-ask text-xs">Waitlist &rarr;</a>
+					</div>
+				</div>
+
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-5">
+					<div class="space-y-2">
+						<span class="inline-block text-xs font-bold text-purple bg-plum-mist px-2.5 py-0.5 rounded-full">In development</span>
+						<h3 class="font-serif text-xl font-bold text-plum">PETG</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Impact and heat resistance suited to Pakistani summers (230&ndash;250&deg;C).</p>
+					</div>
+					<div class="pt-3 border-t border-line flex items-center justify-between gap-2">
+						<span class="text-sm font-bold text-plum">Rs 3,200 target</span>
+						<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20please%20add%20me%20to%20the%20waitlist%20for%20PETG%20filament." target="_blank" rel="noopener noreferrer" class="link-ask text-xs">Waitlist &rarr;</a>
+					</div>
+				</div>
+
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-5">
+					<div class="space-y-2">
+						<span class="inline-block text-xs font-bold text-purple bg-plum-mist px-2.5 py-0.5 rounded-full">In development</span>
+						<h3 class="font-serif text-xl font-bold text-plum">TPU 95A</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Flexible rubber-like material for bumpers, gaskets, and vibration dampers.</p>
+					</div>
+					<div class="pt-3 border-t border-line flex items-center justify-between gap-2">
+						<span class="text-sm font-bold text-plum">Rs 3,800 target</span>
+						<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20please%20add%20me%20to%20the%20waitlist%20for%20TPU%20filament." target="_blank" rel="noopener noreferrer" class="link-ask text-xs">Waitlist &rarr;</a>
+					</div>
+				</div>
+
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-5">
+					<div class="space-y-2">
+						<span class="inline-block text-xs font-bold text-purple bg-plum-mist px-2.5 py-0.5 rounded-full">In development</span>
+						<h3 class="font-serif text-xl font-bold text-plum">ABS+</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Higher-heat engineering polymer for enclosed printing (250&ndash;270&deg;C).</p>
+					</div>
+					<div class="pt-3 border-t border-line flex items-center justify-between gap-2">
+						<span class="text-sm font-bold text-plum">Rs 3,400 target</span>
+						<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20please%20add%20me%20to%20the%20waitlist%20for%20ABS%20filament." target="_blank" rel="noopener noreferrer" class="link-ask text-xs">Waitlist &rarr;</a>
+					</div>
 				</div>
 			</div>
 		</div>
 
-		<!-- Section 1: Filament Spools Grid (In Plan / R&D Deployment) -->
-		<div class="mb-16">
-			<div class="flex items-center justify-between mb-6">
-				<h2 class="font-display text-2xl font-bold text-parchment-ink dark:text-white">
-					<span class="squiggle-underline">Upcoming Jiddat Filament Line (1kg Spools)</span>
-				</h2>
-				<span class="text-xs font-mono text-amber-500 uppercase tracking-wider font-semibold">Under Development</span>
+		<!-- Spare Parts (Stocked) -->
+		<div id="parts" class="space-y-6 scroll-mt-24">
+			<div class="flex flex-wrap items-baseline justify-between gap-2">
+				<h2 class="font-serif text-2xl sm:text-3xl font-bold text-plum">Spare parts stocked in Karachi</h2>
+				<span class="text-xs font-bold text-whatsapp">Available now</span>
 			</div>
 
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-				
-				<!-- PLA+ -->
-				<div class="workshop-card p-5 flex flex-col justify-between border border-[#E2D7C7] dark:border-[#28303F]">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="px-2 py-0.5 rounded-nouveau-sm bg-amber-500/10 text-amber-500 border border-amber-500/30 text-[10px] font-mono font-semibold">In Plan</span>
-							<span class="text-xs font-mono text-[#635D54] dark:text-[#9DA3AF] font-numeral">1.0 kg Net</span>
-						</div>
-						<div class="h-32 bg-[#F2EDE4] dark:bg-[#14181F] rounded-nouveau-sm border border-[#E2D7C7] dark:border-[#28303F] flex items-center justify-center text-4xl mb-3">
-							🧵
-						</div>
-						<h3 class="font-display font-bold text-parchment-ink dark:text-white text-lg">PLA+ High Speed</h3>
-						<p class="text-xs text-[#635D54] dark:text-[#9DA3AF] mt-1 leading-relaxed">Low-stringing, moisture-stabilized formula for high-speed printing up to <span class="font-numeral">500 mm/s</span> without warping.</p>
-						
-						<div class="mt-3 text-xs space-y-1 text-[#635D54] dark:text-[#9DA3AF]">
-							<p><strong class="text-parchment-ink dark:text-white">Target Colors:</strong> Black, White, Grey, Industrial Orange</p>
-							<p><strong class="text-parchment-ink dark:text-white">Temp:</strong> 200°C – 220°C / 55°C Bed</p>
-						</div>
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-4">
+					<div class="space-y-1.5">
+						<h3 class="font-serif font-bold text-lg text-plum">Nozzles</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Brass &amp; hardened steel nozzles, 0.2 mm to 0.8 mm.</p>
 					</div>
-
-					<div class="mt-6 pt-3 border-t border-[#E2D7C7] dark:border-[#28303F] flex items-center justify-between">
-						<div>
-							<span class="font-numeral-italic text-xl font-bold text-parchment-ink dark:text-white">Rs 2,800</span>
-							<span class="text-[10px] text-amber-500 block font-mono">Launch Target</span>
-						</div>
-						<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20want%20to%20join%20the%20waitlist%20for%20Jiddat%20PLA%2B%20Filament." target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs py-2 px-3">
-							Waitlist
-						</a>
+					<div class="pt-3 border-t border-line flex items-center justify-between text-sm">
+						<span class="font-bold text-plum">From Rs 650</span>
+						<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20need%20replacement%20nozzles." target="_blank" rel="noopener noreferrer" class="font-bold text-whatsapp hover:underline">Ask us</a>
 					</div>
 				</div>
 
-				<!-- PETG -->
-				<div class="workshop-card p-5 flex flex-col justify-between border border-[#E2D7C7] dark:border-[#28303F]">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="px-2 py-0.5 rounded-nouveau-sm bg-amber-500/10 text-amber-500 border border-amber-500/30 text-[10px] font-mono font-semibold">In Plan</span>
-							<span class="text-xs font-mono text-[#635D54] dark:text-[#9DA3AF] font-numeral">1.0 kg Net</span>
-						</div>
-						<div class="h-32 bg-[#F2EDE4] dark:bg-[#14181F] rounded-nouveau-sm border border-[#E2D7C7] dark:border-[#28303F] flex items-center justify-center text-4xl mb-3">
-							🛡️
-						</div>
-						<h3 class="font-display font-bold text-parchment-ink dark:text-white text-lg">PETG Functional</h3>
-						<p class="text-xs text-[#635D54] dark:text-[#9DA3AF] mt-1 leading-relaxed">High impact and weather resistance. Formulated specifically to survive Pakistani peak summer ambient heat.</p>
-						
-						<div class="mt-3 text-xs space-y-1 text-[#635D54] dark:text-[#9DA3AF]">
-							<p><strong class="text-parchment-ink dark:text-white">Target Colors:</strong> Solid Black, Pure White, Translucent</p>
-							<p><strong class="text-parchment-ink dark:text-white">Temp:</strong> 230°C – 250°C / 75°C Bed</p>
-						</div>
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-4">
+					<div class="space-y-1.5">
+						<h3 class="font-serif font-bold text-lg text-plum">PEI flex sheets</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Double-sided textured spring steel build plates.</p>
 					</div>
-
-					<div class="mt-6 pt-3 border-t border-[#E2D7C7] dark:border-[#28303F] flex items-center justify-between">
-						<div>
-							<span class="font-numeral-italic text-xl font-bold text-parchment-ink dark:text-white">Rs 3,200</span>
-							<span class="text-[10px] text-amber-500 block font-mono">Launch Target</span>
-						</div>
-						<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20want%20to%20join%20the%20waitlist%20for%20Jiddat%20PETG%20Filament." target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs py-2 px-3">
-							Waitlist
-						</a>
+					<div class="pt-3 border-t border-line flex items-center justify-between text-sm">
+						<span class="font-bold text-plum">From Rs 3,800</span>
+						<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20need%20a%20PEI%20build%20plate." target="_blank" rel="noopener noreferrer" class="font-bold text-whatsapp hover:underline">Ask us</a>
 					</div>
 				</div>
 
-				<!-- TPU Flexible -->
-				<div class="workshop-card p-5 flex flex-col justify-between border border-[#E2D7C7] dark:border-[#28303F]">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="px-2 py-0.5 rounded-nouveau-sm bg-amber-500/10 text-amber-500 border border-amber-500/30 text-[10px] font-mono font-semibold">In Plan</span>
-							<span class="text-xs font-mono text-[#635D54] dark:text-[#9DA3AF] font-numeral">1.0 kg Net</span>
-						</div>
-						<div class="h-32 bg-[#F2EDE4] dark:bg-[#14181F] rounded-nouveau-sm border border-[#E2D7C7] dark:border-[#28303F] flex items-center justify-center text-4xl mb-3">
-							👟
-						</div>
-						<h3 class="font-display font-bold text-parchment-ink dark:text-white text-lg">TPU 95A Flexible</h3>
-						<p class="text-xs text-[#635D54] dark:text-[#9DA3AF] mt-1 leading-relaxed">Elastic, rubber-like filament for gaskets, vibration dampers, phone bumpers, and RC tires.</p>
-						
-						<div class="mt-3 text-xs space-y-1 text-[#635D54] dark:text-[#9DA3AF]">
-							<p><strong class="text-parchment-ink dark:text-white">Hardness:</strong> 95A Shore</p>
-							<p><strong class="text-parchment-ink dark:text-white">Speed:</strong> 40–80 mm/s Direct Drive</p>
-						</div>
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-4">
+					<div class="space-y-1.5">
+						<h3 class="font-serif font-bold text-lg text-plum">Heaters &amp; thermistors</h3>
+						<p class="text-sm text-ink-body leading-relaxed">60W heater cartridges and NTC 100K thermistors.</p>
 					</div>
-
-					<div class="mt-6 pt-3 border-t border-[#E2D7C7] dark:border-[#28303F] flex items-center justify-between">
-						<div>
-							<span class="font-numeral-italic text-xl font-bold text-parchment-ink dark:text-white">Rs 3,800</span>
-							<span class="text-[10px] text-amber-500 block font-mono">Launch Target</span>
-						</div>
-						<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20want%20to%20join%20the%20waitlist%20for%20Jiddat%20TPU%20Filament." target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs py-2 px-3">
-							Waitlist
-						</a>
+					<div class="pt-3 border-t border-line flex items-center justify-between text-sm">
+						<span class="font-bold text-plum">From Rs 1,200</span>
+						<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20need%20heaters%20or%20thermistors." target="_blank" rel="noopener noreferrer" class="font-bold text-whatsapp hover:underline">Ask us</a>
 					</div>
 				</div>
 
-				<!-- ABS / ASA High-Temp -->
-				<div class="workshop-card p-5 flex flex-col justify-between border border-[#E2D7C7] dark:border-[#28303F]">
-					<div>
-						<div class="flex items-center justify-between mb-3">
-							<span class="px-2 py-0.5 rounded-nouveau-sm bg-amber-500/10 text-amber-500 border border-amber-500/30 text-[10px] font-mono font-semibold">In Plan</span>
-							<span class="text-xs font-mono text-[#635D54] dark:text-[#9DA3AF] font-numeral">1.0 kg Net</span>
-						</div>
-						<div class="h-32 bg-[#F2EDE4] dark:bg-[#14181F] rounded-nouveau-sm border border-[#E2D7C7] dark:border-[#28303F] flex items-center justify-center text-4xl mb-3">
-							🏎️
-						</div>
-						<h3 class="font-display font-bold text-parchment-ink dark:text-white text-lg">ABS+ Engineering</h3>
-						<p class="text-xs text-[#635D54] dark:text-[#9DA3AF] mt-1 leading-relaxed">High-heat automotive polymer for our enclosed Jiddat Apex CoreXY machine. Acetone-vapor smoothable.</p>
-						
-						<div class="mt-3 text-xs space-y-1 text-[#635D54] dark:text-[#9DA3AF]">
-							<p><strong class="text-parchment-ink dark:text-white">Chamber:</strong> Enclosed Required</p>
-							<p><strong class="text-parchment-ink dark:text-white">Temp:</strong> 250°C – 270°C / 100°C Bed</p>
-						</div>
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-4">
+					<div class="space-y-1.5">
+						<h3 class="font-serif font-bold text-lg text-plum">Belts &amp; steppers</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Gates 2GT timing belts and NEMA 17 stepper motors.</p>
 					</div>
-
-					<div class="mt-6 pt-3 border-t border-[#E2D7C7] dark:border-[#28303F] flex items-center justify-between">
-						<div>
-							<span class="font-numeral-italic text-xl font-bold text-parchment-ink dark:text-white">Rs 3,400</span>
-							<span class="text-[10px] text-amber-500 block font-mono">Launch Target</span>
-						</div>
-						<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20want%20to%20join%20the%20waitlist%20for%20Jiddat%20ABS%20Filament." target="_blank" rel="noopener noreferrer" class="btn-secondary text-xs py-2 px-3">
-							Waitlist
-						</a>
-					</div>
-				</div>
-
-			</div>
-		</div>
-
-		<!-- Section 2: Stocked Spare Parts & Upgrade Components -->
-		<div class="mb-16" id="parts">
-			<div class="flex items-center justify-between mb-6">
-				<h2 class="font-display text-2xl font-bold text-parchment-ink dark:text-white">
-					<span class="squiggle-underline">Stocked Spare Parts (In Stock in Karachi)</span>
-				</h2>
-				<span class="text-xs font-mono text-[#3DDC84] uppercase tracking-wider font-semibold">Immediate Dispatch</span>
-			</div>
-
-			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs">
-				<div class="workshop-card p-5 space-y-3">
-					<span class="text-3xl block">🔩</span>
-					<h4 class="font-display font-bold text-parchment-ink dark:text-white text-base">Hardened Steel & Brass Nozzles</h4>
-					<p class="text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">0.2mm (high detail) to 0.8mm (rapid print) nozzles compatible with Jiddat hotends.</p>
-					<div class="pt-2 border-t border-[#E2D7C7] dark:border-[#28303F] flex items-center justify-between">
-						<span class="font-numeral-italic text-sm font-bold text-filament">From Rs 650</span>
-						<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20need%20replacement%20nozzles." target="_blank" rel="noopener noreferrer" class="btn-whatsapp py-1.5 px-3 text-[11px]">Order</a>
-					</div>
-				</div>
-
-				<div class="workshop-card p-5 space-y-3">
-					<span class="text-3xl block">📄</span>
-					<h4 class="font-display font-bold text-parchment-ink dark:text-white text-base">PEI Textured Flex Sheets</h4>
-					<p class="text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">Double-sided textured gold PEI spring steel plates. Parts pop off when cooled.</p>
-					<div class="pt-2 border-t border-[#E2D7C7] dark:border-[#28303F] flex items-center justify-between">
-						<span class="font-numeral-italic text-sm font-bold text-filament">From Rs 3,800</span>
-						<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20need%20a%20PEI%20build%20plate." target="_blank" rel="noopener noreferrer" class="btn-whatsapp py-1.5 px-3 text-[11px]">Order</a>
-					</div>
-				</div>
-
-				<div class="workshop-card p-5 space-y-3">
-					<span class="text-3xl block">🔥</span>
-					<h4 class="font-display font-bold text-parchment-ink dark:text-white text-base">Ceramic Heaters & Thermistors</h4>
-					<p class="text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">Fast-heating 60W cartridges and NTC 100K precision thermistors stocked in Karachi.</p>
-					<div class="pt-2 border-t border-[#E2D7C7] dark:border-[#28303F] flex items-center justify-between">
-						<span class="font-numeral-italic text-sm font-bold text-filament">From Rs 1,200</span>
-						<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20need%20heater%20cartridge/thermistor." target="_blank" rel="noopener noreferrer" class="btn-whatsapp py-1.5 px-3 text-[11px]">Order</a>
-					</div>
-				</div>
-
-				<div class="workshop-card p-5 space-y-3">
-					<span class="text-3xl block">⚙️</span>
-					<h4 class="font-display font-bold text-parchment-ink dark:text-white text-base">Gates 2GT Belts & Steppers</h4>
-					<p class="text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">Genuine glass-fiber reinforced Gates timing belts and high-torque NEMA 17 motors.</p>
-					<div class="pt-2 border-t border-[#E2D7C7] dark:border-[#28303F] flex items-center justify-between">
-						<span class="font-numeral-italic text-sm font-bold text-filament">From Rs 850</span>
-						<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20need%20timing%20belts/stepper%20motors." target="_blank" rel="noopener noreferrer" class="btn-whatsapp py-1.5 px-3 text-[11px]">Order</a>
+					<div class="pt-3 border-t border-line flex items-center justify-between text-sm">
+						<span class="font-bold text-plum">From Rs 850</span>
+						<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20need%20belts%20or%20stepper%20motors." target="_blank" rel="noopener noreferrer" class="font-bold text-whatsapp hover:underline">Ask us</a>
 					</div>
 				</div>
 			</div>

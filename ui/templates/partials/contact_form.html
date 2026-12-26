@@ -2,32 +2,32 @@
 <div id="contact-form-container">
 	<form hx-post="/api/contact/submit" hx-target="#contact-form-container" hx-swap="outerHTML" class="space-y-4">
 		<div>
-			<label for="name" class="block text-xs font-mono text-[#635D54] dark:text-[#9DA3AF] mb-1">Your Name</label>
-			<input type="text" name="name" id="name" placeholder="e.g. Tariq Khan" required class="w-full px-4 py-2.5 bg-parchment-bg dark:bg-[#1A1F29] border border-[#E2D7C7] dark:border-[#28303F] rounded-[10px_2px_10px_2px] focus:outline-none focus:border-filament transition-all text-sm text-parchment-ink dark:text-white placeholder-[#8C827A] dark:placeholder-[#656D7D]">
+			<label for="name" class="block text-xs font-bold text-plum mb-1.5">Your name</label>
+			<input type="text" name="name" id="name" placeholder="Your name" required class="w-full px-4 py-2.5 bg-ivory border border-line-strong rounded-xl focus:outline-none focus:border-purple text-sm text-plum placeholder:text-ink-dim">
 		</div>
-		
+
 		<div>
-			<label for="contact_method" class="block text-xs font-mono text-[#635D54] dark:text-[#9DA3AF] mb-1">WhatsApp / Phone or Email</label>
-			<input type="text" name="contact_method" id="contact_method" placeholder="0300-XXXXXXX or email" required class="w-full px-4 py-2.5 bg-parchment-bg dark:bg-[#1A1F29] border border-[#E2D7C7] dark:border-[#28303F] rounded-[10px_2px_10px_2px] focus:outline-none focus:border-filament transition-all text-sm text-parchment-ink dark:text-white placeholder-[#8C827A] dark:placeholder-[#656D7D]">
+			<label for="contact_method" class="block text-xs font-bold text-plum mb-1.5">WhatsApp number or email</label>
+			<input type="text" name="contact_method" id="contact_method" placeholder="0300-XXXXXXX or email" required class="w-full px-4 py-2.5 bg-ivory border border-line-strong rounded-xl focus:outline-none focus:border-purple text-sm text-plum placeholder:text-ink-dim">
 		</div>
-		
+
 		<div>
-			<label for="subject" class="block text-xs font-mono text-[#635D54] dark:text-[#9DA3AF] mb-1">Inquiry Type</label>
-			<select name="subject" id="subject" class="w-full px-4 py-2.5 bg-parchment-bg dark:bg-[#1A1F29] border border-[#E2D7C7] dark:border-[#28303F] rounded-[10px_2px_10px_2px] focus:outline-none focus:border-filament transition-all text-sm text-parchment-ink dark:text-white appearance-none cursor-pointer">
-				<option value="product-inquiry" class="bg-parchment-surface dark:bg-[#1A1F29]">Buy a 3D Printer (Price & Stock)</option>
-				<option value="partnership" class="bg-parchment-surface dark:bg-[#1A1F29]">School or University STEAM Lab Setup</option>
-				<option value="general" class="bg-parchment-surface dark:bg-[#1A1F29]">On-Demand Print Service or FYP</option>
-				<option value="support" class="bg-parchment-surface dark:bg-[#1A1F29]">Technical Support & Repair</option>
+			<label for="subject" class="block text-xs font-bold text-plum mb-1.5">What is this about?</label>
+			<select name="subject" id="subject" class="w-full px-4 py-2.5 bg-ivory border border-line-strong rounded-xl focus:outline-none focus:border-purple text-sm text-plum cursor-pointer">
+				<option value="general">Printing a part or custom idea</option>
+				<option value="product-inquiry">JXY2-300 3D printer</option>
+				<option value="partnership">School or university lab</option>
+				<option value="support">Support &amp; repair</option>
 			</select>
 		</div>
-		
+
 		<div>
-			<label for="message" class="block text-xs font-mono text-[#635D54] dark:text-[#9DA3AF] mb-1">Message / Requirements</label>
-			<textarea name="message" id="message" rows="4" placeholder="Tell us about your project, school requirements, or printer question..." required class="w-full px-4 py-2.5 bg-parchment-bg dark:bg-[#1A1F29] border border-[#E2D7C7] dark:border-[#28303F] rounded-[14px_3px_14px_3px] focus:outline-none focus:border-filament transition-all text-sm text-parchment-ink dark:text-white placeholder-[#8C827A] dark:placeholder-[#656D7D] resize-y"></textarea>
+			<label for="message" class="block text-xs font-bold text-plum mb-1.5">Message</label>
+			<textarea name="message" id="message" rows="4" placeholder="Tell us about your idea, part, or question..." required class="w-full px-4 py-2.5 bg-ivory border border-line-strong rounded-xl focus:outline-none focus:border-purple text-sm text-plum placeholder:text-ink-dim resize-y"></textarea>
 		</div>
-		
-		<button type="submit" class="btn-filament w-full py-3.5 text-sm justify-center font-semibold shadow-lg">
-			Send Inquiry to Jiddat3D
+
+		<button type="submit" class="w-full py-3 rounded-xl bg-plum hover:bg-purple text-white font-bold text-sm transition-colors">
+			Send message
 		</button>
 	</form>
 </div>

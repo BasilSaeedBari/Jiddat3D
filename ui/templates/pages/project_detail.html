@@ -1,45 +1,43 @@
 {{ define "content" }}
-<article class="py-16 bg-parchment-bg dark:bg-[#0C0E11] text-parchment-ink dark:text-[#F4F1EA] min-h-screen transition-colors">
-	<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-		<a href="/projects" class="inline-flex items-center gap-2 text-gold-focal hover:text-filament-hover font-mono text-xs mb-10 transition-colors">
-			<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
-			Back to Projects
+<article class="bg-ivory py-12 sm:py-16 min-h-screen">
+	<div class="max-w-4xl mx-auto px-5 sm:px-8">
+
+		<a href="/projects" class="link-ask text-sm mb-8">
+			&larr; Back to Projects
 		</a>
 
-		<div class="text-center mb-12">
-			<h1 class="font-display text-4xl sm:text-5xl font-bold text-parchment-ink dark:text-white leading-tight mb-4">{{ .Record.title }}</h1>
-			<p class="text-xl text-[#635D54] dark:text-[#9DA3AF] mb-4 max-w-2xl mx-auto">{{ .Record.excerpt }}</p>
-			<p class="text-xs font-mono text-[#635D54] dark:text-[#9DA3AF]">Built by: <strong class="text-parchment-ink dark:text-white">{{ if .Record.author_name }}{{ .Record.author_name }}{{ else }}Community Maker{{ end }}</strong> &bull; Karachi Lab Verified</p>
-		</div>
+		<header class="text-center max-w-2xl mx-auto mb-10 space-y-3">
+			<h1 class="font-serif text-h1 font-bold text-plum leading-[1.08]">{{ .Record.title }}</h1>
+			{{ if .Record.excerpt }}
+			<p class="text-lg text-ink-body leading-relaxed">{{ .Record.excerpt }}</p>
+			{{ end }}
+			<p class="text-xs font-semibold text-ink-muted">
+				Built by {{ if .Record.author_name }}{{ .Record.author_name }}{{ else }}Community maker{{ end }}
+			</p>
+		</header>
 
 		{{ if .Record.hero_image }}
-		<div class="mb-12 rounded-[18px_3px_18px_3px] overflow-hidden border border-[#E2D7C7] dark:border-[#28303F] bg-parchment-surface dark:bg-[#14181F] aspect-video flex items-center justify-center shadow-lg">
+		<div class="mb-10 rounded-card overflow-hidden border border-line bg-white aspect-video shadow-soft">
 			<img src="/api/files/content/{{ .Record.id }}/{{ .Record.hero_image }}" alt="{{ .Record.title }}" class="object-cover w-full h-full">
 		</div>
 		{{ end }}
 
-		<div class="grid grid-cols-1 md:grid-cols-3 gap-10">
-			<div class="md:col-span-2 prose dark:prose-invert prose-amber max-w-none text-[#2D2A26] dark:text-[#D1D5DB]">
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
+			<div class="md:col-span-2 prose max-w-none text-ink-body prose-headings:font-serif prose-headings:text-plum prose-a:text-purple">
 				{{ .Body }}
 			</div>
-			
-			<div class="space-y-6">
-				<div class="nouveau-card p-6 bg-parchment-surface dark:bg-[#14181F]">
-					<h3 class="font-display font-bold text-lg text-parchment-ink dark:text-white mb-3">Lessons Learned</h3>
-					<div class="text-xs text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">
-						<p>Iterative design is key in Pakistani makerspaces. Always print a small calibration test before committing to a 24-hour part in high summer humidity.</p>
-					</div>
-				</div>
 
-				<div class="nouveau-card p-6 bg-parchment-surface dark:bg-[#14181F] text-center space-y-3">
-					<h3 class="font-display font-bold text-base text-parchment-ink dark:text-white">Need a Similar Part?</h3>
-					<p class="text-xs text-[#635D54] dark:text-[#9DA3AF]">Upload your design or message our team on WhatsApp for same-day dispatch.</p>
-					<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20am%20interested%20in%20a%20project%20like:%20{{ .Record.title }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-xs py-2.5 px-4 w-full justify-center">
-						💬 Ask on WhatsApp
+			<aside class="space-y-5">
+				<div class="rounded-card bg-lavender/45 p-6 text-center space-y-3">
+					<h2 class="font-serif font-bold text-lg text-plum">Need a similar part?</h2>
+					<p class="text-xs text-plum leading-relaxed">Send a photo or file on WhatsApp and we&rsquo;ll talk it through.</p>
+					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27m%20interested%20in%20a%20project%20like%3A%20{{ .Record.title | urlquery }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-xs py-2.5 w-full">
+						Ask on WhatsApp
 					</a>
 				</div>
-			</div>
+			</aside>
 		</div>
+
 	</div>
 </article>
 {{ end }}

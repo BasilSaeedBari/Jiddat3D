@@ -1,134 +1,98 @@
 {{ define "content" }}
-<div class="py-16 bg-parchment-bg dark:bg-[#0C0E11] text-parchment-ink dark:text-[#F4F1EA] min-h-screen transition-colors">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		
-		<!-- Breadcrumbs -->
-		<nav class="flex items-center gap-2 text-xs text-[#635D54] dark:text-[#9DA3AF] mb-8 font-mono">
-			<a href="/" class="hover:text-filament">Home</a>
-			<span>/</span>
-			<span class="text-parchment-ink dark:text-white font-semibold">Guides & Knowledge</span>
+<div class="bg-ivory py-12 sm:py-16 min-h-screen">
+	<div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
+
+		<nav class="flex items-center gap-2 text-xs font-semibold text-ink-muted" aria-label="Breadcrumb">
+			<a href="/" class="hover:text-purple">Home</a>
+			<span aria-hidden="true">/</span>
+			<span class="text-plum">Handbook &amp; Guides</span>
 		</nav>
 
-		<!-- Header -->
-		<div class="border-b border-[#E2D7C7] dark:border-[#28303F] pb-12 mb-12">
-			<div class="inline-flex items-center gap-2 px-3 py-1 bg-filament/10 border border-filament/30 rounded-[14px_2px_14px_2px] text-filament font-mono text-xs uppercase tracking-wider mb-2">
-				<span>Pakistan 3D Printing Handbook</span>
-			</div>
-			<h1 class="font-display text-4xl sm:text-5xl font-bold text-parchment-ink dark:text-white tracking-tight mt-1">
-				Learn 3D Printing in <span class="squiggle-underline">Pakistan</span>
+		<div class="max-w-2xl space-y-3 border-b border-line pb-10">
+			<h1 class="font-serif text-h1 font-bold text-plum leading-[1.06]">
+				Learn 3D printing in Pakistan
 			</h1>
-			<p class="text-base md:text-lg text-[#635D54] dark:text-[#9DA3AF] mt-3 max-w-2xl leading-relaxed">
-				Honest, field-tested articles covering printer pricing, handling load-shedding with a UPS, choosing heat-tolerant plastics, and designing models for Final Year Projects.
+			<p class="text-base sm:text-lg text-ink-body leading-relaxed">
+				Practical guides covering load-shedding and UPS sizing, heat-tolerant materials, final year projects, and getting clean prints.
 			</p>
 		</div>
 
-		<!-- Dynamic Database Articles (if any) -->
 		{{ if .List }}
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
 			{{ range .List }}
-			<a href="/learn/{{ .slug }}" class="nouveau-card p-5 group flex flex-col justify-between hover:shadow-xl transition-all">
-				<div>
-					<div class="h-44 bg-parchment-bg dark:bg-[#14181F] rounded-[14px_2px_14px_2px] border border-[#E2D7C7] dark:border-[#28303F] overflow-hidden mb-4">
-						<img src="/api/files/content/{{ .id }}/{{ .hero_image }}" alt="{{ .title }}" class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300">
+			<a href="/learn/{{ .slug }}" class="rounded-card bg-white border border-line p-5 flex flex-col justify-between gap-4 shadow-soft hover:border-lavender transition-colors group">
+				<div class="space-y-3">
+					{{ if .hero_image }}
+					<div class="aspect-[16/10] bg-ivory-deep rounded-xl overflow-hidden">
+						<img src="/api/files/content/{{ .id }}/{{ .hero_image }}" alt="{{ .title }}" class="object-cover w-full h-full group-hover:scale-[1.03] transition-transform duration-300">
 					</div>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-lg group-hover:text-filament transition-colors">{{ .title }}</h3>
-					<p class="text-xs text-[#635D54] dark:text-[#9DA3AF] mt-1 line-clamp-2 leading-relaxed">{{ .excerpt }}</p>
+					{{ end }}
+					<h2 class="font-serif font-bold text-xl text-plum group-hover:text-purple transition-colors">{{ .title }}</h2>
+					<p class="text-sm text-ink-body line-clamp-2 leading-relaxed">{{ .excerpt }}</p>
 				</div>
-				<div class="mt-4 pt-3 border-t border-[#E2D7C7] dark:border-[#28303F] text-xs text-filament font-mono font-semibold flex items-center gap-1">
-					<span>Read Guide</span>
-					<span>&rarr;</span>
-				</div>
+				<span class="link-ask text-sm pt-2 border-t border-line">Read guide &rarr;</span>
 			</a>
 			{{ end }}
 		</div>
 		{{ end }}
 
-		<!-- Core Guides Collection (Search Intent in Pakistan) -->
-		<div class="flex items-center justify-between mb-6">
-			<h2 class="font-display text-2xl md:text-3xl font-bold text-parchment-ink dark:text-white">
-				Essential Pakistani Maker <span class="squiggle-underline">Guides</span>
-			</h2>
-		</div>
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-			
-			<div class="nouveau-card p-6 flex flex-col justify-between hover:shadow-xl transition-shadow">
-				<div>
-					<span class="text-xs font-mono text-filament font-semibold uppercase tracking-wider">Engineering Guide</span>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-lg mt-1 mb-2">Choosing Your 3D Printer: CoreXY vs Cartesian</h3>
-					<p class="text-xs text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">
-						Why rigid aluminum extrusions, direct-drive extruders, and open-source Marlin/Klipper firmware make a massive difference for Pakistani makers and schools.
-					</p>
+		<div class="space-y-6">
+			<h2 class="font-serif text-h2 font-bold text-plum">Essential guides</h2>
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-4">
+					<div class="space-y-2">
+						<span class="text-xs font-bold text-purple">Hardware</span>
+						<h3 class="font-serif font-bold text-xl text-plum">CoreXY vs Cartesian</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Why rigid frames, direct-drive extruders, and open-source firmware matter for local reliability and repair.</p>
+					</div>
+					<a href="/printers" class="link-ask text-sm pt-3 border-t border-line">See the JXY2-300 &rarr;</a>
 				</div>
-				<div class="mt-4 pt-3 border-t border-[#E2D7C7] dark:border-[#28303F]">
-					<a href="/printers" class="text-xs font-mono text-filament hover:underline font-semibold">Explore Recommended Machines &rarr;</a>
+
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-4">
+					<div class="space-y-2">
+						<span class="text-xs font-bold text-purple">Power</span>
+						<h3 class="font-serif font-bold text-xl text-plum">Load-shedding &amp; UPS sizing</h3>
+						<p class="text-sm text-ink-body leading-relaxed">How power-loss recovery works and how to size a 600VA&ndash;1000VA pure sine wave UPS for overnight prints.</p>
+					</div>
+					<a href="/support#troubleshoot" class="link-ask text-sm pt-3 border-t border-line">Read troubleshooting &rarr;</a>
+				</div>
+
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-4">
+					<div class="space-y-2">
+						<span class="text-xs font-bold text-purple">Materials</span>
+						<h3 class="font-serif font-bold text-xl text-plum">PLA vs PETG vs ABS in summer heat</h3>
+						<p class="text-sm text-ink-body leading-relaxed">PLA softens around 55&deg;C &mdash; a parked car in Karachi summer will warp it. When to choose PETG or ABS instead.</p>
+					</div>
+					<a href="/filament" class="link-ask text-sm pt-3 border-t border-line">Compare materials &rarr;</a>
+				</div>
+
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-4">
+					<div class="space-y-2">
+						<span class="text-xs font-bold text-purple">Students</span>
+						<h3 class="font-serif font-bold text-xl text-plum">3D printing for FYPs</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Clearances for bearings and M3 screws, print orientation for strength, and preparing clean STL files.</p>
+					</div>
+					<a href="/print-service" class="link-ask text-sm pt-3 border-t border-line">Print service &rarr;</a>
+				</div>
+
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-4">
+					<div class="space-y-2">
+						<span class="text-xs font-bold text-purple">Technology</span>
+						<h3 class="font-serif font-bold text-xl text-plum">FDM vs Resin</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Melted filament (clean, practical, strong) vs liquid UV resin (fine detail; currently in development at our lab).</p>
+					</div>
+					<a href="/printers" class="link-ask text-sm pt-3 border-t border-line">Explore JXY2-300 &rarr;</a>
+				</div>
+
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-4">
+					<div class="space-y-2">
+						<span class="text-xs font-bold text-purple">Buying tip</span>
+						<h3 class="font-serif font-bold text-xl text-plum">Printer spool vs 3D pen refill</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Marketplace listings often mix up 5-meter pen refills with 1 kg printer spools. Check diameter and net weight first.</p>
+					</div>
+					<a href="/filament" class="link-ask text-sm pt-3 border-t border-line">Filament &amp; spares &rarr;</a>
 				</div>
 			</div>
-
-			<div class="nouveau-card p-6 flex flex-col justify-between hover:shadow-xl transition-shadow">
-				<div>
-					<span class="text-xs font-mono text-[#17C3B2] font-semibold uppercase tracking-wider">Pakistan Realities</span>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-lg mt-1 mb-2">3D Printing & Load-Shedding: UPS Sizing</h3>
-					<p class="text-xs text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">
-						How power-loss recovery works, what happens to bed adhesion during power cuts, and how to size a <span class="font-numeral font-bold">600VA–1000VA</span> Pure Sine Wave UPS for continuous overnight printing.
-					</p>
-				</div>
-				<div class="mt-4 pt-3 border-t border-[#E2D7C7] dark:border-[#28303F]">
-					<a href="/support#troubleshoot" class="text-xs font-mono text-[#17C3B2] hover:underline font-semibold">Read UPS Advice &rarr;</a>
-				</div>
-			</div>
-
-			<div class="nouveau-card p-6 flex flex-col justify-between hover:shadow-xl transition-shadow">
-				<div>
-					<span class="text-xs font-mono text-[#FFB400] font-semibold uppercase tracking-wider">Materials Guide</span>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-lg mt-1 mb-2">Printing in Summer Heat: PLA vs PETG vs ABS</h3>
-					<p class="text-xs text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">
-						PLA softens around <span class="font-numeral font-bold">55°C</span>, meaning a phone mount left in a parked car under scorching Karachi summer heat will warp. When to switch to PETG or ABS for functional Pakistani weather.
-					</p>
-				</div>
-				<div class="mt-4 pt-3 border-t border-[#E2D7C7] dark:border-[#28303F]">
-					<a href="/filament" class="text-xs font-mono text-[#FFB400] hover:underline font-semibold">Compare Filaments &rarr;</a>
-				</div>
-			</div>
-
-			<div class="nouveau-card p-6 flex flex-col justify-between hover:shadow-xl transition-shadow">
-				<div>
-					<span class="text-xs font-mono text-[#3DDC84] font-semibold uppercase tracking-wider">University Students</span>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-lg mt-1 mb-2">3D Printing for Final Year Projects (FYP)</h3>
-					<p class="text-xs text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">
-						Tolerances for bearings and <span class="font-numeral">M3</span> screws, optimizing print orientation for mechanical shear strength, and how to prepare clean STL files for your defense jury.
-					</p>
-				</div>
-				<div class="mt-4 pt-3 border-t border-[#E2D7C7] dark:border-[#28303F]">
-					<a href="/fyp" class="text-xs font-mono text-[#3DDC84] hover:underline font-semibold">Join FYP Clinic &rarr;</a>
-				</div>
-			</div>
-
-			<div class="nouveau-card p-6 flex flex-col justify-between hover:shadow-xl transition-shadow">
-				<div>
-					<span class="text-xs font-mono text-[#2B59FF] font-semibold uppercase tracking-wider">Technology</span>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-lg mt-1 mb-2">FDM vs Resin 3D Printers: Which One?</h3>
-					<p class="text-xs text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">
-						Melted plastic filament (clean, odorless, cheap, great for mechanical parts) vs liquid UV resin (extreme <span class="font-numeral font-bold">9K</span> resolution for jewelers and dental molds).
-					</p>
-				</div>
-				<div class="mt-4 pt-3 border-t border-[#E2D7C7] dark:border-[#28303F]">
-					<a href="/printers" class="text-xs font-mono text-[#2B59FF] hover:underline font-semibold">View Comparisons &rarr;</a>
-				</div>
-			</div>
-
-			<div class="nouveau-card p-6 flex flex-col justify-between hover:shadow-xl transition-shadow">
-				<div>
-					<span class="text-xs font-mono text-[#E83E8C] font-semibold uppercase tracking-wider">Buyer Caution</span>
-					<h3 class="font-display font-bold text-parchment-ink dark:text-white text-lg mt-1 mb-2">3D Printer vs 3D Pen: Don't Buy the Wrong Spool</h3>
-					<p class="text-xs text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">
-						How marketplace listings on Daraz and OLX confuse <span class="font-numeral font-bold">5</span>-meter pen refills with <span class="font-numeral font-bold">1</span>kg printer spools. What diameter and spool width to check before ordering.
-					</p>
-				</div>
-				<div class="mt-4 pt-3 border-t border-[#E2D7C7] dark:border-[#28303F]">
-					<a href="/filament" class="text-xs font-mono text-[#E83E8C] hover:underline font-semibold">Check Spool Specs &rarr;</a>
-				</div>
-			</div>
-
 		</div>
 
 	</div>

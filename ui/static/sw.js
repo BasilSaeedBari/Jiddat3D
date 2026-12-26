@@ -1,7 +1,7 @@
-const CACHE_NAME = 'jiddat3d-cache-v10';
+const CACHE_NAME = 'jiddat3d-cache-v14';
 
 const STATIC_ASSETS = [
-	'/static/css/output.css?v=12',
+	'/static/css/output.css?v=16',
 	'/static/js/htmx.min.js',
 	'/static/js/alpine.min.js',
 	'/static/js/scroll-reveal.js',
@@ -32,25 +32,21 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
 	if (event.request.method !== 'GET') return;
-	
+
 	const url = new URL(event.request.url);
 
-	// Ignore cross-origin requests (e.g. Google Fonts, CDNs)
 	if (url.origin !== self.location.origin) {
 		return;
 	}
-	
-	// API and Admin UI should never be cached
+
 	if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/_/')) {
 		return;
 	}
 
-	// Bypass video streams & HTTP Range requests (206 Partial Content cannot be cached by Cache API)
 	if (event.request.headers.has('range') || url.pathname.startsWith('/static/video/')) {
 		return;
 	}
 
-	// Static assets: Cache-first (only cache full 200 OK responses)
 	if (url.pathname.startsWith('/static/')) {
 		event.respondWith(
 			caches.match(event.request).then((cachedResponse) => {
@@ -69,7 +65,6 @@ self.addEventListener('fetch', (event) => {
 		return;
 	}
 
-	// HTML Pages: Network-first, fallback to cache (only cache successful responses)
 	event.respondWith(
 		fetch(event.request)
 			.then((networkResponse) => {

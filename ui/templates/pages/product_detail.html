@@ -1,176 +1,101 @@
 {{ define "content" }}
-<div class="py-12 bg-parchment-bg dark:bg-[#0C0E12] text-parchment-ink dark:text-[#F4F1EA] min-h-screen transition-colors">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		
-		<!-- Breadcrumbs -->
-		<nav class="flex items-center gap-2 text-xs text-[#635D54] dark:text-[#9DA3AF] mb-8 font-mono">
-			<a href="/" class="hover:text-filament">Home</a>
-			<span>/</span>
-			<a href="/printers" class="hover:text-filament">Specialized 3D Printers</a>
-			<span>/</span>
-			<span class="text-parchment-ink dark:text-white font-semibold">{{ if .Record.name }}{{ .Record.name }}{{ else }}Machine Specifications{{ end }}</span>
+<div class="bg-ivory py-12 sm:py-16 min-h-screen">
+	<div class="max-w-5xl mx-auto px-5 sm:px-8 space-y-12">
+
+		<!-- Breadcrumb -->
+		<nav class="flex items-center gap-2 text-xs font-semibold text-ink-muted" aria-label="Breadcrumb">
+			<a href="/" class="hover:text-purple">Home</a>
+			<span aria-hidden="true">/</span>
+			<a href="/printers" class="hover:text-purple">Machine</a>
+			<span aria-hidden="true">/</span>
+			<span class="text-plum">JXY2-300</span>
 		</nav>
 
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-			
-			<!-- Left Column: Product Visual & Gallery -->
-			<div class="lg:col-span-6 space-y-6">
-				<div class="workshop-card p-8 bg-white dark:bg-[#14181F] border border-[#E2D7C7] dark:border-[#28303F] flex flex-col items-center justify-center relative min-h-[360px] overflow-hidden shadow-sm">
-					<div class="absolute inset-0 bg-grid-pattern opacity-20 pointer-events-none"></div>
-					<div class="text-8xl my-6">🖨️</div>
-					
-					<!-- Tag Badges -->
-					<div class="absolute top-4 left-4 flex gap-2">
-						<span class="px-2.5 py-1 rounded-nouveau-sm bg-filament/10 text-filament border border-filament/30 text-xs font-semibold">
-							Specialized In-House Design
-						</span>
-						<span class="px-2.5 py-1 rounded-nouveau-sm bg-[#3DDC84]/10 text-[#3DDC84] border border-[#3DDC84]/30 text-xs font-semibold">
-							<span class="font-numeral">6</span>-Month Working Warranty
-						</span>
-					</div>
-
-					<div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs font-mono text-[#635D54] dark:text-[#9DA3AF] bg-white/90 dark:bg-[#1A1F29]/80 backdrop-blur-md p-2.5 rounded-nouveau-sm border border-[#E2D7C7] dark:border-[#28303F]">
-						<span>📍 Karachi DHA Lab Built</span>
-						<span class="text-filament font-semibold">100% Open Source</span>
-					</div>
+		<!-- Main Split -->
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+			<div class="lg:col-span-6 space-y-4">
+				<!-- PLACEHOLDER: machine-photo-jxy2-300 -->
+				<div data-placeholder="machine-photo-jxy2-300" class="placeholder-slot aspect-[4/3] bg-lilac/25">
+					<span class="text-xs font-extrabold uppercase tracking-wide text-plum">Placeholder photo</span>
+					<span class="text-sm text-ink-muted max-w-xs">Add a real photo of the JXY2-300 (CoreXY Version 2)</span>
 				</div>
-
-				<!-- Sample Prints Made On This Machine (The Signature Jiddat Proof) -->
-				<div class="p-5 rounded-nouveau-sm bg-white dark:bg-[#14181F] border border-[#E2D7C7] dark:border-[#28303F] shadow-sm">
-					<h4 class="font-display font-semibold text-parchment-ink dark:text-white text-sm mb-3 flex items-center justify-between">
-						<span>Real Parts Fabricated In Our Karachi Lab</span>
-						<span class="text-[11px] font-mono text-filament font-bold">Lab Calibrated</span>
-					</h4>
-					<div class="grid grid-cols-3 gap-3 text-center">
-						<div class="p-2.5 rounded-nouveau-sm bg-parchment-subtle dark:bg-[#1A1F29] border border-[#E2D7C7] dark:border-[#28303F]">
-							<span class="text-[10px] text-[#635D54] dark:text-[#9DA3AF] block truncate">Bracket / Enclosure</span>
-							<span class="text-xs text-parchment-ink dark:text-white font-numeral font-bold block mt-1">42 min</span>
-							<span class="text-xs text-filament font-numeral-italic font-bold">Rs 45</span>
-						</div>
-						<div class="p-2.5 rounded-nouveau-sm bg-parchment-subtle dark:bg-[#1A1F29] border border-[#E2D7C7] dark:border-[#28303F]">
-							<span class="text-[10px] text-[#635D54] dark:text-[#9DA3AF] block truncate">Robotics Gear</span>
-							<span class="text-xs text-parchment-ink dark:text-white font-numeral font-bold block mt-1">35 min</span>
-							<span class="text-xs text-filament font-numeral-italic font-bold">Rs 35</span>
-						</div>
-						<div class="p-2.5 rounded-nouveau-sm bg-parchment-subtle dark:bg-[#1A1F29] border border-[#E2D7C7] dark:border-[#28303F]">
-							<span class="text-[10px] text-[#635D54] dark:text-[#9DA3AF] block truncate">FYP Prototype</span>
-							<span class="text-xs text-parchment-ink dark:text-white font-numeral font-bold block mt-1">3 hrs</span>
-							<span class="text-xs text-filament font-numeral-italic font-bold">Rs 220</span>
-						</div>
-					</div>
-				</div>
+				<p class="text-xs text-ink-muted">
+					Assembled and checked in DHA Phase 1, Karachi &middot; Mon&ndash;Sat, 10 am&ndash;8 pm.
+				</p>
 			</div>
 
-			<!-- Right Column: Specs, Pricing, CTAs -->
 			<div class="lg:col-span-6 space-y-6">
-				
-				<!-- Product Title & Tagline -->
-				<div>
-					<h1 class="font-display text-h1 font-bold text-parchment-ink dark:text-white tracking-tight leading-tight">
-						{{ if .Record.name }}{{ .Record.name }}{{ else }}Specialized Jiddat 3D Printers{{ end }}
-					</h1>
-					<p class="text-base text-[#635D54] dark:text-[#9DA3AF] mt-2 leading-relaxed">
-						{{ if .Record.tagline }}{{ .Record.tagline }}{{ else }}Specialized in-house designed FDM/FFM 3D printer engineered and hand-assembled in our Karachi Lab.{{ end }}
-					</p>
+				<div class="space-y-2">
+					<h1 class="font-serif text-h1 font-bold text-plum leading-tight">JXY2-300</h1>
+					<p class="text-base font-semibold text-purple">CoreXY Version 2 &middot; 300 &times; 300 &times; 300 mm</p>
 				</div>
 
-				<!-- Price & Currency Block (Calligraphic Numbers) -->
-				<div class="p-5 rounded-nouveau-sm bg-white dark:bg-[#14181F] border border-[#E2D7C7] dark:border-[#28303F] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
-					<div>
-						<span class="text-xs text-[#635D54] dark:text-[#9DA3AF] block uppercase tracking-wider font-mono">Confirmed Pakistani Price</span>
-						<div class="text-3xl font-bold font-numeral-italic text-parchment-ink dark:text-white mt-1">
-							{{ if .Record.price }}Rs {{ .Record.price }}{{ else }}Rs 98,000 – 245,000{{ end }}
-						</div>
-						<span class="text-[11px] text-filament mt-1 block font-mono">
-							Custom-calibrated build &bull; 100% Open Source
-						</span>
-					</div>
-
-					<div class="text-left sm:text-right shrink-0">
-						<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-nouveau-sm bg-[#3DDC84]/10 text-[#3DDC84] text-xs font-semibold">
-							<span class="w-2 h-2 rounded-sm bg-[#3DDC84] animate-pulse"></span>
-							Bench Calibrated
-						</span>
-						<span class="block text-[11px] text-[#635D54] dark:text-[#9DA3AF] mt-1 font-mono font-medium">Prepaid Order (IBFT/Raast)</span>
-					</div>
+				<div class="font-serif text-4xl font-bold text-plum">
+					Rs 75,000
+					<span class="block text-sm font-sans font-semibold text-ink-muted mt-1">Fixed price &middot; Prepaid (IBFT / Raast)</span>
 				</div>
 
-				<!-- Action Buttons (WhatsApp First) -->
-				<div class="space-y-3">
-					<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20am%20interested%20in%20ordering%20the%20{{ if .Record.name }}{{ .Record.name }}{{ else }}3D%20Printer{{ end }}%20(Price:%20Rs%20{{ if .Record.price }}{{ .Record.price }}{{ else }}today%27s%20rate{{ end }}).%20Please%20confirm%20build%20schedule." target="_blank" rel="noopener noreferrer" class="btn-whatsapp w-full text-base py-4 shadow-xl justify-center text-center">
-						<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-						<span>Order via WhatsApp (<span class="font-numeral">0300-1318112</span>)</span>
+				<p class="text-base text-ink-body leading-relaxed">
+					Built with sheet metal construction in our Karachi workshop using open-source hardware and locally replaceable parts.
+				</p>
+
+				<div class="flex flex-wrap gap-3">
+					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27d%20like%20to%20order%20or%20ask%20about%20the%20JXY2-300%20(Rs%2075%2C000)." target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-sm px-6 py-3.5">
+						Message on WhatsApp
 					</a>
-					<a href="/schools#tenders" class="btn-secondary w-full text-xs py-3 justify-center text-center">
-						<span>Institutional Order? Request Quotation / Tender Pack &rarr;</span>
-					</a>
+					<a href="/support#warranty" class="btn-outline text-sm px-5 py-3.5">Warranty terms</a>
 				</div>
-
-				<!-- Good For / Not Good For -->
-				<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-					<div class="p-4 rounded-nouveau-sm bg-white dark:bg-[#14181F] border border-[#E2D7C7] dark:border-[#28303F]">
-						<h5 class="font-bold text-[#3DDC84] mb-2 flex items-center gap-1.5">
-							<span>✅</span> Jiddat Advantages:
-						</h5>
-						<ul class="space-y-1 text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">
-							<li>&bull; 100% Open-Source software & hardware</li>
-							<li>&bull; Local parts stocked in Karachi Lab</li>
-							<li>&bull; Zero proprietary cloud lock-in</li>
-						</ul>
-					</div>
-					<div class="p-4 rounded-nouveau-sm bg-white dark:bg-[#14181F] border border-[#E2D7C7] dark:border-[#28303F]">
-						<h5 class="font-bold text-filament mb-2 flex items-center gap-1.5">
-							<span>⚠️</span> Operational Policy:
-						</h5>
-						<ul class="space-y-1 text-[#635D54] dark:text-[#9DA3AF] leading-relaxed">
-							<li>&bull; 100% Prepaid Orders (No COD)</li>
-							<li>&bull; Advise pure sine wave UPS for load shedding</li>
-						</ul>
-					</div>
-				</div>
-
-				<!-- Plain-English Specifications Table -->
-				<div class="border border-[#E2D7C7] dark:border-[#28303F] rounded-nouveau-sm overflow-hidden bg-white dark:bg-[#14181F]">
-					<div class="px-5 py-3.5 bg-parchment-subtle dark:bg-[#1A1F29] border-b border-[#E2D7C7] dark:border-[#28303F] font-display font-semibold text-sm text-parchment-ink dark:text-white">
-						Engineering Specifications
-					</div>
-					<div class="divide-y divide-[#E2D7C7] dark:divide-[#28303F] text-xs">
-						<div class="p-3.5 flex justify-between">
-							<span class="text-[#635D54] dark:text-[#9DA3AF]">Technology</span>
-							<span class="text-parchment-ink dark:text-white font-medium">FDM / FFM (Fused Filament Manufacturing)</span>
-						</div>
-						<div class="p-3.5 flex justify-between">
-							<span class="text-[#635D54] dark:text-[#9DA3AF]">Firmware</span>
-							<span class="text-[#3DDC84] font-medium font-mono">100% Open Source (Klipper / Marlin)</span>
-						</div>
-						<div class="p-3.5 flex justify-between">
-							<span class="text-[#635D54] dark:text-[#9DA3AF]">Power-Loss Resume</span>
-							<span class="text-[#3DDC84] font-medium">Automatic Coordinate Resume</span>
-						</div>
-						<div class="p-3.5 flex justify-between">
-							<span class="text-[#635D54] dark:text-[#9DA3AF]">Supported Filament</span>
-							<span class="text-parchment-ink dark:text-white font-mono font-medium">PLA, PETG, TPU, ABS (1.75mm standard)</span>
-						</div>
-						<div class="p-3.5 flex justify-between">
-							<span class="text-[#635D54] dark:text-[#9DA3AF]">Warranty Cover</span>
-							<span class="text-parchment-ink dark:text-white font-medium"><span class="font-numeral font-bold">6</span>-Month Working Warranty & Edu Warranty</span>
-						</div>
-						<div class="p-3.5 flex justify-between">
-							<span class="text-[#635D54] dark:text-[#9DA3AF]">Order & Payment</span>
-							<span class="text-parchment-ink dark:text-white font-medium">100% Prepaid (IBFT / Raast) &bull; Built to Order</span>
-						</div>
-					</div>
-				</div>
-
-				<!-- What You'll Need Checklist -->
-				<div class="p-4 rounded-nouveau-sm bg-white dark:bg-[#14181F] border border-[#E2D7C7] dark:border-[#28303F] text-xs text-[#635D54] dark:text-[#9DA3AF] space-y-2">
-					<h5 class="font-bold text-parchment-ink dark:text-white">Included With Every Custom Build:</h5>
-					<p>&bull; <strong>Included:</strong> Assembled & bench-calibrated machine, tool set, open slicer profiles, test print benchmark certificate, WhatsApp engineer setup guidance.</p>
-				</div>
-
 			</div>
-
 		</div>
+
+		<!-- Confirmed Facts Table -->
+		<div class="bg-white rounded-card p-6 sm:p-8 border border-line shadow-soft space-y-5">
+			<h2 class="font-serif text-2xl font-bold text-plum">Overview</h2>
+			<dl class="divide-y divide-line text-sm">
+				<div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+					<dt class="font-semibold text-ink-muted">Model</dt>
+					<dd class="sm:col-span-2 font-bold text-plum">JXY2-300 (CoreXY Version 2)</dd>
+				</div>
+				<div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+					<dt class="font-semibold text-ink-muted">Build volume</dt>
+					<dd class="sm:col-span-2 font-bold text-plum">300 &times; 300 &times; 300 mm</dd>
+				</div>
+				<div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+					<dt class="font-semibold text-ink-muted">Construction</dt>
+					<dd class="sm:col-span-2 font-bold text-plum">Sheet metal</dd>
+				</div>
+				<div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+					<dt class="font-semibold text-ink-muted">Price</dt>
+					<dd class="sm:col-span-2 font-bold text-plum">Rs 75,000 (fixed)</dd>
+				</div>
+				<div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+					<dt class="font-semibold text-ink-muted">Warranty</dt>
+					<dd class="sm:col-span-2 text-ink-body">6-month working warranty &mdash; <a href="/support#warranty" class="text-purple font-semibold hover:underline">read full terms</a>.</dd>
+				</div>
+				<div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
+					<dt class="font-semibold text-ink-muted">Build &amp; support</dt>
+					<dd class="sm:col-span-2 text-ink-body">Karachi workshop (DHA Phase 1), direct WhatsApp support on <a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20have%20a%20question%20about%20the%20JXY2-300." target="_blank" rel="noopener noreferrer" class="text-whatsapp font-semibold hover:underline">0300-1318112</a>.</dd>
+				</div>
+			</dl>
+
+			<!-- PLACEHOLDER: jxy2-300-specs -->
+			<div data-placeholder="jxy2-300-specs" class="placeholder-slot py-6 mt-4">
+				<span class="text-xs font-extrabold uppercase tracking-wide text-plum">Placeholder specs</span>
+				<span class="text-xs text-ink-muted max-w-md">Add hotend, extruder, bed, controller board, firmware, power, and lead time specs for the JXY2-300 here.</span>
+			</div>
+		</div>
+
+		<!-- Have a print instead? -->
+		<div class="rounded-block bg-sky/75 p-7 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+			<div class="space-y-1.5 max-w-lg">
+				<h2 class="font-serif text-2xl font-bold text-plum">Just need a part printed?</h2>
+				<p class="text-sm text-plum leading-relaxed">Upload your .3MF, .OBJ, or .STL file for an instant estimate, or send a photo on WhatsApp.</p>
+			</div>
+			<a href="/instant-quote" class="inline-flex items-center justify-center px-5 py-3 rounded-[9px] bg-plum hover:bg-purple text-white font-bold text-sm whitespace-nowrap transition-colors">
+				Instant Quote &rarr;
+			</a>
+		</div>
+
 	</div>
 </div>
 {{ end }}

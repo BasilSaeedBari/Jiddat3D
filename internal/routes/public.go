@@ -1,7 +1,6 @@
 package routes
 
 import (
-	"fmt"
 	"html"
 	"net/http"
 	"net/mail"
@@ -25,21 +24,21 @@ func RegisterPublicRoutes(app core.App) {
 			source := strings.TrimSpace(c.Request.FormValue("source"))
 
 			if email == "" {
-				return c.HTML(http.StatusBadRequest, `<div class="text-red-400 text-xs mt-2">Email is required.</div>`)
+				return c.HTML(http.StatusBadRequest, `<div class="text-red-700 text-xs mt-2 font-semibold">Email is required.</div>`)
 			}
 			parsed, err := mail.ParseAddress(email)
 			if err != nil || parsed.Address != email {
-				return c.HTML(http.StatusBadRequest, `<div class="text-red-400 text-xs mt-2">Please enter a valid email address.</div>`)
+				return c.HTML(http.StatusBadRequest, `<div class="text-red-700 text-xs mt-2 font-semibold">Please enter a valid email address.</div>`)
 			}
 
 			if existing, _ := app.FindFirstRecordByFilter("subscribers", "email = {:email}", dbx.Params{"email": email}); existing != nil {
-				return c.HTML(http.StatusOK, `<div class="text-filament text-xs mt-2 font-mono">You are already subscribed. Thanks!</div>`)
+				return c.HTML(http.StatusOK, `<div class="text-purple text-xs mt-2 font-semibold">You are already subscribed. Thanks!</div>`)
 			}
 
 			collection, err := app.FindCollectionByNameOrId("subscribers")
 			if err != nil {
 				app.Logger().Error("Failed to find subscribers collection: " + err.Error())
-				return c.HTML(http.StatusInternalServerError, `<div class="text-red-400 text-xs mt-2">Internal server error.</div>`)
+				return c.HTML(http.StatusInternalServerError, `<div class="text-red-700 text-xs mt-2 font-semibold">Internal server error.</div>`)
 			}
 
 			record := core.NewRecord(collection)
@@ -49,10 +48,10 @@ func RegisterPublicRoutes(app core.App) {
 
 			if err := app.Save(record); err != nil {
 				app.Logger().Error("Failed to save subscriber: " + err.Error())
-				return c.HTML(http.StatusInternalServerError, `<div class="text-red-400 text-xs mt-2">Could not complete subscription. Please try again.</div>`)
+				return c.HTML(http.StatusInternalServerError, `<div class="text-red-700 text-xs mt-2 font-semibold">Could not complete subscription. Please try again.</div>`)
 			}
 
-			return c.HTML(http.StatusOK, `<div class="text-[#3DDC84] font-medium text-xs mt-2 font-mono">✓ Subscribed. We will keep you updated.</div>`)
+			return c.HTML(http.StatusOK, `<div class="text-whatsapp font-bold text-xs mt-2">Subscribed. We will keep you updated.</div>`)
 		})
 
 		e.Router.POST("/api/contact/submit", func(c *core.RequestEvent) error {
@@ -62,12 +61,12 @@ func RegisterPublicRoutes(app core.App) {
 			message := strings.TrimSpace(c.Request.FormValue("message"))
 
 			if name == "" || contactMethod == "" || message == "" {
-				return c.HTML(http.StatusBadRequest, `<div class="p-4 bg-red-500/10 border border-red-500 text-red-400 rounded-lg text-xs font-mono">Please fill in all required fields.</div>`)
+				return c.HTML(http.StatusBadRequest, `<div class="p-4 bg-red-50 border border-red-300 text-red-800 rounded-xl text-sm font-semibold">Please fill in all required fields.</div>`)
 			}
 
 			collection, err := app.FindCollectionByNameOrId("contact_submissions")
 			if err != nil {
-				return c.HTML(http.StatusInternalServerError, `<div class="p-4 bg-red-500/10 border border-red-500 text-red-400 rounded-lg text-xs font-mono">Internal server error.</div>`)
+				return c.HTML(http.StatusInternalServerError, `<div class="p-4 bg-red-50 border border-red-300 text-red-800 rounded-xl text-sm font-semibold">Internal server error.</div>`)
 			}
 
 			record := core.NewRecord(collection)
@@ -78,7 +77,7 @@ func RegisterPublicRoutes(app core.App) {
 			record.Set("status", "new")
 
 			if err := app.Save(record); err != nil {
-				return c.HTML(http.StatusInternalServerError, `<div class="p-4 bg-red-500/10 border border-red-500 text-red-400 rounded-lg text-xs font-mono">Failed to save inquiry.</div>`)
+				return c.HTML(http.StatusInternalServerError, `<div class="p-4 bg-red-50 border border-red-300 text-red-800 rounded-xl text-sm font-semibold">Failed to save inquiry.</div>`)
 			}
 
 			// Fire and forget email notification, logging failures
@@ -88,7 +87,7 @@ func RegisterPublicRoutes(app core.App) {
 				}
 			}()
 
-			return c.HTML(http.StatusOK, `<div class="p-6 text-center bg-[#14181F] border border-[#3DDC84]/50 rounded-xl"><h3 class="font-display font-bold text-xl text-[#3DDC84] mb-2">Inquiry Received</h3><p class="text-xs text-[#9DA3AF] leading-relaxed">Thank you, `+html.EscapeString(name)+`. Our team in Karachi will reply via WhatsApp or email shortly.</p></div>`)
+			return c.HTML(http.StatusOK, `<div class="p-8 text-center bg-sage/40 border border-whatsapp/30 rounded-card space-y-2"><h3 class="font-serif font-bold text-2xl text-plum">Message received</h3><p class="text-sm text-plum leading-relaxed">Thank you, `+html.EscapeString(name)+`. Our Karachi workshop will reply via WhatsApp or email soon.</p></div>`)
 		})
 		
 		// Serve static assets from ui/static
@@ -145,8 +144,12 @@ func RegisterPublicRoutes(app core.App) {
 			}
 
 			// 2. Dynamic page render
-			pageName := resolvePageAlias(strings.TrimPrefix(reqPath, "/"))
+			rawPath := strings.TrimPrefix(reqPath, "/")
 			siteMap := loadSiteMap(app)
+			if rawPath == "find-my-printer" || rawPath == "quiz" {
+				return serveNotFound(c, siteMap)
+			}
+			pageName := resolvePageAlias(rawPath)
 			data := compiler.TemplateData{
 				Site: siteMap,
 				List: loadPageList(app, pageName),
@@ -171,8 +174,6 @@ func resolvePageAlias(name string) string {
 		return "products"
 	case "schools-and-universities":
 		return "schools"
-	case "find-my-printer":
-		return "quiz"
 	case "fyp", "print-service":
 		return "print_service"
 	case "parts":
@@ -244,15 +245,22 @@ func serveContentDetail(app core.App, c *core.RequestEvent, cType, tmplName stri
 
 func serveProductDetail(app core.App, c *core.RequestEvent) error {
 	siteMap := loadSiteMap(app)
-	slug := c.Request.PathValue("slug")
-	record, _ := app.FindFirstRecordByFilter("products", "slug = {:slug}", dbx.Params{"slug": slug})
-	if record == nil {
+	slug := strings.ToLower(strings.TrimSpace(c.Request.PathValue("slug")))
+	// Public site currently offers only the JXY2-300 (DB records and admin routes remain intact).
+	if slug != "jxy2-300" {
 		return serveNotFound(c, siteMap)
 	}
 
-	recMap := record.PublicExport()
+	recMap := map[string]any{
+		"name":         "JXY2-300",
+		"slug":         "jxy2-300",
+		"tagline":      "CoreXY Version 2 · 300 × 300 × 300 mm · Sheet metal construction",
+		"price":        75000,
+		"currency":     "PKR",
+		"availability": "in-stock",
+	}
 	data := compiler.TemplateData{
-		Title:  fmt.Sprintf("%v Price in Pakistan", recMap["name"]),
+		Title:  "JXY2-300 CoreXY 3D Printer",
 		Site:   siteMap,
 		Record: recMap,
 	}

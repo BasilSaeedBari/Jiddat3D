@@ -1,108 +1,44 @@
 {{ define "footer" }}
-<footer class="bg-[#131217] text-[#F2EFE9] pt-16 pb-12 border-t-2 border-filament">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<footer class="bg-ivory pt-12 pb-28 md:pb-16">
+	<div class="max-w-6xl mx-auto px-5 sm:px-8">
+		<div class="gold-rule mb-12" aria-hidden="true"></div>
 
-		<!-- Architectural Trust Strip -->
-		<div class="grid grid-cols-2 lg:grid-cols-4 gap-8 pb-12 mb-12 border-b border-[#2E2939] text-xs">
-			<div class="space-y-1.5">
-				<div class="font-mono text-[10px] uppercase tracking-widest text-filament">01 &middot; Warranty</div>
-				<h5 class="font-display font-bold text-sm text-[#F2EFE9]">6-Month &amp; Edu Warranty</h5>
-				<p class="text-[#A39DAE] leading-relaxed">Working bench warranty with clear claim terms plus STEAM Education packages.</p>
-			</div>
-			<div class="space-y-1.5">
-				<div class="font-mono text-[10px] uppercase tracking-widest text-filament">02 &middot; Builds</div>
-				<h5 class="font-display font-bold text-sm text-[#F2EFE9]">Prepaid Custom Builds</h5>
-				<p class="text-[#A39DAE] leading-relaxed">Prepaid via IBFT &amp; Raast with NTN invoices. Bench-calibrated in Karachi.</p>
-			</div>
-			<div class="space-y-1.5">
-				<div class="font-mono text-[10px] uppercase tracking-widest text-filament">03 &middot; Sovereignty</div>
-				<h5 class="font-display font-bold text-sm text-[#F2EFE9]">100% Open Source</h5>
-				<p class="text-[#A39DAE] leading-relaxed">CAD models, Klipper/Marlin configs, and wiring schematics remain open forever.</p>
-			</div>
-			<div class="space-y-1.5">
-				<div class="font-mono text-[10px] uppercase tracking-widest text-filament">04 &middot; Direct Lab</div>
-				<h5 class="font-display font-bold text-sm text-[#F2EFE9]">Karachi Engineer Support</h5>
-				<p class="text-[#A39DAE] leading-relaxed">Direct WhatsApp troubleshooting and stocked spares: <span class="font-numeral text-filament">0300-1318112</span>.</p>
-			</div>
-		</div>
+		<div class="text-center max-w-2xl mx-auto space-y-4">
+			<p class="font-serif font-semibold text-lg text-plum">Jiddat3D &middot; Karachi, Pakistan</p>
+			<p class="text-sm text-ink-body leading-relaxed">
+				In-house open-source 3D printers, custom printed parts, and hands-on workshops from our Karachi workshop.
+			</p>
 
-		<!-- Main Columns -->
-		<div class="grid grid-cols-1 md:grid-cols-5 gap-10 mb-12">
+			<nav class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 pt-2 text-sm font-semibold text-plum" aria-label="Footer navigation">
+				<a href="/gallery" class="hover:text-purple transition-colors">Gallery</a>
+				<span class="text-line-strong" aria-hidden="true">&middot;</span>
+				<a href="/printers" class="hover:text-purple transition-colors">Machine</a>
+				<span class="text-line-strong" aria-hidden="true">&middot;</span>
+				<a href="/workshops" class="hover:text-purple transition-colors">Workshop</a>
+				<span class="hidden sm:inline text-line-strong" aria-hidden="true">&middot;</span>
+				<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27m%20getting%20in%20touch%20from%20your%20website%20footer." target="_blank" rel="noopener noreferrer" class="text-whatsapp hover:underline">Contact on WhatsApp</a>
+			</nav>
 
-			<!-- Brand Column -->
-			<div class="md:col-span-2 space-y-5">
-				<div class="flex items-center gap-3">
-					<div class="h-10 px-2.5 py-1 rounded-[6px] bg-white/[0.97] border border-white/25 flex items-center justify-center">
-						<img src="/static/img/logo/JiddatBrightTrasnparent-removebg-preview.png" alt="Jiddat3D" class="h-7 w-auto object-contain">
-					</div>
-					<div class="flex flex-col">
-						<span class="font-display font-extrabold text-xl tracking-tight text-[#F2EFE9] leading-none">JIDDAT<span class="text-filament">3D</span></span>
-						<span class="text-[9px] text-plum-light font-mono tracking-widest uppercase leading-none mt-1">Karachi Engineering Lab</span>
-					</div>
-				</div>
-				<p class="text-sm text-[#A39DAE] leading-relaxed max-w-sm">
-					Sovereign hardware engineering in Karachi. We design specialized, 100% open-source FDM/FFM 3D printers and are prototyping rapid PCB and desktop CNC systems.
-				</p>
+			<nav class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-ink-muted" aria-label="More pages">
+				<a href="/print-service" class="hover:text-purple transition-colors">Print Service</a>
+				<a href="/instant-quote" class="hover:text-purple transition-colors">Instant Quote</a>
+				<a href="/filament" class="hover:text-purple transition-colors">Filament &amp; Spares</a>
+				<a href="/schools" class="hover:text-purple transition-colors">Schools &amp; Labs</a>
+				<a href="/learn" class="hover:text-purple transition-colors">Handbook</a>
+				<a href="/projects" class="hover:text-purple transition-colors">Projects</a>
+				<a href="/blog" class="hover:text-purple transition-colors">Blog</a>
+				<a href="/community" class="hover:text-purple transition-colors">Community</a>
+				<a href="/support" class="hover:text-purple transition-colors">Warranty</a>
+				<a href="/about" class="hover:text-purple transition-colors">About</a>
+				<a href="/contact" class="hover:text-purple transition-colors">Contact</a>
+			</nav>
 
-				<div class="pt-1 text-xs space-y-1.5 font-mono text-[#A39DAE]">
-					<p><span class="text-[#F2EFE9]">HQ:</span> DHA Phase 1, Karachi, Sindh, Pakistan</p>
-					<p><span class="text-[#F2EFE9]">WhatsApp:</span> <a href="https://wa.me/923001318112" class="text-filament hover:underline">+92 300 1318112</a></p>
-					<p><span class="text-[#F2EFE9]">Email:</span> <a href="mailto:info@jiddat3d.com" class="text-[#F2EFE9] hover:text-filament transition-colors">info@jiddat3d.com</a></p>
-					<p><span class="text-[#F2EFE9]">Hours:</span> Mon &ndash; Sat, 10:00 AM &ndash; 8:00 PM PKT</p>
-				</div>
+			<div class="pt-5 max-w-sm mx-auto">
+				{{ template "newsletter_form" . }}
 			</div>
 
-			<!-- Machines -->
-			<div class="space-y-3">
-				<h4 class="font-mono text-[11px] tracking-widest uppercase text-plum-light">Machines &amp; R&amp;D</h4>
-				<ul class="space-y-2 text-sm text-[#D6D1DE]">
-					<li><a href="/printers" class="hover:text-filament transition-colors">Specialized 3D Printers</a></li>
-					<li><a href="/printers/jiddat-apex-corexy" class="hover:text-filament transition-colors">Jiddat Apex CoreXY</a></li>
-					<li><a href="/printers/jiddat-mark-1" class="hover:text-filament transition-colors">Jiddat Mark-1 Desktop</a></li>
-					<li><a href="/printers/jiddat-edu-maker" class="hover:text-filament transition-colors">Jiddat Edu-Maker V2</a></li>
-					<li><a href="/printers/jiddat-l500-workstation" class="hover:text-filament transition-colors">Jiddat L-500 Large-Format</a></li>
-					<li><a href="/printers/jiddat-precision-resin" class="text-filament hover:underline font-mono text-xs">MSLA Resin (R&amp;D)</a></li>
-					<li><a href="/filament" class="text-filament hover:underline font-mono text-xs">Filament Line (In Plan)</a></li>
-				</ul>
-			</div>
-
-			<!-- Services & Labs -->
-			<div class="space-y-3">
-				<h4 class="font-mono text-[11px] tracking-widest uppercase text-plum-light">Services &amp; Labs</h4>
-				<ul class="space-y-2 text-sm text-[#D6D1DE]">
-					<li><a href="/instant-quote" class="text-filament font-semibold hover:underline">Instant 3D Slicer &rarr;</a></li>
-					<li><a href="/print-service" class="hover:text-filament transition-colors">Print Service / FYP Clinic</a></li>
-					<li><a href="/schools" class="hover:text-filament transition-colors">School STEAM Labs</a></li>
-					<li><a href="/workshops" class="hover:text-filament transition-colors">Hands-on Workshops</a></li>
-					<li><a href="/find-my-printer" class="hover:text-filament transition-colors">Machine Finder Quiz</a></li>
-					<li><a href="/schools#tenders" class="hover:text-filament transition-colors">EPADS &amp; PPRA Tenders</a></li>
-				</ul>
-			</div>
-
-			<!-- Trust & Docs -->
-			<div class="space-y-3">
-				<h4 class="font-mono text-[11px] tracking-widest uppercase text-plum-light">Trust &amp; Open Source</h4>
-				<ul class="space-y-2 text-sm text-[#D6D1DE]">
-					<li><a href="/support" class="hover:text-filament transition-colors">6-Month &amp; Edu Warranty</a></li>
-					<li><a href="/about#open-source" class="hover:text-filament transition-colors">100% Open Source Pledge</a></li>
-					<li><a href="/gallery" class="hover:text-filament transition-colors">Lab Fabrications</a></li>
-					<li><a href="/learn" class="hover:text-filament transition-colors">Maker Handbook</a></li>
-					<li><a href="/blog" class="hover:text-filament transition-colors">Lab Dispatches (Blog)</a></li>
-					<li><a href="/contact" class="hover:text-filament transition-colors">Contact Karachi Lab</a></li>
-				</ul>
-			</div>
-		</div>
-
-		<!-- Payment & Bottom Bar -->
-		<div class="pt-8 border-t border-[#2E2939] flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#A39DAE]">
-			<div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-				<span class="text-[#F2EFE9]">Prepaid Only:</span>
-				<span class="px-2.5 py-1 rounded-[4px] border border-[#3E314A] bg-[#1F1B26]">IBFT Bank Transfer</span>
-				<span class="px-2.5 py-1 rounded-[4px] border border-[#3E314A] bg-[#1F1B26]">Raast</span>
-				<span class="px-2.5 py-1 rounded-[4px] border border-[#3E314A] bg-[#1F1B26]">Institutional PO</span>
-			</div>
-			<p class="font-mono text-[11px]">
-				&copy; 2026 Jiddat3D Karachi &middot; Open Source Hardware &middot; No Weapons Policy
+			<p class="pt-4 text-xs text-ink-muted">
+				DHA Phase 1, Karachi &middot; <a href="mailto:info@jiddat3d.com" class="hover:text-purple underline underline-offset-2">info@jiddat3d.com</a> &middot; <a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20have%20a%20question." target="_blank" rel="noopener noreferrer" class="hover:text-purple underline underline-offset-2">0300-1318112</a>
 			</p>
 		</div>
 	</div>

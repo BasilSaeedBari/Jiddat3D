@@ -1,20 +1,18 @@
 {{ define "base" }}
 <!DOCTYPE html>
-<html lang="en" data-type="product" class="scroll-smooth dark">
+<html lang="en" class="scroll-smooth">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="page-type" content="product">
-	<meta name="site-kind" content="tech">
-	<title>{{ if .Title }}{{ .Title }} | Jiddat3D Pakistan{{ else }}Jiddat3D | Specialized 3D Printers & Engineering Innovation Lab Pakistan{{ end }}</title>
-	<meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}Specialized in-house designed FDM/FFM 3D printers, 100% open source configs, 6-Month Working & Education Warranty in Pakistan. Prepaid builds from our Karachi Engineering Lab. WhatsApp: 0300-1318112.{{ end }}">
-	
+	<title>{{ if .Title }}{{ .Title }} | Jiddat3D Karachi{{ else }}Jiddat3D — 3D Printers &amp; Printed Things, Built in Karachi{{ end }}</title>
+	<meta name="description" content="{{ if .Description }}{{ .Description }}{{ else }}In-house open-source 3D printers, custom printed parts, and workshops from Jiddat3D in DHA Phase 1, Karachi. Message us on WhatsApp: 0300-1318112.{{ end }}">
+
 	<!-- OpenGraph & Social Cards -->
-	<meta property="og:title" content="{{ if .Title }}{{ .Title }} | Jiddat3D{{ else }}Specialized 3D Printers & Engineering Innovation | Jiddat3D{{ end }}">
-	<meta property="og:description" content="Specialized in-house designed 3D printers, 100% open source architecture, school STEAM labs, and prepaid custom engineering services in Pakistan. Dispatched directly from Karachi.">
+	<meta property="og:title" content="{{ if .Title }}{{ .Title }} | Jiddat3D{{ else }}Jiddat3D — Built in Karachi{{ end }}">
+	<meta property="og:description" content="3D printers and printed things, designed, built, and supported in Karachi. Chat with us on WhatsApp.">
 	<meta property="og:image" content="/static/img/logo/JiddatBrightTrasnparent-removebg-preview.png">
 	<meta property="og:type" content="website">
-	<meta name="theme-color" content="#5A4769">
+	<meta name="theme-color" content="#FBF7F0">
 
 	<!-- Favicons & App Icons -->
 	<link rel="icon" href="/static/img/favicon.ico" sizes="any">
@@ -22,94 +20,25 @@
 	<link rel="icon" type="image/png" sizes="16x16" href="/static/img/favicon-16x16.png">
 	<link rel="apple-touch-icon" sizes="180x180" href="/static/img/apple-touch-icon.png">
 
-	<!-- Pre-render Theme Initialization (prevents FOUC) -->
-	<script>
-		(function() {
-			try {
-				const saved = localStorage.getItem('jiddat_theme');
-				if (saved === 'light') {
-					document.documentElement.classList.remove('dark');
-				} else if (saved === 'dark') {
-					document.documentElement.classList.add('dark');
-				} else {
-					document.documentElement.classList.add('dark');
-				}
-			} catch (e) {}
-		})();
-
-		function toggleTheme() {
-			const isDark = document.documentElement.classList.contains('dark');
-			if (isDark) {
-				document.documentElement.classList.remove('dark');
-				try { localStorage.setItem('jiddat_theme', 'light'); } catch (e) {}
-			} else {
-				document.documentElement.classList.add('dark');
-				try { localStorage.setItem('jiddat_theme', 'dark'); } catch (e) {}
-			}
-			window.dispatchEvent(new CustomEvent('theme-changed', { detail: { theme: isDark ? 'light' : 'dark' } }));
-		}
-	</script>
-
-	<!-- Fonts: Bricolage Grotesque (Display) + Instrument Serif (Editorial Italic) + Figtree (Body) + Martian Mono (CAD Specs/Numerals) + Noto Nastaliq Urdu -->
+	<!-- Fonts: Fraunces (Soft Serif Headings) + Nunito (Rounded Sans Body) + Noto Nastaliq Urdu -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Martian+Mono:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
-	
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
+
 	<!-- Styles -->
-	<link rel="stylesheet" href="/static/css/output.css?v=12">
-	
-	<!-- Inline Preloader Style & Logic -->
+	<link rel="stylesheet" href="/static/css/output.css?v=16">
+
 	<style>
-		#preloader {
-			position: fixed;
-			inset: 0;
-			z-index: 9999;
-			display: flex;
-			flex-direction: column;
-			align-items: center;
-			justify-content: center;
-			transition: opacity 0.3s ease, visibility 0.3s ease;
-		}
-		html:not(.dark) #preloader {
-			background-color: #F1EEEA;
-			color: #17151C;
-		}
-		html.dark #preloader {
-			background-color: #131217;
-			color: #F2EFE9;
-		}
-		.preloader-mark {
-			max-width: 130px;
-		}
-		body.loaded #preloader {
-			opacity: 0;
-			visibility: hidden;
-			pointer-events: none;
-		}
 		[x-cloak] { display: none !important; }
 	</style>
-	<script>
-		document.addEventListener("DOMContentLoaded", () => {
-			const finishLoad = () => document.body.classList.add('loaded');
-			window.addEventListener("load", finishLoad);
-			setTimeout(finishLoad, 400); // Snappy fallback
-		});
-	</script>
-	
+
 	<!-- JS Libraries -->
 	<script src="/static/js/htmx.min.js" defer></script>
 	<script src="/static/js/alpine.min.js" defer></script>
 	<script src="/static/js/scroll-reveal.js" defer></script>
 	<script src="/static/js/sw-register.js" defer></script>
 </head>
-<body class="font-sans text-parchment-ink dark:text-ink bg-parchment-bg dark:bg-workshop-bg antialiased flex flex-col min-h-screen selection:bg-filament selection:text-[#131217] pb-16 md:pb-0 transition-colors duration-200">
-	<!-- Preloader -->
-	<div id="preloader">
-		<div class="px-4 py-2 rounded-[6px] bg-white/[0.97] border border-[#CFC9BE] mb-4">
-			<img src="/static/img/logo/JiddatBrightTrasnparent-removebg-preview.png" alt="Jiddat3D Loading..." class="preloader-mark">
-		</div>
-		<p class="text-[11px] font-mono tracking-widest text-parchment-muted dark:text-ink-muted uppercase">Jiddat3D · Karachi Lab</p>
-	</div>
+<body class="bg-ivory text-ink-body font-sans antialiased flex flex-col min-h-screen selection:bg-lavender selection:text-plum">
 
 	<!-- Global Header & Navigation -->
 	{{ template "nav" . }}
@@ -122,44 +51,19 @@
 	<!-- Global Footer -->
 	{{ template "footer" . }}
 
-	<!-- Floating Sticky WhatsApp Widget (desktop/tablet only; mobile uses bottom nav Chat button) -->
-	<div class="hidden md:flex fixed bottom-6 right-6 z-50 flex-col items-end gap-2 group" x-data="{ expanded: false }">
-		<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum%20Jiddat3D.%20I%20have%20an%20inquiry%20about%20your%203D%20printers%20and%20services." target="_blank" rel="noopener noreferrer" class="relative flex items-center justify-center w-13 h-13 p-3.5 bg-whatsapp hover:bg-whatsapp-hover text-white rounded-[8px] shadow-card transition-all duration-200 hover:-translate-y-0.5 active:scale-95 focus:outline-none border border-whatsapp-dark" title="Chat on WhatsApp (0300-1318112)" aria-label="WhatsApp Business Contact">
-			<svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
-				<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
-			</svg>
-		</a>
-	</div>
-
-	<!-- Mobile Thumb-Friendly Bottom Navigation Bar -->
-	<nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-parchment-surface/95 dark:bg-workshop-surface/95 backdrop-blur-md border-t border-parchment-border dark:border-workshop-border px-2 py-2 flex items-center justify-around text-[11px] text-parchment-muted dark:text-ink-muted">
-		<a href="/" class="flex flex-col items-center gap-0.5 hover:text-filament py-1 transition-colors">
-			<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-			<span>Home</span>
-		</a>
-		<a href="/printers" class="flex flex-col items-center gap-0.5 hover:text-filament py-1 transition-colors">
-			<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-			<span>Printers</span>
-		</a>
-		<a href="/instant-quote" class="flex flex-col items-center gap-0.5 text-filament font-semibold py-1 transition-colors">
-			<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-			<span>Quote</span>
-		</a>
-		<a href="/schools" class="flex flex-col items-center gap-0.5 hover:text-filament py-1 transition-colors">
-			<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/></svg>
-			<span>Schools</span>
-		</a>
-		<button onclick="toggleTheme()" class="flex flex-col items-center gap-0.5 hover:text-filament py-1 transition-colors" aria-label="Toggle Theme">
-			<svg class="w-5 h-5 hidden dark:block text-accent-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 3v1m0 16v1m9-9h-1M4 9h-1m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-			<svg class="w-5 h-5 block dark:hidden text-parchment-ink" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-			<span class="dark:hidden">Dark</span>
-			<span class="hidden dark:inline">Light</span>
-		</button>
-		<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20want%20to%20inquire%20about%203D%20printers." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-0.5 text-whatsapp font-semibold py-1">
-			<svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-			<span>Chat</span>
-		</a>
-	</nav>
+	<!-- Floating WhatsApp Button (phones only) -->
+	<a
+		href="https://wa.me/923001318112?text={{ if .Title }}Hi%20Jiddat3D%2C%20I%27m%20reaching%20out%20from%20your%20{{ .Title | urlquery }}%20page.{{ else }}Hi%20Jiddat3D%2C%20I%27d%20like%20to%20ask%20about%20a%203D%20print%20or%20printer.{{ end }}"
+		target="_blank"
+		rel="noopener noreferrer"
+		aria-label="Chat with Jiddat3D on WhatsApp"
+		class="md:hidden fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-whatsapp hover:bg-whatsapp-hover text-white font-bold text-sm shadow-lg active:scale-95 transition-all"
+	>
+		<svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+			<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+		</svg>
+		<span>WhatsApp</span>
+	</a>
 </body>
 </html>
 {{ end }}

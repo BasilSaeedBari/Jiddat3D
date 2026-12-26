@@ -5,277 +5,157 @@
 @layer base {
 	html {
 		scroll-behavior: smooth;
-	}
-
-	/* Light Mode (Warm Stone-Ash & Charcoal Ink) */
-	html:not(.dark) {
-		background-color: #F1EEEA;
-		color: #17151C;
-	}
-	html:not(.dark) body {
-		background-color: #F1EEEA;
-		color: #17151C;
-	}
-
-	/* Dark Mode (Deep Charcoal & Dusty Purple Undercast) */
-	html.dark {
-		background-color: #131217;
-		color: #F2EFE9;
-	}
-	html.dark body {
-		background-color: #131217;
-		color: #F2EFE9;
+		background-color: #FBF7F0;
+		color: #3B2350;
+		color-scheme: light;
 	}
 
 	body {
-		font-family: 'Figtree', system-ui, sans-serif;
+		background-color: #FBF7F0;
+		color: #43334F;
+		font-family: 'Nunito', system-ui, -apple-system, sans-serif;
 		overflow-x: hidden;
-		transition: background-color 0.25s ease, color 0.25s ease;
-		caret-color: #D4A843;
+		caret-color: #6B3FA0;
+		-webkit-font-smoothing: antialiased;
 	}
 
-	h1, h2, h3, .font-display {
-		font-family: 'Bricolage Grotesque', system-ui, sans-serif;
-		letter-spacing: -0.028em;
+	h1, h2, h3, h4, .font-serif, .font-display {
+		font-family: 'Fraunces', Georgia, serif;
+		color: #3B2350;
+		letter-spacing: -0.02em;
 		text-wrap: balance;
+		font-optical-sizing: auto;
 	}
 
 	:focus-visible {
-		outline: 2px solid #D4A843;
-		outline-offset: 2px;
+		outline: 2px solid #6B3FA0;
+		outline-offset: 3px;
 	}
 
-	/* Machined Charcoal & Gold Scrollbars */
 	::-webkit-scrollbar {
 		width: 8px;
 		height: 8px;
 	}
-	html:not(.dark) ::-webkit-scrollbar-track {
-		background: #E8E3DC;
+	::-webkit-scrollbar-track {
+		background: #F3ECE0;
 	}
-	html:not(.dark) ::-webkit-scrollbar-thumb {
-		background: #B5ACBD;
-		border-radius: 2px;
+	::-webkit-scrollbar-thumb {
+		background: #CBBDC9;
+		border-radius: 9999px;
 	}
-	html:not(.dark) ::-webkit-scrollbar-thumb:hover {
-		background: #9A7218;
-	}
-
-	html.dark ::-webkit-scrollbar-track {
-		background: #131217;
-	}
-	html.dark ::-webkit-scrollbar-thumb {
-		background: #3E314A;
-		border-radius: 2px;
-	}
-	html.dark ::-webkit-scrollbar-thumb:hover {
-		background: #D4A843;
+	::-webkit-scrollbar-thumb:hover {
+		background: #6B3FA0;
 	}
 }
 
 @layer components {
-	/* Architectural Workshop Surface */
-	.workshop-card,
-	.nouveau-card {
-		border-radius: 8px;
-		transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
-		position: relative;
+	/* Double thin decorative gold hairline rule under header */
+	.gold-double-rule {
+		height: 6px;
+		border-top: 1px solid #C9A24B;
+		border-bottom: 1px solid #C9A24B;
+		opacity: 0.72;
 	}
 
-	html:not(.dark) .workshop-card,
-	html:not(.dark) .nouveau-card {
-		background-color: #FAF8F5;
-		border: 1px solid #D1C9C0;
-		box-shadow: 0 6px 20px -12px rgba(23, 21, 28, 0.12);
-	}
-	html.dark .workshop-card,
-	html.dark .nouveau-card {
-		background-color: #1B1921;
-		border: 1px solid #343040;
-		box-shadow: 0 10px 26px -14px rgba(0, 0, 0, 0.55);
+	/* Single thin decorative gold divider above footer */
+	.gold-rule {
+		height: 1px;
+		background-color: #C9A24B;
+		opacity: 0.65;
 	}
 
-	html:not(.dark) .workshop-card:hover,
-	html:not(.dark) .nouveau-card:hover {
-		border-color: #5A4769;
-		transform: translateY(-2px);
-	}
-	html.dark .workshop-card:hover,
-	html.dark .nouveau-card:hover {
-		border-color: rgba(212, 168, 67, 0.65);
-		transform: translateY(-2px);
-	}
-
-	/* Primary Burnished Gold Focal CTA — deep charcoal ink for crisp 8.8:1 contrast */
-	.btn-filament {
-		background-color: #D4A843;
-		color: #131217;
-		font-weight: 700;
-		padding: 0.78rem 1.5rem;
-		border-radius: 6px;
-		border: 1px solid #B58D2E;
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		gap: 0.5rem;
-		transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, box-shadow 0.18s ease;
-	}
-	.btn-filament:hover {
-		background-color: #E5BC5E;
-		transform: translateY(-2px);
-		box-shadow: 0 10px 24px -10px rgba(212, 168, 67, 0.45);
-	}
-	.btn-filament:active {
-		transform: translateY(0) scale(0.98);
-	}
-
-	/* Calmer WhatsApp Action Button */
+	/* Primary WhatsApp action button */
 	.btn-whatsapp {
-		background-color: #1D8F4B;
+		background-color: #2F6B4F;
 		color: #FFFFFF;
-		font-weight: 600;
-		padding: 0.78rem 1.5rem;
-		border-radius: 6px;
-		border: 1px solid #156E38;
+		font-family: 'Nunito', system-ui, sans-serif;
+		font-weight: 700;
+		padding: 0.72rem 1.35rem;
+		border-radius: 9px;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.5rem;
-		transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease;
+		gap: 0.55rem;
+		transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, box-shadow 0.18s ease;
+		box-shadow: 0 6px 16px -8px rgba(47, 107, 79, 0.45);
 	}
 	.btn-whatsapp:hover {
-		background-color: #22A356;
-		transform: translateY(-2px);
+		background-color: #24553E;
+		transform: translateY(-1px);
+		box-shadow: 0 10px 22px -10px rgba(47, 107, 79, 0.52);
 	}
 	.btn-whatsapp:active {
-		transform: translateY(0) scale(0.98);
+		transform: translateY(0) scale(0.985);
 	}
 
-	/* Secondary Dusty Purple / Charcoal Outline Button */
-	.btn-secondary {
-		font-weight: 600;
-		padding: 0.78rem 1.5rem;
-		border-radius: 6px;
+	/* Quiet secondary purple outline button */
+	.btn-outline {
+		background-color: transparent;
+		color: #3B2350;
+		border: 1.5px solid #CBBDC9;
+		font-family: 'Nunito', system-ui, sans-serif;
+		font-weight: 700;
+		padding: 0.68rem 1.3rem;
+		border-radius: 9px;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
+		gap: 0.45rem;
+		transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+	}
+	.btn-outline:hover {
+		border-color: #6B3FA0;
+		color: #6B3FA0;
+		background-color: rgba(185, 167, 230, 0.18);
+		transform: translateY(-1px);
+	}
+
+	/* Subtle inline directional text link */
+	.link-ask {
+		color: #6B3FA0;
+		font-weight: 700;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		transition: color 0.16s ease, gap 0.18s ease;
+	}
+	.link-ask:hover {
+		color: #3B2350;
 		gap: 0.5rem;
-		transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-	}
-	html:not(.dark) .btn-secondary {
-		background-color: transparent;
-		color: #17151C;
-		border: 1px solid #5A4769;
-	}
-	html:not(.dark) .btn-secondary:hover {
-		background-color: #5A4769;
-		color: #FAF8F5;
-		transform: translateY(-2px);
-	}
-	html.dark .btn-secondary {
-		background-color: rgba(90, 71, 105, 0.16);
-		color: #F2EFE9;
-		border: 1px solid #5A4769;
-	}
-	html.dark .btn-secondary:hover {
-		border-color: #D4A843;
-		color: #E8C97A;
-		background-color: rgba(90, 71, 105, 0.28);
-		transform: translateY(-2px);
-	}
-	.btn-secondary:active {
-		transform: translateY(0) scale(0.98);
 	}
 
-	/* Gold Accent Underline */
-	.squiggle-underline,
-	.squiggle-underline-teal {
-		text-decoration: underline;
-		text-decoration-color: #D4A843;
-		text-decoration-thickness: 2px;
-		text-underline-offset: 6px;
+	/* Framed photo card inside "Look what we've made" collage */
+	.collage-card {
+		background-color: #FFFFFF;
+		border-radius: 14px;
+		padding: 0.6rem 0.6rem 0.9rem;
+		box-shadow: 0 12px 28px -16px rgba(59, 35, 80, 0.22);
+		border: 1px solid rgba(59, 35, 80, 0.06);
+		transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.26s ease;
+	}
+	.collage-card:hover {
+		transform: translateY(-4px) rotate(0deg);
+		box-shadow: 0 20px 38px -16px rgba(59, 35, 80, 0.28);
+		z-index: 20;
 	}
 
-	/* Expressive Editorial Italic Serif & Tabular Monospace Figures */
-	.font-editorial-italic {
-		font-family: 'Instrument Serif', Georgia, serif;
-		font-style: italic;
-		font-weight: 400;
-		letter-spacing: -0.01em;
-	}
-
-	.font-calligraphic {
-		font-family: 'Instrument Serif', Georgia, serif;
-		letter-spacing: 0.01em;
-	}
-
-	.font-numeral {
-		font-family: 'Martian Mono', monospace;
-		font-variant-numeric: tabular-nums;
-		letter-spacing: -0.02em;
-	}
-
-	.font-numeral-italic {
-		font-family: 'Martian Mono', monospace;
-		font-variant-numeric: tabular-nums;
-		font-weight: 600;
-		letter-spacing: -0.02em;
-	}
-
-	/* High-contrast Gold text across both Light and Dark surfaces */
-	.text-gold-focal {
-		color: #9A7218;
-	}
-	html.dark .text-gold-focal {
-		color: #D4A843;
-	}
-
-	/* Contrasting Inverted Band — Charcoal in Light Mode, Warm Stone-Ash in Dark Mode */
-	html:not(.dark) .band-inverted {
-		background-color: #17151C;
-		color: #F2EFE9;
-	}
-	html.dark .band-inverted {
-		background-color: #ECE7E0;
-		color: #17151C;
-	}
-
-	/* Gold text inside inverted band flips to stay accessible */
-	html:not(.dark) .band-inverted .text-gold-inv {
-		color: #D4A843;
-	}
-	html.dark .band-inverted .text-gold-inv {
-		color: #8C6610;
-	}
-
-	/* Linked row subtle shift */
-	.ledger-row {
-		transition: background-color 0.18s ease, padding-left 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-	}
-	.ledger-row:hover {
-		padding-left: 0.5rem;
-	}
-
-	/* Seamless Hero Timelapse Viewport Blending */
-	.hero-video-stage {
-		background-color: #131217;
-		position: relative;
-		overflow: hidden;
-	}
-	.hero-video-mask {
-		-webkit-mask-image: radial-gradient(ellipse 88% 84% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.72) 80%, transparent 100%);
-		mask-image: radial-gradient(ellipse 88% 84% at 50% 48%, #000 58%, rgba(0, 0, 0, 0.72) 80%, transparent 100%);
-	}
-	html.dark .hero-video-shell {
-		background: radial-gradient(ellipse 80% 75% at 50% 50%, rgba(90, 71, 105, 0.22) 0%, #131217 72%);
-	}
-	html:not(.dark) .hero-video-shell {
-		background: radial-gradient(ellipse 85% 80% at 50% 50%, #1F1B28 0%, #141219 85%);
+	/* Clearly marked placeholder slot (must be replaced before going live) */
+	.placeholder-slot {
+		border: 2px dashed rgba(59, 35, 80, 0.35);
+		background-color: rgba(255, 255, 255, 0.58);
+		border-radius: 14px;
+		color: #3B2350;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		padding: 1.25rem;
+		gap: 0.35rem;
 	}
 }
 
 @layer utilities {
-	/* Collapse HTMX loading indicators when idle so adjacent columns stay top-aligned */
 	.htmx-indicator {
 		display: none;
 	}
@@ -284,9 +164,8 @@
 		display: block;
 	}
 
-	/* Subtle Hero Entrance (plays once on load) */
 	[data-enter] {
-		animation: heroRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+		animation: softRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 	}
 	[data-enter-delay="1"] {
 		animation-delay: 80ms;
@@ -295,29 +174,15 @@
 		animation-delay: 160ms;
 	}
 
-	@keyframes heroRise {
+	@keyframes softRise {
 		from {
 			opacity: 0;
-			transform: translateY(14px);
+			transform: translateY(12px);
 		}
 		to {
 			opacity: 1;
 			transform: translateY(0);
 		}
-	}
-
-	/* Subtle drafting ruler grid — reserved for CAD/slicer panels only */
-	html:not(.dark) .bg-grid-pattern {
-		background-size: 28px 28px;
-		background-image:
-			linear-gradient(to right, rgba(90, 71, 105, 0.09) 1px, transparent 1px),
-			linear-gradient(to bottom, rgba(90, 71, 105, 0.09) 1px, transparent 1px);
-	}
-	html.dark .bg-grid-pattern {
-		background-size: 28px 28px;
-		background-image:
-			linear-gradient(to right, rgba(143, 124, 160, 0.09) 1px, transparent 1px),
-			linear-gradient(to bottom, rgba(143, 124, 160, 0.09) 1px, transparent 1px);
 	}
 
 	@media (prefers-reduced-motion: reduce) {

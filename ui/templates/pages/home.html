@@ -1,43 +1,48 @@
 {{ define "content" }}
-<!-- BAND 1: Editorial Asymmetric Hero (Machined Graphite in Dark / Warm Stone in Light) -->
-<section class="relative overflow-hidden pt-12 pb-16 md:pt-20 md:pb-20 bg-parchment-bg dark:bg-workshop-bg border-b border-parchment-border dark:border-workshop-border transition-colors">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-end">
 
-			<!-- Left Column: Bold Editorial Display Typography -->
-			<div class="lg:col-span-7 space-y-6" data-enter>
-				<h1 class="font-display text-hero font-extrabold text-parchment-ink dark:text-ink leading-[0.98] tracking-tight">
-					3D printers for Pakistan.<br>
-					<span class="font-editorial-italic text-gold-focal font-normal">Built here.</span> Fixed here.
+<!-- 1. HERO -->
+<section class="bg-ivory pt-12 pb-16 sm:pt-16 sm:pb-24">
+	<div class="max-w-6xl mx-auto px-5 sm:px-8">
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+			<!-- Left: Copy & WhatsApp CTA -->
+			<div class="lg:col-span-5 space-y-6" data-enter>
+				<h1 class="font-serif text-hero font-bold text-plum leading-[1.03] tracking-tight">
+					Built here.<br>
+					Fixed here.
 				</h1>
 
-				<p class="text-lg md:text-xl text-parchment-muted dark:text-ink-muted leading-relaxed max-w-2xl">
-					In-house CoreXY and Cartesian 3D printers designed, bench-calibrated, and supported from our Karachi engineering lab — plus an instant server-side 3D slicer that prices your CAD parts in rupees in seconds.
+				<p class="text-lg sm:text-xl text-ink-body leading-relaxed max-w-md">
+					3D printers and printed things, designed and made in Karachi.
 				</p>
 
-				<!-- Urdu Tagline in Nastaliq -->
-				<p class="font-urdu text-lg text-plum dark:text-plum-light leading-loose pt-1 text-left" dir="rtl" lang="ur">
-					ڈیزائن کریں۔ پرنٹ کریں۔ اپنا بنائیں۔
-				</p>
-
-				<!-- Two Disciplined Hero Actions -->
-				<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2" data-enter data-enter-delay="1">
-					<a href="/instant-quote" class="btn-filament text-base px-7 py-3.5">
-						<span>Upload CAD for Instant Quote</span>
-						<span aria-hidden="true">&rarr;</span>
-					</a>
-					<a href="/printers" class="btn-secondary text-base px-7 py-3.5">
-						<span>Explore 6 Machines</span>
-					</a>
+				<div class="pt-1 flex flex-col items-start gap-2.5">
+					<div class="relative inline-flex items-center">
+						<a
+							href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27m%20reaching%20out%20from%20your%20homepage.%20I%27d%20like%20to%20ask%20about%20a%203D%20print%20or%20machine."
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn-whatsapp text-[15px] px-6 py-3.5"
+						>
+							<svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+							</svg>
+							<span>Chat with us on WhatsApp</span>
+						</a>
+						<!-- Tiny decorative gold curved arrow -->
+						<svg class="hidden sm:block ml-2.5 -mt-5 w-10 h-10 text-gold shrink-0" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+							<path d="M36 6C36 22 24 31 8 31" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+							<path d="M14 25L7 31L14 37" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+						</svg>
+					</div>
+					<p class="text-sm text-ink-muted">
+						Send a sketch or photo &middot; Mon&ndash;Sat, 10 am&ndash;8 pm
+					</p>
 				</div>
-
-				<p class="text-xs font-mono text-parchment-muted dark:text-ink-muted pt-1">
-					Questions or FYP urgent print? <a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20have%20an%20inquiry%20about%20Jiddat3D." target="_blank" rel="noopener noreferrer" class="text-parchment-ink dark:text-ink underline decoration-filament underline-offset-4 hover:text-gold-focal transition-colors">Message Karachi engineers on WhatsApp (0300-1318112)</a>
-				</p>
 			</div>
 
-			<!-- Right Column: Karachi Bench Auto-Playing Timelapse (Blended into Background) -->
-			<div class="lg:col-span-5" data-enter data-enter-delay="2"
+			<!-- Right: Real Karachi Bench Timelapse -->
+			<div class="lg:col-span-7" data-enter data-enter-delay="1"
 				x-data="{
 					playing: true,
 					init() {
@@ -62,167 +67,128 @@
 					}
 				}"
 			>
-				<div class="hero-video-shell rounded-[10px] border border-plum/30 dark:border-plum/40 overflow-hidden shadow-card">
-					<!-- Top Telemetry Strip -->
-					<div class="px-4 py-2.5 bg-[#131217]/90 border-b border-plum/25 flex items-center justify-between text-[10px] font-mono">
-						<span class="inline-flex items-center gap-2 uppercase tracking-widest text-[#F2EFE9] font-semibold">
-							<span class="w-2 h-2 rounded-full bg-filament"></span>
-							Karachi Lab &middot; Bench Capture
-						</span>
-						<span class="px-2 py-0.5 rounded-[4px] bg-filament/15 border border-filament/40 text-filament font-bold tracking-wider">250&times; SPEED</span>
-					</div>
+				<div class="relative rounded-card overflow-hidden bg-plum-dark shadow-photo aspect-[4/3]">
+					<video
+						x-ref="heroVid"
+						src="/static/video/voronoi-pod.mp4"
+						poster="/static/video/voronoi-pod-poster.jpg"
+						autoplay
+						muted
+						loop
+						playsinline
+						preload="auto"
+						aria-label="Timelapse of a Voronoi hanging pod printing on a Jiddat3D printer in Karachi"
+						class="w-full h-full object-cover"
+					></video>
 
-					<!-- Seamless Edge-Feathered Mid-Print Video Stage -->
-					<div class="hero-video-stage aspect-[16/10] w-full flex items-center justify-center">
-						<video
-							x-ref="heroVid"
-							src="/static/video/voronoi-pod.mp4"
-							poster="/static/video/voronoi-pod-poster.jpg"
-							autoplay
-							muted
-							loop
-							playsinline
-							preload="auto"
-							aria-label="250x timelapse of Voronoi Teardrop Planter Pod printing on Jiddat3D printer in Karachi"
-							class="hero-video-mask w-full h-full object-cover"
-						></video>
-
-						<!-- Subtle Edge Scrims Blending Video into Dark Charcoal Stage -->
-						<div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#131217] via-transparent to-[#131217]/55"></div>
-						<div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#131217]/45 via-transparent to-[#131217]/45"></div>
-
-						<!-- Subtle Play/Pause Control -->
-						<button
-							type="button"
-							@click="togglePlay()"
-							:aria-label="playing ? 'Pause timelapse' : 'Play timelapse'"
-							class="absolute bottom-3 right-3 z-10 w-8 h-8 rounded-full bg-[#131217]/80 hover:bg-filament text-[#F2EFE9] hover:text-[#131217] border border-white/15 flex items-center justify-center transition-colors text-xs"
-							title="Pause / Play timelapse"
-						>
-							<span x-show="playing">&#10074;&#10074;</span>
-							<span x-show="!playing" x-cloak>&#9654;</span>
-						</button>
-
-						<!-- Bottom Integrated Caption Overlay -->
-						<div class="absolute bottom-3 left-4 right-14 z-10 pointer-events-none">
-							<div class="text-[10px] font-mono uppercase tracking-wider text-filament">Real Mid-Print Timelapse &middot; 250&times; Original Speed</div>
-							<div class="font-display font-bold text-sm sm:text-base text-[#F2EFE9] leading-tight mt-0.5">Voronoi Teardrop Pod &middot; Matte White PLA</div>
-						</div>
-					</div>
-
-					<!-- Footer Strip linking to full per-model video archive in Gallery -->
-					<div class="px-4 py-3 bg-[#17151C] border-t border-plum/25 flex items-center justify-between gap-3">
-						<div class="text-[11px] font-mono text-[#A39DAE] leading-tight">
-							Real footage from our Karachi bench &mdash; <span class="text-[#F2EFE9]">no stock renders</span>
-						</div>
-						<a href="/gallery?filter=video" class="px-3 py-1.5 rounded-[6px] border border-filament/45 hover:bg-filament text-[11px] font-mono font-semibold text-filament hover:text-[#131217] transition-colors whitespace-nowrap shrink-0">
-							All 12 Print Clips &rarr;
-						</a>
-					</div>
+					<button
+						type="button"
+						@click="togglePlay()"
+						:aria-label="playing ? 'Pause timelapse' : 'Play timelapse'"
+						class="absolute bottom-4 right-4 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-plum shadow-md flex items-center justify-center transition-colors text-xs font-bold"
+					>
+						<span x-show="playing" aria-hidden="true">&#10074;&#10074;</span>
+						<span x-show="!playing" x-cloak aria-hidden="true">&#9654;</span>
+					</button>
 				</div>
+				<p class="mt-3 text-xs text-ink-muted flex items-center justify-between gap-4">
+					<span>Real timelapse from our Karachi bench &mdash; Voronoi hanging pod, matte white PLA</span>
+					<a href="/gallery?filter=video" class="link-ask whitespace-nowrap shrink-0">More clips &rarr;</a>
+				</p>
 			</div>
-		</div>
 
-		<!-- Full-bleed Ruled Telemetry Strip -->
-		<div class="mt-14 pt-8 border-t border-parchment-border dark:border-workshop-border grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs">
-			<div>
-				<span class="font-mono text-[10px] uppercase tracking-widest text-parchment-muted dark:text-ink-muted block">Origin</span>
-				<span class="font-display font-bold text-base text-parchment-ink dark:text-ink mt-0.5 block">100% Built in Karachi</span>
-			</div>
-			<div>
-				<span class="font-mono text-[10px] uppercase tracking-widest text-parchment-muted dark:text-ink-muted block">Architecture</span>
-				<span class="font-display font-bold text-base text-parchment-ink dark:text-ink mt-0.5 block">Open CAD &amp; Klipper</span>
-			</div>
-			<div>
-				<span class="font-mono text-[10px] uppercase tracking-widest text-parchment-muted dark:text-ink-muted block">Coverage</span>
-				<span class="font-display font-bold text-base text-parchment-ink dark:text-ink mt-0.5 block">6-Month + Edu Warranty</span>
-			</div>
 		</div>
 	</div>
 </section>
 
-<!-- BAND 1B: Things We've Printed — Interactive Real Production Portfolio -->
+<!-- 2. LOOK WHAT WE'VE MADE (Asymmetric Pastel Collage) -->
 <section
-	class="py-20 md:py-24 bg-parchment-surface dark:bg-workshop-surface border-b border-parchment-border dark:border-workshop-border transition-colors"
+	class="bg-ivory py-14 sm:py-20"
 	x-data="{
 		activeItem: null,
 		items: [
 			{
 				id: 1,
-				categoryLabel: 'Architecture & Functional',
-				name: '3D Architectural City Relief Map Tile',
-				plastic: 'Matte Black PLA',
-				image: '/static/img/gallery/city-relief-map.jpg',
-				whatItIs: 'A precision square 3D topographic relief tile printed in matte charcoal-black PLA, capturing extruded city building blocks, primary road corridors, coastal contours, and stepped terrain.',
+				title: 'Sculpted perched owl',
+				material: 'Matte white PLA',
+				caption: 'Sculpted perched owl, matte white PLA',
+				image: '/static/img/gallery/sculpted-owl-figurine.jpg',
+				bgClass: 'bg-pink',
+				whatItIs: 'A compact, finely sculpted perched owl figurine printed in matte ivory-white PLA with overlapping feather tiers across the chest and folded wings.',
 				useCases: [
-					'Framed architectural wall art or executive desk display for urban planners and architects.',
-					'Custom city or campus keepsake gifts showcasing neighborhoods and landmarks.',
-					'Tactile spatial-planning reference tiles for studio presentations.'
+					'Desk companion or bookshelf accent.',
+					'Paint-ready matte blank for hobbyists and art classes.',
+					'Demonstration piece for school makerspace sessions.'
 				]
 			},
 			{
 				id: 2,
-				categoryLabel: 'Home & Desk Decor',
-				name: 'Sitting Cat Planter & Desk Organizer',
-				plastic: 'Matte Black PLA',
+				title: 'Sitting cat planter',
+				material: 'Matte black PLA',
+				caption: 'Cat planter for a desk or sill, matte black PLA',
 				image: '/static/img/gallery/cat-planter.jpg',
-				whatItIs: 'A one-piece sculpted matte black PLA cat with clean minimalist contours and a deep hollow basin integrated into its back for a ceramic-like matte finish without porcelain fragility.',
+				bgClass: 'bg-sky',
+				whatItIs: 'A one-piece sculpted matte black PLA cat with clean contours and a deep hollow basin integrated into its back.',
 				useCases: [
-					'Compact indoor planter for succulents, air plants, or faux greenery.',
-					'Everyday desk organizer for pens, markers, earbuds, or keys.',
-					'Bespoke gift customizable in any filament color or size.'
+					'Compact indoor planter for succulents or air plants.',
+					'Everyday desk organizer for pens, markers, or keys.',
+					'Custom gift in any filament color or size.'
 				]
 			},
 			{
 				id: 3,
-				categoryLabel: 'Architecture & Functional',
-				name: 'Custom Multi-Port Sensor Enclosure',
-				plastic: 'Matte Black PLA / PETG',
-				image: '/static/img/gallery/sensor-enclosure.jpg',
-				whatItIs: 'A functional two-part enclosure featuring a rigid housing with a semicircular front cutout and a removable lid with three raised geometric mounting collars (circular, hexagonal, and square).',
+				title: 'Wireframe Klein bottle',
+				material: 'Pearl-white PLA',
+				caption: 'Wireframe Klein bottle, open-lattice geometry',
+				image: '/static/img/gallery/klein-bottle.jpg',
+				bgClass: 'bg-lavender',
+				whatItIs: 'An open-lattice wireframe Klein bottle printed in one piece from slender intersecting ribs whose neck loops back through its body.',
 				useCases: [
-					'Custom housing for Arduino, ESP32, Raspberry Pi, and university FYP sensor builds.',
-					'Low-volume commercial electronics enclosures without injection-molding costs.',
-					'Protective benchtop fixture boxes for lab instrumentation and switches.'
+					'Tactile topology teaching model for maths and science classes.',
+					'Desk sculpture for engineers and curious minds.',
+					'Fine overhang and bridging demonstration print.'
 				]
 			},
 			{
 				id: 4,
-				categoryLabel: 'Home & Desk Decor',
-				name: 'Voronoi Teardrop Hanging Planter Pod',
-				plastic: 'Matte White PLA',
+				title: 'Voronoi hanging pod',
+				material: 'Matte white PLA',
+				caption: 'Voronoi hanging pod, matte white PLA',
 				image: '/static/img/gallery/voronoi-hanging-pod.jpg',
-				whatItIs: 'An airy teardrop vessel built from an organic 3D Voronoi cellular mesh with a flat circular floor, wide front showcase opening, and integrated top suspension ring.',
+				bgClass: 'bg-lilac',
+				whatItIs: 'An airy teardrop vessel built from an interconnected 3D Voronoi cellular mesh with a flat circular floor and integrated top hanging ring.',
 				useCases: [
-					'Hanging air-plant or trailing succulent pod for balconies, desks, and cafes.',
-					'Ambient decorative lantern for battery LED tea lights casting lattice shadows.',
-					'Lightweight boutique display or artistic gift piece.'
+					'Hanging air-plant or trailing succulent pod.',
+					'Decorative lantern for battery LED tea lights.',
+					'Lightweight gift or display piece.'
 				]
 			},
 			{
 				id: 5,
-				categoryLabel: 'Figurines & Gifts',
-				name: 'Low-Poly Sleeping Cat Figurine',
-				plastic: 'Matte White PLA',
-				image: '/static/img/gallery/lowpoly-sleeping-cat.jpg',
-				whatItIs: 'A modern low-poly geometric sculpture of a curled sleeping cat printed in matte ivory-white PLA with crisp triangular facets that catch natural desk lighting.',
+				title: 'Multi-port sensor enclosure',
+				material: 'Matte black PLA / PETG',
+				caption: 'Two-part sensor enclosure with mounting lid',
+				image: '/static/img/gallery/sensor-enclosure.jpg',
+				bgClass: 'bg-sage',
+				whatItIs: 'A functional two-part enclosure with a rigid housing, semicircular front cutout, and a removable lid with three raised mounting collars.',
 				useCases: [
-					'Minimalist shelf, nightstand, or workspace sculpture for modern interiors.',
-					'Paintable blank canvas for hobbyists and art students.',
-					'Thoughtful geometric gift for cat lovers and designers.'
+					'Custom housing for Arduino, ESP32, and student robotics builds.',
+					'Small-batch electronics enclosures without molding costs.',
+					'Protective benchtop boxes for lab sensors and switches.'
 				]
 			},
 			{
 				id: 6,
-				categoryLabel: 'Home & Desk Decor',
-				name: 'Peeking Cat & Paw-Print Bookmark',
-				plastic: 'Matte Black PLA',
-				image: '/static/img/gallery/cat-bookmark.jpg',
-				whatItIs: 'A wafer-thin matte black PLA page marker combining a perforated blade with cut-out paw prints and a sculpted 3D cat head that peeks neatly over the top of your book.',
+				title: 'Dual Raspberry Pi enclosure',
+				material: 'Matte white PLA / PETG',
+				caption: 'Clean port-cutout Raspberry Pi cases',
+				image: '/static/img/gallery/raspberry-pi-case.jpg',
+				bgClass: 'bg-pink',
+				whatItIs: 'A snug two-piece enclosure with clean cutouts for USB, Ethernet, HDMI, and power ports.',
 				useCases: [
-					'Durable everyday bookmark that sits flush between pages.',
-					'Popular book-club, library, and student gift produced in custom color batches.',
-					'Event giveaways or branded literary merchandise.'
+					'Everyday protection for Raspberry Pi boards and home labs.',
+					'Custom housings for student IoT and university projects.',
+					'Neat desktop mounts for small servers and controllers.'
 				]
 			}
 		],
@@ -249,58 +215,105 @@
 	@keydown.arrow-right.window="next()"
 	@keydown.arrow-left.window="prev()"
 >
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-			<div>
-				<span class="text-filament font-mono text-xs uppercase tracking-wider">Real Production Proof &middot; Karachi Lab</span>
-				<h2 class="font-display text-h2 font-extrabold text-parchment-ink dark:text-ink mt-1">
-					Things we&rsquo;ve printed &amp; <span class="font-editorial-italic font-normal text-gold-focal">produced.</span>
-				</h2>
-				<p class="text-sm text-parchment-muted dark:text-ink-muted mt-2 max-w-2xl leading-relaxed">
-					Every piece below was printed and batch-produced in our Karachi workshop — with <strong class="text-parchment-ink dark:text-ink font-semibold">around 20–40 units of each sold</strong> for real-life use cases. Click any image to focus in and see what it is and how it&rsquo;s used.
-				</p>
-			</div>
-			<a href="/gallery" class="btn-filament text-xs py-2.5 px-5 shrink-0 self-start md:self-auto">
-				View More &rarr;
+	<div class="max-w-6xl mx-auto px-5 sm:px-8">
+		<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+			<h2 class="font-serif text-h2 font-bold text-plum leading-tight">
+				Look what we&rsquo;ve made
+			</h2>
+			<a href="/gallery" class="link-ask text-sm self-start sm:self-auto">
+				<span>See the full gallery</span>
+				<span aria-hidden="true">&rarr;</span>
 			</a>
 		</div>
 
-		<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-			<template x-for="item in items" :key="item.id">
-				<article class="workshop-card overflow-hidden group flex flex-col">
-					<button
-						type="button"
-						@click="open(item)"
-						class="w-full aspect-[4/3] bg-[#23202B] relative overflow-hidden block text-left focus:outline-none cursor-zoom-in"
-						:aria-label="'Inspect ' + item.name"
-					>
-						<img
-							:src="item.image"
-							:alt="item.name + ' — 3D printed by Jiddat3D'"
-							loading="lazy"
-							class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
-						>
-						<span class="absolute top-3 right-3 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-[5px] bg-filament/95 text-[#131217]">20–40 sold</span>
-						<div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent px-4 py-3 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity duration-200">
-							<span class="text-[11px] font-mono text-[#F2EFE9]">Click to focus &amp; inspect</span>
-							<span class="text-xs font-mono text-filament font-bold">↗</span>
-						</div>
-					</button>
-					<div class="p-4 flex items-center justify-between gap-3">
-						<div>
-							<div class="text-[10px] font-mono uppercase tracking-wider text-plum dark:text-plum-light" x-text="item.plastic"></div>
-							<h3 class="font-display font-bold text-sm sm:text-base text-parchment-ink dark:text-ink group-hover:text-filament transition-colors">
-								<button type="button" @click="open(item)" class="text-left focus:outline-none" x-text="item.name"></button>
-							</h3>
-						</div>
-						<button type="button" @click="open(item)" class="text-xs font-mono text-gold-focal hover:underline shrink-0">Inspect</button>
+		<!-- Mobile / Tablet simple staggered 2-column grid -->
+		<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:hidden">
+			<template x-for="item in items" :key="'m-' + item.id">
+				<button type="button" @click="open(item)" class="collage-card text-left w-full group focus:outline-none">
+					<div class="rounded-[10px] p-2.5 overflow-hidden" :class="item.bgClass">
+						<img :src="item.image" :alt="item.title + ' — 3D printed by Jiddat3D Karachi'" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-[7px] group-hover:scale-[1.03] transition-transform duration-300">
 					</div>
-				</article>
+					<p class="mt-2.5 px-1 text-sm italic text-ink-body leading-snug" x-text="item.caption"></p>
+				</button>
 			</template>
+		</div>
+
+		<!-- Desktop asymmetric overlapping collage -->
+		<div class="hidden lg:block relative py-6">
+			<!-- Tiny decorative gold corner hatch ticks -->
+			<svg class="absolute -top-1 right-6 w-12 h-12 text-gold pointer-events-none" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+				<path d="M10 4L42 36M22 4L44 26M4 16L28 40" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+			</svg>
+			<svg class="absolute left-24 top-[48%] w-10 h-10 text-gold pointer-events-none" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+				<path d="M6 22L22 6M14 30L30 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+			</svg>
+			<svg class="absolute bottom-0 right-10 w-12 h-12 text-gold pointer-events-none" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+				<path d="M6 34L34 6M16 40L42 14" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+			</svg>
+
+			<!-- Top row: 3 staggered cards -->
+			<div class="grid grid-cols-12 gap-6 items-start">
+				<div class="col-span-4 mt-2 -rotate-[0.6deg]">
+					<button type="button" @click="open(items[0])" class="collage-card text-left w-full group focus:outline-none">
+						<div class="rounded-[10px] p-3 bg-pink">
+							<img :src="items[0].image" :alt="items[0].title" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-[7px] group-hover:scale-[1.03] transition-transform duration-300">
+						</div>
+						<p class="mt-2.5 px-1 text-[13.5px] italic text-ink-body" x-text="items[0].caption"></p>
+					</button>
+				</div>
+
+				<div class="col-span-3 mt-14 relative z-10">
+					<button type="button" @click="open(items[1])" class="collage-card text-left w-full group focus:outline-none">
+						<div class="rounded-[10px] p-3 bg-sky">
+							<img :src="items[1].image" :alt="items[1].title" loading="lazy" class="w-full aspect-[4/5] object-cover rounded-[7px] group-hover:scale-[1.03] transition-transform duration-300">
+						</div>
+						<p class="mt-2.5 px-1 text-[13.5px] italic text-ink-body" x-text="items[1].caption"></p>
+					</button>
+				</div>
+
+				<div class="col-span-5 rotate-[0.6deg]">
+					<button type="button" @click="open(items[2])" class="collage-card text-left w-full group focus:outline-none">
+						<div class="rounded-[10px] p-3 bg-lavender">
+							<img :src="items[2].image" :alt="items[2].title" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-[7px] group-hover:scale-[1.03] transition-transform duration-300">
+						</div>
+						<p class="mt-2.5 px-1 text-[13.5px] italic text-ink-body" x-text="items[2].caption"></p>
+					</button>
+				</div>
+			</div>
+
+			<!-- Bottom row: 3 staggered cards (balanced 3 + 3 collage) -->
+			<div class="grid grid-cols-12 gap-6 items-start mt-6 relative z-0">
+				<div class="col-span-3 -rotate-[0.5deg]">
+					<button type="button" @click="open(items[3])" class="collage-card text-left w-full group focus:outline-none">
+						<div class="rounded-[10px] p-3 bg-lilac">
+							<img :src="items[3].image" :alt="items[3].title" loading="lazy" class="w-full aspect-square object-cover rounded-[7px] group-hover:scale-[1.03] transition-transform duration-300">
+						</div>
+						<p class="mt-2.5 px-1 text-[13.5px] italic text-ink-body" x-text="items[3].caption"></p>
+					</button>
+				</div>
+
+				<div class="col-span-5 -mt-6 rotate-[0.4deg]">
+					<button type="button" @click="open(items[4])" class="collage-card text-left w-full group focus:outline-none">
+						<div class="rounded-[10px] p-3 bg-sage">
+							<img :src="items[4].image" :alt="items[4].title" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-[7px] group-hover:scale-[1.03] transition-transform duration-300">
+						</div>
+						<p class="mt-2.5 px-1 text-[13.5px] italic text-ink-body" x-text="items[4].caption"></p>
+					</button>
+				</div>
+
+				<div class="col-span-4 mt-4 -rotate-[0.4deg]">
+					<button type="button" @click="open(items[5])" class="collage-card text-left w-full group focus:outline-none">
+						<div class="rounded-[10px] p-3 bg-pink">
+							<img :src="items[5].image" :alt="items[5].title" loading="lazy" class="w-full aspect-[4/3] object-cover rounded-[7px] group-hover:scale-[1.03] transition-transform duration-300">
+						</div>
+						<p class="mt-2.5 px-1 text-[13.5px] italic text-ink-body" x-text="items[5].caption"></p>
+					</button>
+				</div>
+			</div>
 		</div>
 	</div>
 
-	<!-- Focus Lightbox Modal -->
+	<!-- Lightbox Modal -->
 	<div
 		x-show="activeItem !== null"
 		x-cloak
@@ -311,71 +324,47 @@
 		x-transition:leave-start="opacity-100"
 		x-transition:leave-end="opacity-0"
 		@click.self="close()"
-		class="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 md:p-8 overflow-y-auto"
+		class="fixed inset-0 z-[100] bg-plum/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
 		role="dialog"
 		aria-modal="true"
-		:aria-label="activeItem ? activeItem.name : 'Model preview'"
+		:aria-label="activeItem ? activeItem.title : 'Print details'"
 	>
 		<template x-if="activeItem">
-			<div
-				x-transition:enter="transition ease-out duration-250"
-				x-transition:enter-start="opacity-0 scale-95 translate-y-2"
-				x-transition:enter-end="opacity-100 scale-100 translate-y-0"
-				x-transition:leave="transition ease-in duration-150"
-				x-transition:leave-start="opacity-100 scale-100"
-				x-transition:leave-end="opacity-0 scale-95"
-				class="relative w-full max-w-5xl rounded-[12px] bg-parchment-surface dark:bg-workshop-surface border border-parchment-border dark:border-workshop-border shadow-2xl overflow-hidden my-auto"
-				@click.stop
-			>
+			<div class="relative w-full max-w-4xl rounded-block bg-ivory border border-line shadow-2xl overflow-hidden my-auto" @click.stop>
 				<button
 					type="button"
 					@click="close()"
 					aria-label="Close preview"
-					class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-[#131217]/80 hover:bg-filament text-[#F2EFE9] hover:text-[#131217] border border-white/15 flex items-center justify-center transition-colors text-lg font-bold"
-				>
-					&times;
-				</button>
+					class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white hover:bg-ivory-deep text-plum border border-line flex items-center justify-center text-lg font-bold transition-colors"
+				>&times;</button>
 
-				<div class="grid grid-cols-1 lg:grid-cols-12">
-					<div class="lg:col-span-7 bg-[#23202B] relative flex items-center justify-center min-h-[260px] sm:min-h-[360px] lg:min-h-[480px]">
-						<img :src="activeItem.image" :alt="activeItem.name + ' — focused 3D model view'" class="w-full h-full object-contain max-h-[75vh]">
-						<button type="button" @click="prev()" aria-label="Previous model" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#131217]/75 hover:bg-filament text-[#F2EFE9] hover:text-[#131217] border border-white/15 flex items-center justify-center transition-colors font-mono text-base">&larr;</button>
-						<button type="button" @click="next()" aria-label="Next model" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#131217]/75 hover:bg-filament text-[#F2EFE9] hover:text-[#131217] border border-white/15 flex items-center justify-center transition-colors font-mono text-base">&rarr;</button>
+				<div class="grid grid-cols-1 md:grid-cols-12">
+					<div class="md:col-span-7 p-4 sm:p-6 flex items-center justify-center relative" :class="activeItem.bgClass">
+						<img :src="activeItem.image" :alt="activeItem.title" class="w-full max-h-[65vh] object-contain rounded-[12px]">
+						<button type="button" @click="prev()" aria-label="Previous item" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-plum shadow flex items-center justify-center font-bold">&larr;</button>
+						<button type="button" @click="next()" aria-label="Next item" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-plum shadow flex items-center justify-center font-bold">&rarr;</button>
 					</div>
 
-					<div class="lg:col-span-5 p-6 sm:p-7 flex flex-col justify-between max-h-[80vh] overflow-y-auto">
+					<div class="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
 						<div class="space-y-4">
-							<div class="flex flex-wrap items-center gap-2 pr-8">
-								<span class="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-[5px] bg-plum/15 dark:bg-plum/30 text-plum dark:text-plum-mist font-semibold" x-text="activeItem.categoryLabel"></span>
-								<span class="text-[10px] font-mono font-bold px-2.5 py-1 rounded-[5px] bg-filament/20 text-filament-dark dark:text-filament border border-filament/40">20–40 Units Sold</span>
-							</div>
-							<h3 class="font-display text-2xl font-bold text-parchment-ink dark:text-ink leading-tight" x-text="activeItem.name"></h3>
-							<div>
-								<h4 class="font-mono text-[11px] uppercase tracking-wider text-filament-dark dark:text-filament font-bold mb-1">What It Is</h4>
-								<p class="text-sm text-parchment-muted dark:text-ink-muted leading-relaxed" x-text="activeItem.whatItIs"></p>
-							</div>
-							<div>
-								<h4 class="font-mono text-[11px] uppercase tracking-wider text-filament-dark dark:text-filament font-bold mb-1.5">Real-Life Use Cases</h4>
-								<ul class="space-y-1.5 text-sm">
-									<template x-for="(use, idx) in activeItem.useCases" :key="idx">
-										<li class="flex items-start gap-2.5 leading-snug">
-											<span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-filament shrink-0"></span>
-											<span class="text-parchment-muted dark:text-ink-muted" x-text="use"></span>
-										</li>
-									</template>
-								</ul>
-							</div>
-							<div class="p-3 rounded-[8px] bg-parchment-subtle dark:bg-workshop-card border border-parchment-border dark:border-workshop-border text-xs text-parchment-muted dark:text-ink-muted leading-relaxed">
-								<strong class="text-parchment-ink dark:text-ink font-semibold">Produced in Karachi for real-world use:</strong> Around 20–40 units of this design have been printed and sold by Jiddat3D.
-							</div>
+							<p class="text-xs font-bold text-purple" x-text="activeItem.material"></p>
+							<h3 class="font-serif text-2xl font-bold text-plum leading-snug" x-text="activeItem.title"></h3>
+							<p class="text-sm text-ink-body leading-relaxed" x-text="activeItem.whatItIs"></p>
+							<ul class="space-y-2 text-sm text-ink-body">
+								<template x-for="(use, i) in activeItem.useCases" :key="i">
+									<li class="flex items-start gap-2.5 leading-snug">
+										<span class="mt-2 w-1.5 h-1.5 rounded-full bg-purple shrink-0"></span>
+										<span x-text="use"></span>
+									</li>
+								</template>
+							</ul>
 						</div>
-						<div class="mt-5 pt-4 border-t border-parchment-border dark:border-workshop-border flex flex-col sm:flex-row gap-2.5">
-							<a :href="'https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20saw%20the%20' + encodeURIComponent(activeItem.name) + '%20on%20Jiddat3D.%20Can%20I%20order%20one%20or%20a%20batch%3F'" target="_blank" rel="noopener noreferrer" class="btn-whatsapp flex-1 text-xs py-2.5 px-4 justify-center">
-								💬 Order on WhatsApp
+
+						<div class="flex flex-col gap-2.5 pt-4 border-t border-line">
+							<a :href="'https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20saw%20the%20' + encodeURIComponent(activeItem.title) + '%20on%20your%20homepage.%20Can%20we%20talk%20about%20printing%20something%20like%20this%3F'" target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-sm py-3 w-full">
+								Ask about this on WhatsApp
 							</a>
-							<a href="/gallery" class="text-xs font-mono font-semibold py-2.5 px-4 rounded-[6px] border border-parchment-border dark:border-workshop-border text-center text-parchment-ink dark:text-ink hover:border-filament hover:text-filament transition-colors">
-								View More
-							</a>
+							<a href="/gallery" class="btn-outline text-sm py-2.5 w-full">View full gallery</a>
 						</div>
 					</div>
 				</div>
@@ -384,455 +373,313 @@
 	</div>
 </section>
 
-<!-- BAND 2: Contrasting Inverted Band — Machine Lineup as Architectural Spec Ledger -->
-<section class="band-inverted py-20 md:py-24 transition-colors" id="popular-printers">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<!-- 3. WHAT WOULD YOU MAKE? (3 asymmetric horizontal rows) -->
+<section class="bg-ivory py-16 sm:py-20">
+	<div class="max-w-5xl mx-auto px-5 sm:px-8">
+		<h2 class="font-serif text-h2 font-bold text-plum mb-10">
+			What would you make?
+		</h2>
 
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b border-current/15">
-			<div class="lg:col-span-8">
-				<h2 class="font-display text-h1 font-extrabold tracking-tight leading-[1.04]">
-					Five specialized machines.<br>
-					<span class="font-editorial-italic font-normal text-gold-inv">Zero imported resells.</span>
-				</h2>
-			</div>
-			<div class="lg:col-span-4 lg:text-right space-y-3">
-				<p class="text-sm opacity-75 leading-relaxed">
-					Every chassis is engineered, wired, and test-printed on our Karachi bench. Standard off-the-shelf industrial hardware with local spare parts.
-				</p>
-				<a href="/printers" class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-gold-inv font-semibold hover:underline">
-					<span>Compare All Models</span> &rarr;
-				</a>
-			</div>
-		</div>
+		<div class="space-y-9 sm:space-y-11">
 
-		<!-- Architectural Horizontal Spec Ledger -->
-		<div class="divide-y divide-current/15">
-
-			<!-- Row 1: Jiddat Apex CoreXY -->
-			<a href="/printers/jiddat-apex-corexy" class="ledger-row py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center group">
-				<div class="md:col-span-1 font-mono text-xs opacity-50">01</div>
-				<div class="md:col-span-4">
-					<div class="font-display font-bold text-xl group-hover:text-gold-inv transition-colors">Jiddat Apex CoreXY</div>
-					<div class="text-xs opacity-70 mt-0.5">Enclosed high-speed industrial FDM &middot; ABS, Nylon, PC</div>
+			<!-- Row 1: Students & tinkerers -->
+			<article class="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 items-center">
+				<div class="sm:col-span-5">
+					<img src="/static/img/gallery/rack-pinion-kit.jpg" alt="3D printed rack and pinion gear kit" loading="lazy" class="w-full aspect-[16/10] object-cover rounded-[14px] shadow-soft">
 				</div>
-				<div class="md:col-span-3 font-mono text-xs opacity-80">
-					300 &times; 300 &times; 330 mm &middot; Klipper
-				</div>
-				<div class="md:col-span-2 font-numeral text-base font-bold text-gold-inv">Rs 245,000</div>
-				<div class="md:col-span-2 md:text-right font-mono text-xs text-gold-inv font-semibold">
-					View Specs &rarr;
-				</div>
-			</a>
-
-			<!-- Row 2: Jiddat Mark-1 Desktop -->
-			<a href="/printers/jiddat-mark-1" class="ledger-row py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center group">
-				<div class="md:col-span-1 font-mono text-xs opacity-50">02</div>
-				<div class="md:col-span-4">
-					<div class="font-display font-bold text-xl group-hover:text-gold-inv transition-colors">Jiddat Mark-1 Desktop</div>
-					<div class="text-xs opacity-70 mt-0.5">CNC rigid frame &middot; Direct-drive 300&deg;C all-metal hotend</div>
-				</div>
-				<div class="md:col-span-3 font-mono text-xs opacity-80">
-					235 &times; 235 &times; 250 mm &middot; PLA / PETG / TPU
-				</div>
-				<div class="md:col-span-2 font-numeral text-base font-bold text-gold-inv">Rs 145,000</div>
-				<div class="md:col-span-2 md:text-right font-mono text-xs text-gold-inv font-semibold">
-					View Specs &rarr;
-				</div>
-			</a>
-
-			<!-- Row 3: Jiddat Edu-Maker V2 -->
-			<a href="/printers/jiddat-edu-maker" class="ledger-row py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center group">
-				<div class="md:col-span-1 font-mono text-xs opacity-50">03</div>
-				<div class="md:col-span-4">
-					<div class="font-display font-bold text-xl group-hover:text-gold-inv transition-colors">Jiddat Edu-Maker V2</div>
-					<div class="text-xs opacity-70 mt-0.5">Classroom-safe &lt; 48 dB silent STEAM machine</div>
-				</div>
-				<div class="md:col-span-3 font-mono text-xs opacity-80">
-					220 &times; 220 &times; 220 mm &middot; Edu Warranty
-				</div>
-				<div class="md:col-span-2 font-numeral text-base font-bold text-gold-inv">Rs 98,000</div>
-				<div class="md:col-span-2 md:text-right font-mono text-xs text-gold-inv font-semibold">
-					View Specs &rarr;
-				</div>
-			</a>
-
-			<!-- Row 4: Jiddat L-500 Large-Format -->
-			<a href="/printers/jiddat-l500-workstation" class="ledger-row py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center group">
-				<div class="md:col-span-1 font-mono text-xs opacity-50">04</div>
-				<div class="md:col-span-4">
-					<div class="font-display font-bold text-xl group-hover:text-gold-inv transition-colors">Jiddat L-500 Workstation</div>
-					<div class="text-xs opacity-70 mt-0.5">Large-format industrial tooling &amp; full-scale prototypes</div>
-				</div>
-				<div class="md:col-span-3 font-mono text-xs opacity-80">
-					500 &times; 500 &times; 500 mm &middot; Built to Order
-				</div>
-				<div class="md:col-span-2 font-numeral text-base font-bold text-gold-inv">Rs 385,000</div>
-				<div class="md:col-span-2 md:text-right font-mono text-xs text-gold-inv font-semibold">
-					View Specs &rarr;
-				</div>
-			</a>
-
-			<!-- Row 5: Jiddat CoreXY Maker Kit -->
-			<a href="/printers/jiddat-corexy" class="ledger-row py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center group">
-				<div class="md:col-span-1 font-mono text-xs opacity-50">05</div>
-				<div class="md:col-span-4">
-					<div class="font-display font-bold text-xl group-hover:text-gold-inv transition-colors">Jiddat CoreXY Maker Edition</div>
-					<div class="text-xs opacity-70 mt-0.5">100% open RepRap DIY assembly kit with full CAD</div>
-				</div>
-				<div class="md:col-span-3 font-mono text-xs opacity-80">
-					DIY Kit &middot; Open BOM &amp; Schematics
-				</div>
-				<div class="md:col-span-2 font-numeral text-base font-bold text-gold-inv">Rs 78,000</div>
-				<div class="md:col-span-2 md:text-right font-mono text-xs text-gold-inv font-semibold">
-					View Specs &rarr;
-				</div>
-			</a>
-		</div>
-
-		<!-- Restrained R&D Notice (MSLA Resin) -->
-		<div class="mt-8 pt-6 border-t border-current/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs">
-			<div class="space-y-0.5">
-				<span class="font-mono uppercase tracking-wider text-gold-inv font-semibold">In Active R&amp;D &middot; Waitlist Only</span>
-				<p class="opacity-80">Jiddat Precision Resin (MSLA) for jewelry and dental casting is currently in Karachi lab development.</p>
-			</div>
-			<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20want%20to%20join%20the%20waitlist%20for%20your%20Resin%203D%20Printer." target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-gold-inv hover:underline whitespace-nowrap">
-				Join Resin Waitlist &rarr;
-			</a>
-		</div>
-	</div>
-</section>
-
-<!-- BAND 3: Full-Bleed Dusty Purple Brand Band with Burnished Gold Focal CTA -->
-<section class="py-20 md:py-24 bg-plum-deep text-[#F2EFE9] border-y border-plum-light/25">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-			<div class="lg:col-span-7 space-y-5">
-				<h2 class="font-display text-h1 font-extrabold leading-[1.02] tracking-tight">
-					Drop your CAD file.<br>
-					<span class="font-editorial-italic font-normal text-filament">See the rupee price instantly.</span>
-				</h2>
-				<p class="text-base md:text-lg text-[#DDD7E4] max-w-xl leading-relaxed">
-					No waiting two days for a manual quote. Upload any <strong class="font-mono text-filament">.3MF</strong>, <strong class="font-mono text-filament">.OBJ</strong>, or <strong class="font-mono text-filament">.STL</strong> file—our server measures exact triangle volume, lets you compare PLA, PLA+, PETG, and TPU at 15%–100% infill, and prefills your WhatsApp print order.
-				</p>
-				<div class="pt-2 flex flex-wrap gap-3">
-					<a href="/instant-quote" class="btn-filament text-sm px-7 py-3.5">
-						<span>Launch Instant 3D Slicer</span>
-						<span aria-hidden="true">&rarr;</span>
-					</a>
-					<a href="/print-service" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-[6px] border border-[#DDD7E4]/40 text-[#F2EFE9] font-semibold text-sm hover:border-filament hover:text-filament transition-colors">
-						<span>FYP Print Clinic Details</span>
+				<div class="sm:col-span-7 space-y-2">
+					<h3 class="font-serif font-bold text-xl text-plum">For students &amp; tinkerers &mdash;</h3>
+					<p class="text-base text-ink-body leading-relaxed max-w-lg">
+						Need a final year project part, a robotics mechanism, an enclosure, or a replacement gear that&rsquo;s hard to find in the market? We can work it out with you.
+					</p>
+					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27m%20a%20student%20looking%20to%20print%20a%20project%20or%20mechanical%20part." target="_blank" rel="noopener noreferrer" class="link-ask text-sm pt-1">
+						Ask us <span aria-hidden="true">&rarr;</span>
 					</a>
 				</div>
-			</div>
+			</article>
 
-			<div class="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-plum-light/30 pt-8 lg:pt-0 lg:pl-10 space-y-6 font-mono text-xs">
-				<div class="flex items-start gap-4">
-					<span class="text-filament font-bold text-sm">01</span>
-					<div>
-						<div class="font-sans font-bold text-sm text-[#F2EFE9]">Preemptive Server Slicing</div>
-						<p class="font-sans text-[#CFC8DA] mt-0.5">Exact tetrahedral volume and surface-area calculation in Go the moment your file drops.</p>
-					</div>
+			<!-- Row 2: Teachers & makers -->
+			<article class="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 items-center">
+				<div class="sm:col-span-5">
+					<img src="/static/img/gallery/city-relief-map.jpg" alt="3D printed city relief map tile" loading="lazy" class="w-full aspect-[16/10] object-cover rounded-[14px] shadow-soft">
 				</div>
-				<div class="flex items-start gap-4">
-					<span class="text-filament font-bold text-sm">02</span>
-					<div>
-						<div class="font-sans font-bold text-sm text-[#F2EFE9]">Transparent LayerInvoice Math</div>
-						<p class="font-sans text-[#CFC8DA] mt-0.5">Filament weight from Rs 8/g, machine hours, electricity, and quality assurance margin itemized clearly.</p>
-					</div>
-				</div>
-				<div class="flex items-start gap-4">
-					<span class="text-filament font-bold text-sm">03</span>
-					<div>
-						<div class="font-sans font-bold text-sm text-[#F2EFE9]">One-Click Karachi Dispatch</div>
-						<p class="font-sans text-[#CFC8DA] mt-0.5">Confirm dimensions, infill, and prepaid IBFT/Raast order straight with our lab engineers.</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- BAND 4: Asymmetric Sticky Editorial Specimen Index — What Gets Built -->
-<section class="py-20 md:py-24 bg-parchment-bg dark:bg-workshop-bg border-b border-parchment-border dark:border-workshop-border transition-colors">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-
-			<!-- Left Sticky Editorial Column -->
-			<div class="lg:col-span-4 lg:sticky lg:top-24 space-y-5">
-				<h2 class="font-display text-h2 font-extrabold text-parchment-ink dark:text-ink leading-tight">
-					Practical parts.<br>
-					<span class="font-editorial-italic font-normal text-gold-focal">Honest raw-plastic economics.</span>
-				</h2>
-				<p class="text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">
-					Typical applications across Pakistani homes, university engineering departments, and prototyping benches — showing indicative print duration and raw filament cost.
-				</p>
-				<div class="pt-2">
-					<a href="/gallery" class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider font-semibold text-gold-focal hover:underline">
-						<span>Explore Part Gallery</span> &rarr;
+				<div class="sm:col-span-7 space-y-2">
+					<h3 class="font-serif font-bold text-xl text-plum">For teachers &amp; makers &mdash;</h3>
+					<p class="text-base text-ink-body leading-relaxed max-w-lg">
+						Tactile teaching aids, architectural relief maps, or spare lab parts. Tell us what you&rsquo;re explaining and we&rsquo;ll help bring it into 3D.
+					</p>
+					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27m%20a%20teacher%20or%20maker%20interested%20in%203D%20printed%20teaching%20aids%20or%20lab%20parts." target="_blank" rel="noopener noreferrer" class="link-ask text-sm pt-1">
+						Ask us <span aria-hidden="true">&rarr;</span>
 					</a>
 				</div>
-			</div>
+			</article>
 
-			<!-- Right 2-Column Architectural Ruled Index (no rainbow icon tiles!) -->
-			<div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-10">
-				<article class="pt-5 border-t border-plum/30 dark:border-plum-light/25 space-y-2">
-					<div class="flex items-center justify-between font-mono text-[11px] text-plum dark:text-plum-light">
-						<span>01 &middot; REPLACEMENT</span>
-						<span class="text-gold-focal font-semibold">~Rs 45 raw</span>
-					</div>
-					<h3 class="font-display font-bold text-lg text-parchment-ink dark:text-ink">Fix Broken Fixtures</h3>
-					<p class="text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">Fan regulator knobs, appliance clips, and snapped gears printed in heat-resistant PETG (~35 min, 14g) instead of replacing whole units.</p>
-				</article>
+			<!-- Row 3: Gifts & curious minds -->
+			<article class="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-8 items-center">
+				<div class="sm:col-span-5">
+					<img src="/static/img/gallery/lowpoly-sleeping-cat.jpg" alt="Low-poly sleeping cat printed in matte white PLA" loading="lazy" class="w-full aspect-[16/10] object-cover rounded-[14px] shadow-soft">
+				</div>
+				<div class="sm:col-span-7 space-y-2">
+					<h3 class="font-serif font-bold text-xl text-plum">For gifts &amp; curious minds &mdash;</h3>
+					<p class="text-base text-ink-body leading-relaxed max-w-lg">
+						A custom desk piece, a sculpted gift, or an idea you sketched on paper. Send us a photo or rough drawing and we&rsquo;ll tell you how we can print it.
+					</p>
+					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20have%20an%20idea%20for%20a%20custom%20gift%20or%203D%20printed%20piece." target="_blank" rel="noopener noreferrer" class="link-ask text-sm pt-1">
+						Ask us <span aria-hidden="true">&rarr;</span>
+					</a>
+				</div>
+			</article>
 
-				<article class="pt-5 border-t border-plum/30 dark:border-plum-light/25 space-y-2">
-					<div class="flex items-center justify-between font-mono text-[11px] text-plum dark:text-plum-light">
-						<span>02 &middot; ENGINEERING FYP</span>
-						<span class="text-gold-focal font-semibold">~Rs 480 raw</span>
-					</div>
-					<h3 class="font-display font-bold text-lg text-parchment-ink dark:text-ink">Working Structural Models</h3>
-					<p class="text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">Civil truss bridges, robotics gear trains, and mechanical test rigs iterated overnight in PLA+ (~9 hrs, 180g).</p>
-				</article>
-
-				<article class="pt-5 border-t border-plum/30 dark:border-plum-light/25 space-y-2">
-					<div class="flex items-center justify-between font-mono text-[11px] text-plum dark:text-plum-light">
-						<span>03 &middot; ENCLOSURES</span>
-						<span class="text-gold-focal font-semibold">~Rs 220 raw</span>
-					</div>
-					<h3 class="font-display font-bold text-lg text-parchment-ink dark:text-ink">IoT &amp; PCB Housings</h3>
-					<p class="text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">Ventilated ESP32 and solar-monitor cases with snap fits and screw standoffs (~3 hrs, 75g PETG) before committing to steel molds.</p>
-				</article>
-
-				<article class="pt-5 border-t border-plum/30 dark:border-plum-light/25 space-y-2">
-					<div class="flex items-center justify-between font-mono text-[11px] text-plum dark:text-plum-light">
-						<span>04 &middot; AUTOMOTIVE &amp; FPV</span>
-						<span class="text-gold-focal font-semibold">~Rs 140 raw</span>
-					</div>
-					<h3 class="font-display font-bold text-lg text-parchment-ink dark:text-ink">Tough ABS &amp; Flex TPU</h3>
-					<p class="text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">Motorcycle lever guards in enclosed ABS and vibration-dampening drone camera mounts in flexible TPU 95A (~1h 45m, 32g).</p>
-				</article>
-
-				<article class="pt-5 border-t border-plum/30 dark:border-plum-light/25 space-y-2">
-					<div class="flex items-center justify-between font-mono text-[11px] text-plum dark:text-plum-light">
-						<span>05 &middot; CUSTOM CRAFT</span>
-						<span class="text-gold-focal font-semibold">~Rs 130 raw</span>
-					</div>
-					<h3 class="font-display font-bold text-lg text-parchment-ink dark:text-ink">Urdu Relief &amp; Bespoke Gifts</h3>
-					<p class="text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">Dual-color Urdu calligraphy plaques, lithophane lamps, and custom trophies built on demand (~2 hrs, 48g PLA).</p>
-				</article>
-
-				<article class="pt-5 border-t border-plum/30 dark:border-plum-light/25 space-y-2">
-					<div class="flex items-center justify-between font-mono text-[11px] text-plum dark:text-plum-light">
-						<span>06 &middot; SMALL BATCH</span>
-						<span class="text-gold-focal font-semibold">1kg Spool</span>
-					</div>
-					<h3 class="font-display font-bold text-lg text-parchment-ink dark:text-ink">Micro-Manufacturing Runs</h3>
-					<p class="text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">Low-volume jigs, workshop fixtures, and custom consumer accessories at Rs 2.5–3.5/g in raw filament with 80–150W power draw.</p>
-				</article>
-			</div>
 		</div>
 	</div>
 </section>
 
-<!-- BAND 5: Open Source Manifesto & Accountability Comparison Ledger -->
-<section class="py-20 md:py-24 bg-parchment-subtle dark:bg-workshop-surface border-b border-parchment-border dark:border-workshop-border transition-colors" id="engineering-innovation">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-
-		<!-- Editorial Pledge -->
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-			<div class="lg:col-span-7">
-				<blockquote class="font-editorial-italic text-3xl sm:text-4xl md:text-5xl text-parchment-ink dark:text-ink leading-[1.12]">
-					&ldquo;If Jiddat3D ceases to exist tomorrow, your printer never becomes a paperweight.&rdquo;
-				</blockquote>
-			</div>
-			<div class="lg:col-span-5 space-y-5 text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">
-				<p>
-					Every Klipper profile, Marlin config, OrcaSlicer preset, wiring diagram, and printable bracket stays public. Every stepper, belt, bearing, and thermistor follows open industrial standards serviceable anywhere in Pakistan.
-				</p>
-				<div class="pt-4 border-t border-plum/30 dark:border-plum-light/25">
-					<div class="font-mono text-[10px] uppercase tracking-widest text-gold-focal mb-2">Lab Expansion Roadmap (In R&amp;D)</div>
-					<p class="text-xs">Rapid PCB prototyping &amp; stencils &middot; Desktop CNC milling machines &middot; Bespoke mechatronics fixtures for Pakistani research labs.</p>
-				</div>
-			</div>
-		</div>
-
-		<!-- Ruled Accountability Comparison Table -->
-		<div class="pt-12 border-t border-parchment-border dark:border-workshop-border">
-			<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-				<h2 class="font-display text-h2 font-extrabold text-parchment-ink dark:text-ink">
-					Jiddat3D Karachi vs. Grey-Market Sellers
-				</h2>
-				<span class="font-mono text-xs text-plum dark:text-plum-light">Engineering accountability ledger</span>
-			</div>
-
-			<div class="overflow-x-auto">
-				<table class="w-full text-left border-collapse text-xs md:text-sm">
-					<thead>
-						<tr class="border-y border-plum/40 dark:border-plum-light/30 font-mono text-[11px] uppercase tracking-wider">
-							<th class="py-3.5 pr-4 text-parchment-muted dark:text-ink-muted font-medium">Dimension</th>
-							<th class="py-3.5 px-4 text-gold-focal font-bold">Jiddat3D Karachi</th>
-							<th class="py-3.5 pl-4 text-parchment-muted dark:text-ink-muted font-medium">OLX / Grey-Market Imports</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-parchment-border dark:divide-workshop-border">
-						<tr>
-							<td class="py-4 pr-4 font-semibold text-parchment-ink dark:text-ink">Warranty</td>
-							<td class="py-4 px-4 text-parchment-ink dark:text-ink">6-Month Working Warranty + STEAM Education Warranty</td>
-							<td class="py-4 pl-4 text-parchment-muted dark:text-ink-muted">&ldquo;Checking warranty&rdquo; or none</td>
-						</tr>
-						<tr>
-							<td class="py-4 pr-4 font-semibold text-parchment-ink dark:text-ink">Architecture</td>
-							<td class="py-4 px-4 text-parchment-ink dark:text-ink">100% open-source Marlin/Klipper &amp; public CAD</td>
-							<td class="py-4 pl-4 text-parchment-muted dark:text-ink-muted">Proprietary cloud accounts &amp; locked parts</td>
-						</tr>
-						<tr>
-							<td class="py-4 pr-4 font-semibold text-parchment-ink dark:text-ink">Spare Parts</td>
-							<td class="py-4 px-4 text-parchment-ink dark:text-ink">Stocked locally in Karachi (nozzles, belts, thermistors, hotends)</td>
-							<td class="py-4 pl-4 text-parchment-muted dark:text-ink-muted">4&ndash;6 week international wait</td>
-						</tr>
-						<tr>
-							<td class="py-4 pr-4 font-semibold text-parchment-ink dark:text-ink">Calibration</td>
-							<td class="py-4 px-4 text-parchment-ink dark:text-ink">Bench-assembled &amp; test-printed before dispatch</td>
-							<td class="py-4 pl-4 text-parchment-muted dark:text-ink-muted">Unchecked flat-pack courier boxes</td>
-						</tr>
-						<tr>
-							<td class="py-4 pr-4 font-semibold text-parchment-ink dark:text-ink">Billing &amp; Support</td>
-							<td class="py-4 px-4 text-parchment-ink dark:text-ink">Prepaid IBFT/Raast with NTN invoice &amp; engineer onboarding</td>
-							<td class="py-4 pl-4 text-parchment-muted dark:text-ink-muted">Informal cash sale, zero post-sale guidance</td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- BAND 6: Schools STEAM Split + Clean Hairline FAQ -->
-<section class="py-20 md:py-24 bg-parchment-bg dark:bg-workshop-bg border-b border-parchment-border dark:border-workshop-border transition-colors">
-	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-
-		<!-- Schools & Universities Split -->
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-			<div class="lg:col-span-5 space-y-5">
-				<h2 class="font-display text-h2 font-extrabold text-parchment-ink dark:text-ink leading-tight">
-					Campus STEAM labs.<br>
-					<span class="font-editorial-italic font-normal text-gold-focal">Turn-key from day one.</span>
-				</h2>
-				<p class="text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">
-					We install enclosed machines, train non-technical faculty in a 2-day hands-on workshop, and supply curriculum-aligned projects for Grades 4 through University—complete with EPADS/PPRA tender packets and GST/NTN billing.
-				</p>
-				<div class="flex flex-wrap gap-3 pt-2">
-					<a href="/schools" class="btn-filament text-xs py-3 px-5">Explore Lab Packages &rarr;</a>
-					<a href="/schools#tenders" class="btn-secondary text-xs py-3 px-5">Tender Packet Info</a>
-				</div>
-			</div>
-
-			<div class="lg:col-span-7 divide-y divide-parchment-border dark:divide-workshop-border border-y border-plum/35 dark:border-plum-light/25">
-				<div class="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-					<div>
-						<h3 class="font-display font-bold text-base text-parchment-ink dark:text-ink">Starter Lab (1&ndash;2 Printers)</h3>
-						<p class="text-xs text-parchment-muted dark:text-ink-muted mt-1 max-w-md">2 calibrated machines, 8 lesson plans, 1-day teacher workshop, and direct WhatsApp teacher hotline.</p>
-					</div>
-					<span class="font-numeral text-sm font-bold text-gold-focal whitespace-nowrap">From Rs 350,000</span>
-				</div>
-				<div class="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-					<div>
-						<h3 class="font-display font-bold text-base text-parchment-ink dark:text-ink">Classroom Lab (4&ndash;6 Printers)</h3>
-						<p class="text-xs text-parchment-muted dark:text-ink-muted mt-1 max-w-md">Full class periods, 24 project modules, 2-day on-campus training, and quarterly Karachi lab maintenance.</p>
-					</div>
-					<span class="font-numeral text-sm font-bold text-gold-focal whitespace-nowrap">From Rs 950,000</span>
-				</div>
-				<div class="py-5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
-					<div>
-						<h3 class="font-display font-bold text-base text-parchment-ink dark:text-ink">University &amp; Tender Procurement</h3>
-						<p class="text-xs text-parchment-muted dark:text-ink-muted mt-1 max-w-md">GST/NTN invoices, formal technical spec sheets, and institutional quotation packets for department heads.</p>
-					</div>
-					<span class="font-mono text-xs font-semibold text-plum dark:text-plum-light whitespace-nowrap">EPADS / PPRA Ready</span>
-				</div>
-			</div>
-		</div>
-
-		<!-- Hairline FAQ Accordion -->
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pt-16 border-t border-parchment-border dark:border-workshop-border">
-			<div class="lg:col-span-4 space-y-2">
-				<h2 class="font-display text-h2 font-extrabold text-parchment-ink dark:text-ink">Straight answers.</h2>
-				<p class="text-sm text-parchment-muted dark:text-ink-muted">Pricing, prepaid policy, load-shedding, and warranty terms without fine print.</p>
-			</div>
-
-			<div class="lg:col-span-8 divide-y divide-parchment-border dark:divide-workshop-border border-y border-plum/35 dark:border-plum-light/25" x-data="{ active: 1 }">
-				<div>
-					<button @click="active = (active === 1 ? null : 1)" class="w-full py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
-						<span class="font-display font-bold text-parchment-ink dark:text-ink text-base">How much do Jiddat3D specialized printers cost?</span>
-						<span class="font-mono text-gold-focal text-lg shrink-0" x-text="active === 1 ? '−' : '+'"></span>
-					</button>
-					<div x-show="active === 1" class="pb-5 text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">
-						The open-source RepRap DIY kit starts at <strong class="font-numeral text-parchment-ink dark:text-ink">Rs 78,000</strong>. The student-safe Edu-Maker V2 is <strong class="font-numeral text-parchment-ink dark:text-ink">Rs 98,000</strong>, the Mark-1 Desktop is <strong class="font-numeral text-parchment-ink dark:text-ink">Rs 145,000</strong>, the enclosed Apex CoreXY is <strong class="font-numeral text-parchment-ink dark:text-ink">Rs 245,000</strong>, and the large-format L-500 is <strong class="font-numeral text-parchment-ink dark:text-ink">Rs 385,000</strong>.
-					</div>
-				</div>
-
-				<div>
-					<button @click="active = (active === 2 ? null : 2)" class="w-full py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
-						<span class="font-display font-bold text-parchment-ink dark:text-ink text-base">Why are all builds 100% Prepaid (No COD)?</span>
-						<span class="font-mono text-gold-focal text-lg shrink-0" x-text="active === 2 ? '−' : '+'"></span>
-					</button>
-					<div x-show="active === 2" x-cloak class="pb-5 text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">
-						Every Jiddat machine is custom-assembled, wired, and bench test-printed specifically for your order in Karachi. Prepaid IBFT or Raast payment with official NTN invoicing funds dedicated component allocation and insured dispatch without courier return damage.
-					</div>
-				</div>
-
-				<div>
-					<button @click="active = (active === 3 ? null : 3)" class="w-full py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
-						<span class="font-display font-bold text-parchment-ink dark:text-ink text-base">What warranty coverage is included?</span>
-						<span class="font-mono text-gold-focal text-lg shrink-0" x-text="active === 3 ? '−' : '+'"></span>
-					</button>
-					<div x-show="active === 3" x-cloak class="pb-5 text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">
-						All Jiddat3D machines carry a <strong>6-Month Working Warranty</strong> covering the controller board, stepper drivers, PSU, and frame alignment under clear bench claim terms. Partner schools and universities receive our extended <strong>STEAM Education Warranty</strong> with priority component swaps.
-					</div>
-				</div>
-
-				<div>
-					<button @click="active = (active === 4 ? null : 4)" class="w-full py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
-						<span class="font-display font-bold text-parchment-ink dark:text-ink text-base">What happens when load-shedding strikes mid-print?</span>
-						<span class="font-mono text-gold-focal text-lg shrink-0" x-text="active === 4 ? '−' : '+'"></span>
-					</button>
-					<div x-show="active === 4" x-cloak class="pb-5 text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">
-						Our Klipper and Marlin configs include Power-Loss Resume so coordinates are saved on power cuts. For areas with unstable voltage, we recommend a 600VA&ndash;1000VA Pure Sine Wave UPS (the printer itself draws only 80W&ndash;150W).
-					</div>
-				</div>
-
-				<div>
-					<button @click="active = (active === 5 ? null : 5)" class="w-full py-5 text-left flex justify-between items-center gap-4 focus:outline-none">
-						<span class="font-display font-bold text-parchment-ink dark:text-ink text-base">What does raw filament cost per printed part?</span>
-						<span class="font-mono text-gold-focal text-lg shrink-0" x-text="active === 5 ? '−' : '+'"></span>
-					</button>
-					<div x-show="active === 5" x-cloak class="pb-5 text-sm text-parchment-muted dark:text-ink-muted leading-relaxed">
-						Standard 1 kg PLA/PETG spools run roughly <strong class="font-numeral text-parchment-ink dark:text-ink">Rs 2,500&ndash;3,500</strong> (about Rs 2.5&ndash;3.5 per gram of raw plastic). A 15g bracket uses ~Rs 45 of filament; a 150g university FYP part uses ~Rs 450. Use our <a href="/instant-quote" class="text-gold-focal underline">Instant 3D Slicer</a> for exact commercial print-service quotes.
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</section>
-
-<!-- BAND 7: Direct Human Closing Band -->
-<section class="py-20 md:py-24 bg-parchment-subtle dark:bg-workshop-surface transition-colors">
-	<div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-end justify-between gap-8">
-		<div class="space-y-3 max-w-2xl">
-			<h2 class="font-display text-h1 font-extrabold text-parchment-ink dark:text-ink leading-[1.03]">
-				Talk to an engineer in <span class="font-editorial-italic font-normal text-gold-focal">Karachi.</span>
+<!-- 4. HOW IT WORKS (3 plain steps) -->
+<section class="bg-ivory py-14 sm:py-20">
+	<div class="max-w-6xl mx-auto px-5 sm:px-8">
+		<div class="pt-12 border-t border-line">
+			<h2 class="font-serif text-h2 font-bold text-plum mb-10">
+				How it works
 			</h2>
-			<p class="text-base text-parchment-muted dark:text-ink-muted">
-				Choosing your first machine, pricing a final year project, or requesting a campus STEAM tender packet — message the lab directly.
-			</p>
-		</div>
 
-		<div class="flex flex-col sm:flex-row gap-3 shrink-0">
-			<a href="https://wa.me/923001318112?text=Assalam%20o%20Alaikum.%20I%20have%20questions%20about%20Jiddat3D%20printers%20and%20services." target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-sm px-6 py-3.5">
-				<span>WhatsApp 0300-1318112</span>
-			</a>
-			<a href="/instant-quote" class="btn-secondary text-sm px-6 py-3.5">
-				<span>Instant 3D Slicer</span>
-			</a>
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+				<div class="space-y-3">
+					<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-pink/60 font-serif font-bold text-lg text-plum">1</span>
+					<h3 class="font-serif font-bold text-xl text-plum">Send a photo or sketch</h3>
+					<p class="text-base text-ink-body leading-relaxed">
+						A broken part next to a ruler, a rough drawing on paper, or a 3D file you already have &mdash; whatever you&rsquo;re starting from is fine.
+					</p>
+				</div>
+
+				<div class="space-y-3">
+					<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-sky/75 font-serif font-bold text-lg text-plum">2</span>
+					<h3 class="font-serif font-bold text-xl text-plum">Talk it through</h3>
+					<p class="text-base text-ink-body leading-relaxed">
+						We look at size, strength, and material with you on WhatsApp, share honest feedback, and agree on the plan before we start.
+					</p>
+				</div>
+
+				<div class="space-y-3">
+					<span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-lilac/70 font-serif font-bold text-lg text-plum">3</span>
+					<h3 class="font-serif font-bold text-xl text-plum">We print it</h3>
+					<p class="text-base text-ink-body leading-relaxed">
+						We print and check your piece in our Karachi workshop, then hand it over or dispatch it to you.
+					</p>
+				</div>
+			</div>
 		</div>
 	</div>
 </section>
+
+<!-- 5. GET AN INSTANT QUOTE (Flat Light Blue Block) -->
+<section class="bg-ivory py-10 sm:py-14" id="instant-quote">
+	<div class="max-w-6xl mx-auto px-5 sm:px-8">
+		<div class="rounded-block bg-sky px-7 py-10 sm:px-12 sm:py-12">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+				<div class="lg:col-span-7 space-y-4">
+					<h2 class="font-serif text-h2 font-bold text-plum leading-[1.1]">
+						Already have a 3D file?<br>
+						Get an instant quote.
+					</h2>
+					<p class="text-base text-plum leading-relaxed max-w-lg">
+						Upload a <strong>.3MF</strong>, <strong>.OBJ</strong>, or <strong>.STL</strong> file and our server calculates volume, print time, and material options in seconds. No waiting around for a manual estimate.
+					</p>
+					<div class="pt-2 flex flex-wrap items-center gap-4">
+						<a href="/instant-quote" class="inline-flex items-center gap-2 px-6 py-3 rounded-[9px] bg-plum hover:bg-purple text-white font-bold text-[15px] transition-colors shadow-soft">
+							<span>Open Instant Quote</span>
+							<span aria-hidden="true">&rarr;</span>
+						</a>
+						<a href="/print-service" class="text-sm font-bold text-plum underline decoration-plum/50 underline-offset-4 hover:decoration-plum">
+							Print service details &rarr;
+						</a>
+					</div>
+				</div>
+
+				<div class="lg:col-span-5">
+					<div class="bg-white/85 rounded-card p-6 space-y-4 text-sm text-plum">
+						<div class="flex items-start gap-3">
+							<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-sky text-plum font-bold text-xs shrink-0">1</span>
+							<p><strong>Drop your file</strong> &mdash; .3MF, .OBJ, or .STL up to 100 MB.</p>
+						</div>
+						<div class="flex items-start gap-3">
+							<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-sky text-plum font-bold text-xs shrink-0">2</span>
+							<p><strong>Pick infill &amp; material</strong> &mdash; compare options right on the page.</p>
+						</div>
+						<div class="flex items-start gap-3">
+							<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-sky text-plum font-bold text-xs shrink-0">3</span>
+							<p><strong>Send it on WhatsApp</strong> &mdash; your estimate is prefilled to confirm with us.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- 6. MEET THE MACHINE (Single offering: JXY2-300) -->
+<section class="bg-ivory py-14 sm:py-20" id="machine">
+	<div class="max-w-6xl mx-auto px-5 sm:px-8">
+		<div class="pt-12 border-t border-line">
+			<div class="mb-10 max-w-xl space-y-2">
+				<h2 class="font-serif text-h2 font-bold text-plum leading-tight">
+					Meet the machine
+				</h2>
+				<p class="text-base text-ink-body leading-relaxed">
+					One straightforward offering, built in Karachi.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white rounded-block p-6 sm:p-10 border border-line shadow-soft">
+				<!-- Left: Placeholder photo for JXY2-300 -->
+				<div class="lg:col-span-6">
+					<!-- PLACEHOLDER: machine-photo-jxy2-300 -->
+					<div data-placeholder="machine-photo-jxy2-300" class="placeholder-slot aspect-[4/3] bg-lilac/25">
+						<span class="text-xs font-extrabold uppercase tracking-wide text-plum">Placeholder photo</span>
+						<span class="text-sm text-ink-muted max-w-xs">Add a real photo of the JXY2-300 (CoreXY Version 2)</span>
+					</div>
+				</div>
+
+				<!-- Right: Details -->
+				<div class="lg:col-span-6 space-y-5">
+					<div class="space-y-1.5">
+						<h3 class="font-serif text-3xl sm:text-4xl font-bold text-plum leading-tight">JXY2-300</h3>
+						<p class="text-base font-semibold text-purple">CoreXY Version 2 &middot; 300 &times; 300 &times; 300 mm</p>
+					</div>
+
+					<p class="text-base text-ink-body leading-relaxed">
+						Built with sheet metal construction in our Karachi workshop &mdash; open-source and serviceable locally.
+					</p>
+
+					<div class="flex flex-wrap items-baseline gap-x-6 gap-y-2 pt-1 pb-2 border-b border-line/80">
+						<div>
+							<span class="block text-xs font-bold text-ink-muted">Fixed price</span>
+							<span class="font-serif text-2xl sm:text-3xl font-bold text-plum">Rs 75,000</span>
+						</div>
+						<div>
+							<span class="block text-xs font-bold text-ink-muted">Build</span>
+							<span class="text-base font-bold text-plum">Sheet metal</span>
+						</div>
+						<div>
+							<span class="block text-xs font-bold text-ink-muted">Volume</span>
+							<span class="text-base font-bold text-plum">300 &times; 300 &times; 300 mm</span>
+						</div>
+					</div>
+
+					<div class="flex flex-wrap items-center gap-3 pt-1">
+						<a
+							href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27d%20like%20to%20ask%20about%20the%20JXY2-300%20(CoreXY%20Version%202%2C%20300x300x300%2C%20Rs%2075%2C000)."
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn-whatsapp text-sm px-5 py-3"
+						>
+							Ask about the JXY2-300
+						</a>
+						<a href="/printers" class="btn-outline text-sm px-5 py-3">Machine page</a>
+					</div>
+				</div>
+			</div>
+
+			<!-- 6-Month Working Warranty note -->
+			<div class="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm text-ink-body">
+				<p>
+					<strong class="text-plum">6-month working warranty</strong> included on the JXY2-300, with dedicated support terms for schools and universities.
+				</p>
+				<a href="/support#warranty" class="link-ask whitespace-nowrap shrink-0">Read warranty terms &rarr;</a>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- 6. WORKSHOP (Flat Sage Block) -->
+<section class="bg-ivory py-6 sm:py-10">
+	<div class="max-w-6xl mx-auto px-5 sm:px-8">
+		<div class="rounded-block bg-sage px-7 py-10 sm:px-12 sm:py-14">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+				<div class="lg:col-span-6 space-y-5 flex flex-col justify-between h-full">
+					<div class="space-y-4">
+						<h2 class="font-serif text-h2 font-bold text-plum leading-[1.1]">
+							The workshop in Karachi
+						</h2>
+						<p class="text-base text-plum leading-relaxed max-w-md">
+							We build, tune, and repair our machines by hand using open-source hardware and stocked spare parts. Every Klipper/Marlin config, wiring diagram, and printable bracket stays public so your printer stays repairable.
+						</p>
+						<p class="text-sm text-plum/90 leading-relaxed max-w-md">
+							Also in development in our lab: an in-house filament extrusion line, rapid PCB prototyping, and desktop CNC milling.
+						</p>
+					</div>
+					<div class="pt-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-bold text-plum">
+						<a href="/workshops" class="underline decoration-plum/50 underline-offset-4 hover:decoration-plum">Hands-on workshops &rarr;</a>
+						<a href="/about#open-source" class="underline decoration-plum/50 underline-offset-4 hover:decoration-plum">Our open-source pledge &rarr;</a>
+					</div>
+				</div>
+
+				<div class="lg:col-span-6">
+					<!-- PLACEHOLDER: workshop-photo -->
+					<div data-placeholder="workshop-photo" class="placeholder-slot aspect-[16/10] bg-ivory/70">
+						<span class="text-xs font-extrabold uppercase tracking-wide text-plum">Placeholder photo</span>
+						<span class="text-sm text-ink-body max-w-xs">Add a real photo of the Karachi workshop / printing bench</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- 7. CLOSING WHATSAPP SECTION (Flat Lavender Block) -->
+<section class="bg-ivory py-10 sm:py-16">
+	<div class="max-w-6xl mx-auto px-5 sm:px-8">
+		<div class="rounded-block bg-lavender px-7 py-10 sm:px-12 sm:py-14">
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+				<!-- Left: Invite + Button + Address/Hours -->
+				<div class="lg:col-span-7 space-y-5">
+					<h2 class="font-serif text-h2 font-bold text-plum leading-[1.1]">
+						Have an idea?<br>
+						Send us a photo or a sketch.
+					</h2>
+					<p class="text-base text-plum leading-relaxed max-w-md">
+						No formal CAD file needed. A napkin drawing, a broken plastic part, or a screenshot is enough to get started.
+					</p>
+
+					<div class="flex flex-col items-start gap-3 pt-1">
+						<div class="inline-flex items-center">
+							<a
+								href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20have%20an%20idea%20or%20sketch%20I%27d%20like%20to%20share%20with%20you."
+								target="_blank"
+								rel="noopener noreferrer"
+								class="btn-whatsapp text-[15px] px-6 py-3.5"
+							>
+								<svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+									<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+								</svg>
+								<span>Chat with us on WhatsApp</span>
+							</a>
+							<!-- Tiny decorative gold curved arrow -->
+							<svg class="hidden sm:block ml-2.5 -mt-5 w-10 h-10 text-gold shrink-0" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+								<path d="M36 6C36 22 24 31 8 31" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+								<path d="M14 25L7 31L14 37" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+							</svg>
+						</div>
+
+						<p class="text-sm font-semibold text-plum">
+							DHA Phase 1, Karachi &middot; Mon&ndash;Sat, 10 am&ndash;8 pm
+						</p>
+					</div>
+				</div>
+
+				<!-- Right: Simple illustrative chat bubbles -->
+				<div class="lg:col-span-5 space-y-3" aria-label="Example WhatsApp message">
+					<div class="bg-white rounded-2xl rounded-bl-sm px-5 py-3.5 text-sm text-plum shadow-sm max-w-xs">
+						Hi Jiddat! I broke a plastic knob on my fan &mdash; can you make a replacement?
+					</div>
+					<div class="bg-ivory/95 rounded-2xl rounded-br-sm px-5 py-3.5 text-sm text-plum shadow-sm max-w-xs ml-auto">
+						Send a photo next to a ruler and we&rsquo;ll check how we can print it for you.
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</div>
+</section>
+
 {{ end }}
