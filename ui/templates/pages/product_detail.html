@@ -6,75 +6,63 @@
 		<nav class="flex items-center gap-2 text-xs font-semibold text-ink-muted" aria-label="Breadcrumb">
 			<a href="/" class="hover:text-purple">Home</a>
 			<span aria-hidden="true">/</span>
-			<a href="/printers" class="hover:text-purple">Machine</a>
+			<a href="/printers" class="hover:text-purple">Machines</a>
 			<span aria-hidden="true">/</span>
-			<span class="text-plum">JXY2-300</span>
+			<span class="text-plum">{{ .Record.name }}</span>
 		</nav>
 
-		<!-- Main Summary -->
-		<!-- MISSING_ASSET: machine-photo-jxy2-300 -->
-		<div class="bg-white rounded-block p-7 sm:p-10 border border-line shadow-soft flex flex-col md:flex-row md:items-end justify-between gap-8">
-			<div class="space-y-4 max-w-xl">
-				<div class="space-y-1.5">
-					<h1 class="font-serif text-h1 font-bold text-plum leading-tight">JXY2-300</h1>
-					<p class="text-base font-semibold text-purple">CoreXY Version 2 &middot; 300 &times; 300 &times; 300 mm</p>
+		<!-- Main Split -->
+		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+			<div class="lg:col-span-6 space-y-3">
+				<div class="rounded-card overflow-hidden border border-line shadow-soft {{ if .Record.is_dev }}bg-[#262b36]{{ else }}bg-ivory{{ end }}">
+					<img src="{{ .Record.image_main }}" alt="{{ .Record.image_alt }}" class="w-full aspect-[4/3] object-cover">
 				</div>
-				<p class="text-base text-ink-body leading-relaxed">
-					Built with sheet metal construction in our Karachi workshop using open-source hardware and locally replaceable parts.
-				</p>
-				<p class="text-xs text-ink-muted">
-					Assembled and checked in DHA Phase 1, Karachi &middot; Mon&ndash;Sat, 10 am&ndash;8 pm.
-				</p>
+				{{ if .Record.image_second }}
+				<div class="rounded-card overflow-hidden border border-line shadow-soft {{ if .Record.is_dev }}bg-[#262b36]{{ else }}bg-ivory{{ end }}">
+					<img src="{{ .Record.image_second }}" alt="{{ .Record.name }} — alternate view" loading="lazy" class="w-full aspect-[4/3] object-cover">
+				</div>
+				{{ end }}
+				<p class="text-xs text-ink-muted">{{ .Record.image_note }}</p>
 			</div>
 
-			<div class="space-y-4 shrink-0 md:text-right">
-				<div class="font-serif text-4xl font-bold text-plum">
-					Rs 75,000
-					<span class="block text-sm font-sans font-semibold text-ink-muted mt-1">Fixed price &middot; Prepaid (IBFT / Raast)</span>
+			<div class="lg:col-span-6 space-y-6 lg:sticky lg:top-24">
+				<div class="space-y-2.5">
+					<span class="inline-block text-xs font-bold px-3 py-1 rounded-full {{ .Record.status_class }}">{{ .Record.status }}</span>
+					<h1 class="font-serif text-h1 font-bold text-plum leading-tight">{{ .Record.name }}</h1>
+					<p class="text-base font-semibold text-purple">{{ .Record.subtitle }}</p>
 				</div>
-				<div class="flex flex-wrap md:justify-end gap-3">
-					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27d%20like%20to%20order%20or%20ask%20about%20the%20JXY2-300%20(Rs%2075%2C000)." target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-sm px-6 py-3.5">
-						Message on WhatsApp
+
+				<div class="font-serif text-4xl font-bold text-plum">
+					{{ .Record.price_label }}
+					<span class="block text-sm font-sans font-semibold text-ink-muted mt-1">{{ .Record.price_note }}</span>
+				</div>
+
+				<p class="text-base text-ink-body leading-relaxed">{{ .Record.summary }}</p>
+
+				<div class="flex flex-wrap gap-3">
+					<a href="https://wa.me/923001318112?text={{ .Record.wa_text | urlquery }}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-sm px-6 py-3.5">
+						{{ if .Record.is_dev }}Get updates on WhatsApp{{ else }}Message on WhatsApp{{ end }}
 					</a>
 					<a href="/support#warranty" class="btn-outline text-sm px-5 py-3.5">Warranty terms</a>
 				</div>
+
+				<!-- Specs Table -->
+				<div class="bg-white rounded-card p-6 border border-line shadow-soft space-y-3">
+					<h2 class="font-serif text-xl font-bold text-plum">Specifications</h2>
+					<dl class="divide-y divide-line text-sm">
+						{{ range .Record.specs }}
+						<div class="py-3 flex items-start justify-between gap-4">
+							<dt class="font-semibold text-ink-muted shrink-0">{{ .label }}</dt>
+							<dd class="font-bold text-plum text-right">{{ .value }}</dd>
+						</div>
+						{{ end }}
+						<div class="py-3 flex items-start justify-between gap-4">
+							<dt class="font-semibold text-ink-muted shrink-0">Support</dt>
+							<dd class="text-ink-body text-right">DHA Phase 1, Karachi &middot; <a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20have%20a%20question%20about%20the%20{{ .Record.name | urlquery }}." target="_blank" rel="noopener noreferrer" class="text-whatsapp font-semibold hover:underline">0300-1318112</a></dd>
+						</div>
+					</dl>
+				</div>
 			</div>
-		</div>
-
-		<!-- Confirmed Facts Table -->
-		<div class="bg-white rounded-card p-6 sm:p-8 border border-line shadow-soft space-y-5">
-			<h2 class="font-serif text-2xl font-bold text-plum">Overview</h2>
-			<dl class="divide-y divide-line text-sm">
-				<div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
-					<dt class="font-semibold text-ink-muted">Model</dt>
-					<dd class="sm:col-span-2 font-bold text-plum">JXY2-300 (CoreXY Version 2)</dd>
-				</div>
-				<div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
-					<dt class="font-semibold text-ink-muted">Build volume</dt>
-					<dd class="sm:col-span-2 font-bold text-plum">300 &times; 300 &times; 300 mm</dd>
-				</div>
-				<div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
-					<dt class="font-semibold text-ink-muted">Construction</dt>
-					<dd class="sm:col-span-2 font-bold text-plum">Sheet metal</dd>
-				</div>
-				<div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
-					<dt class="font-semibold text-ink-muted">Price</dt>
-					<dd class="sm:col-span-2 font-bold text-plum">Rs 75,000 (fixed)</dd>
-				</div>
-				<div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
-					<dt class="font-semibold text-ink-muted">Warranty</dt>
-					<dd class="sm:col-span-2 text-ink-body">6-month working warranty &mdash; <a href="/support#warranty" class="text-purple font-semibold hover:underline">read full terms</a>.</dd>
-				</div>
-				<div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1">
-					<dt class="font-semibold text-ink-muted">Build &amp; support</dt>
-					<dd class="sm:col-span-2 text-ink-body">Karachi workshop (DHA Phase 1), direct WhatsApp support on <a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20have%20a%20question%20about%20the%20JXY2-300." target="_blank" rel="noopener noreferrer" class="text-whatsapp font-semibold hover:underline">0300-1318112</a>.</dd>
-				</div>
-			</dl>
-
-			<!-- MISSING_ASSET: jxy2-300-specs -->
-			<p class="text-xs text-ink-muted pt-1">
-				Want full technical details (hotend, electronics, bed, or lead time)? <a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20can%20you%20share%20the%20full%20specs%20for%20the%20JXY2-300%3F" target="_blank" rel="noopener noreferrer" class="text-purple font-semibold hover:underline">Message us on WhatsApp</a>.
-			</p>
 		</div>
 
 		<!-- Have a print instead? -->

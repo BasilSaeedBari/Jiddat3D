@@ -1,95 +1,146 @@
 {{ define "content" }}
 <div class="bg-ivory py-12 sm:py-16 min-h-screen">
-	<div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+	<div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
 
 		<!-- Breadcrumb -->
 		<nav class="flex items-center gap-2 text-xs font-semibold text-ink-muted" aria-label="Breadcrumb">
 			<a href="/" class="hover:text-purple">Home</a>
 			<span aria-hidden="true">/</span>
-			<span class="text-plum">Machine</span>
+			<span class="text-plum">Machines</span>
 		</nav>
 
 		<!-- Heading -->
 		<div class="max-w-2xl space-y-3">
 			<h1 class="font-serif text-h1 font-bold text-plum leading-[1.08]">
-				The JXY2-300
+				Machines
 			</h1>
 			<p class="text-lg text-ink-body leading-relaxed">
-				Our CoreXY Version 2 3D printer, built in Karachi with sheet metal construction and a 300 &times; 300 &times; 300 mm build volume.
+				The <strong>HyperCube 200&times;200&times;200</strong> is available right now while our sheet metal <strong>JXY2-300</strong> is under construction in Karachi.
 			</p>
 		</div>
 
-		<!-- Single Machine Card -->
-		<!-- MISSING_ASSET: machine-photo-jxy2-300 -->
-		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start bg-white rounded-block p-7 sm:p-10 border border-line shadow-soft">
-			<div class="lg:col-span-5 space-y-4">
-				<div>
-					<h2 class="font-serif text-3xl sm:text-4xl font-bold text-plum">JXY2-300</h2>
-					<p class="text-base font-semibold text-purple mt-1">CoreXY Version 2</p>
+		<!-- Machine 1: HyperCube 200x200x200 (Available now) -->
+		<article class="bg-white rounded-block p-6 sm:p-10 border border-line shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+			<div class="lg:col-span-6 space-y-2">
+				<div class="rounded-[14px] overflow-hidden bg-ivory border border-line/60">
+					<img src="/static/img/machines/hypercube-200-front.jpg" alt="HyperCube 200x200x200 open-frame CoreXY 3D printer (retouched, background removed)" class="w-full aspect-[4/3] object-cover">
 				</div>
-				<p class="text-base text-ink-body leading-relaxed">
-					Built with sheet metal construction in our Karachi workshop using open-source hardware and standard locally replaceable parts.
-				</p>
-				<div class="flex flex-wrap items-center gap-3 pt-2">
-					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27d%20like%20to%20ask%20about%20the%20JXY2-300%20(CoreXY%20Version%202%2C%20300x300x300%2C%20Rs%2075%2C000)." target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-sm px-6 py-3.5">
-						Ask about the JXY2-300 on WhatsApp
-					</a>
-					<a href="/printers/jxy2-300" class="btn-outline text-sm px-5 py-3.5">Full details</a>
-				</div>
+				<p class="text-xs text-ink-muted">Retouched from real HyperCube unit photos (background removed for clarity).</p>
 			</div>
 
-			<div class="lg:col-span-7">
+			<div class="lg:col-span-6 space-y-5">
+				<div class="space-y-2">
+					<span class="inline-block text-xs font-bold text-whatsapp bg-sage/45 px-3 py-1 rounded-full">Available now</span>
+					<h2 class="font-serif text-3xl sm:text-4xl font-bold text-plum leading-tight">HyperCube 200&times;200&times;200</h2>
+					<p class="text-base font-semibold text-purple">Open-frame CoreXY &middot; 200 &times; 200 &times; 200 mm</p>
+				</div>
+
 				<dl class="divide-y divide-line border-y border-line text-sm">
-					<div class="py-3.5 flex items-center justify-between gap-4">
+					<div class="py-3 flex items-center justify-between gap-4">
+						<dt class="text-ink-muted font-semibold">Build volume</dt>
+						<dd class="font-bold text-plum">200 &times; 200 &times; 200 mm</dd>
+					</div>
+					<div class="py-3 flex items-center justify-between gap-4">
+						<dt class="text-ink-muted font-semibold">Controller</dt>
+						<dd class="font-bold text-plum">Arduino Mega 2560</dd>
+					</div>
+					<div class="py-3 flex items-center justify-between gap-4">
+						<dt class="text-ink-muted font-semibold">Display</dt>
+						<dd class="font-bold text-plum">2004 LCD</dd>
+					</div>
+					<div class="py-3 flex items-center justify-between gap-4">
+						<dt class="text-ink-muted font-semibold">Power supply</dt>
+						<dd class="font-bold text-plum">12V PSU</dd>
+					</div>
+					<div class="py-3 flex items-center justify-between gap-4">
+						<dt class="text-ink-muted font-semibold">Heated bed</dt>
+						<dd class="font-bold text-plum text-right">Not included (+Rs 6,000 add-on)</dd>
+					</div>
+					<div class="py-3 flex items-center justify-between gap-4">
+						<dt class="text-ink-muted font-semibold">Price</dt>
+						<dd class="font-serif text-2xl font-bold text-plum">Rs 68,000</dd>
+					</div>
+				</dl>
+
+				<div class="flex flex-wrap items-center gap-3">
+					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27d%20like%20to%20ask%20about%20the%20HyperCube%20200x200x200%20(Rs%2068%2C000%2C%20heated%20bed%20add-on%20%2BRs%206%2C000)." target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-sm px-6 py-3">
+						Ask on WhatsApp
+					</a>
+					<a href="/printers/hypercube-200" class="btn-outline text-sm px-5 py-3">More views &amp; details</a>
+				</div>
+			</div>
+		</article>
+
+		<!-- Machine 2: JXY2-300 (Under construction) -->
+		<article class="bg-white rounded-block p-6 sm:p-10 border border-line shadow-soft grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+			<div class="lg:col-span-6 space-y-2 lg:order-2">
+				<div class="rounded-[14px] overflow-hidden bg-[#262b36] border border-line/60 relative">
+					<img src="/static/img/machines/jxy2-300-cad-front.jpg" alt="CAD render of JXY2-300 sheet metal CoreXY Version 2" class="w-full aspect-[4/3] object-cover">
+					<span class="absolute bottom-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/95 text-plum text-[11px] font-bold shadow">CAD model</span>
+				</div>
+				<p class="text-xs text-ink-muted">CAD model of the JXY2-300 sheet metal frame (currently under construction).</p>
+			</div>
+
+			<div class="lg:col-span-6 space-y-5 lg:order-1">
+				<div class="space-y-2">
+					<span class="inline-block text-xs font-bold text-purple bg-plum-mist px-3 py-1 rounded-full">Under construction</span>
+					<h2 class="font-serif text-3xl sm:text-4xl font-bold text-plum leading-tight">JXY2-300</h2>
+					<p class="text-base font-semibold text-purple">CoreXY Version 2 &middot; 300 &times; 300 &times; 300 mm</p>
+				</div>
+
+				<p class="text-sm text-ink-body leading-relaxed">
+					Sheet metal CoreXY Version 2 currently under construction in our Karachi workshop &mdash; open-source and serviceable locally.
+				</p>
+
+				<dl class="divide-y divide-line border-y border-line text-sm">
+					<div class="py-3 flex items-center justify-between gap-4">
 						<dt class="text-ink-muted font-semibold">Build volume</dt>
 						<dd class="font-bold text-plum">300 &times; 300 &times; 300 mm</dd>
 					</div>
-					<div class="py-3.5 flex items-center justify-between gap-4">
+					<div class="py-3 flex items-center justify-between gap-4">
 						<dt class="text-ink-muted font-semibold">Construction</dt>
 						<dd class="font-bold text-plum">Sheet metal</dd>
 					</div>
-					<div class="py-3.5 flex items-center justify-between gap-4">
-						<dt class="text-ink-muted font-semibold">Price</dt>
+					<div class="py-3 flex items-center justify-between gap-4">
+						<dt class="text-ink-muted font-semibold">Status</dt>
+						<dd class="font-bold text-purple">Under construction</dd>
+					</div>
+					<div class="py-3 flex items-center justify-between gap-4">
+						<dt class="text-ink-muted font-semibold">Fixed price (when ready)</dt>
 						<dd class="font-serif text-2xl font-bold text-plum">Rs 75,000</dd>
 					</div>
-					<div class="py-3.5 flex items-center justify-between gap-4">
-						<dt class="text-ink-muted font-semibold">Warranty</dt>
-						<dd class="font-bold text-plum"><a href="/support#warranty" class="text-purple hover:underline">6-month working warranty</a></dd>
-					</div>
-					<div class="py-3.5 flex items-center justify-between gap-4">
-						<dt class="text-ink-muted font-semibold">Payment</dt>
-						<dd class="font-bold text-plum">Prepaid (IBFT / Raast)</dd>
-					</div>
 				</dl>
-			</div>
-		</div>
 
-		<!-- Simple honest details -->
+				<div class="flex flex-wrap items-center gap-3">
+					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27d%20like%20updates%20on%20the%20JXY2-300%20(CoreXY%20Version%202%2C%20Rs%2075%2C000)%20under%20construction." target="_blank" rel="noopener noreferrer" class="btn-whatsapp text-sm px-6 py-3">
+						Get updates on WhatsApp
+					</a>
+					<a href="/printers/jxy2-300" class="btn-outline text-sm px-5 py-3">CAD views &amp; details</a>
+				</div>
+			</div>
+		</article>
+
+		<!-- Simple honest highlights -->
 		<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 			<div class="rounded-card bg-sage/35 p-6 space-y-2">
 				<h3 class="font-serif font-bold text-xl text-plum">Open-source design</h3>
 				<p class="text-sm text-plum leading-relaxed">
-					Standard hardware, open firmware configs, and public documentation so your machine stays serviceable locally in Pakistan.
+					Standard hardware and open firmware so your printer stays serviceable locally in Pakistan.
 				</p>
 			</div>
 			<div class="rounded-card bg-sky/40 p-6 space-y-2">
 				<h3 class="font-serif font-bold text-xl text-plum">Built in Karachi</h3>
 				<p class="text-sm text-plum leading-relaxed">
-					Assembled and bench-tested at our DHA Phase 1 workshop with direct WhatsApp support when you have questions.
+					Assembled and tested at our DHA Phase 1 workshop with direct WhatsApp support.
 				</p>
 			</div>
 			<div class="rounded-card bg-lavender/40 p-6 space-y-2">
 				<h3 class="font-serif font-bold text-xl text-plum">6-month warranty</h3>
 				<p class="text-sm text-plum leading-relaxed">
-					Covered under our <a href="/support#warranty" class="underline font-bold">6-month working warranty</a>, plus dedicated terms for schools and universities.
+					Covered under our <a href="/support#warranty" class="underline font-bold">6-month working warranty</a>, plus dedicated terms for schools.
 				</p>
 			</div>
 		</div>
-
-		<!-- MISSING_ASSET: jxy2-300-specs -->
-		<p class="text-xs text-ink-muted">
-			Need detailed specs (hotend, electronics, bed, or lead time)? <a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20can%20you%20share%20the%20full%20specs%20and%20lead%20time%20for%20the%20JXY2-300%3F" target="_blank" rel="noopener noreferrer" class="text-purple font-semibold hover:underline">Ask us on WhatsApp</a>.
-		</p>
 
 	</div>
 </div>

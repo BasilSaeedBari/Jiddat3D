@@ -1,7 +1,7 @@
-const CACHE_NAME = 'jiddat3d-cache-v14';
+const CACHE_NAME = 'jiddat3d-cache-v15';
 
 const STATIC_ASSETS = [
-	'/static/css/output.css?v=16',
+	'/static/css/output.css?v=17',
 	'/static/js/htmx.min.js',
 	'/static/js/alpine.min.js',
 	'/static/js/scroll-reveal.js',

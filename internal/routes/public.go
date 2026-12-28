@@ -246,21 +246,70 @@ func serveContentDetail(app core.App, c *core.RequestEvent, cType, tmplName stri
 func serveProductDetail(app core.App, c *core.RequestEvent) error {
 	siteMap := loadSiteMap(app)
 	slug := strings.ToLower(strings.TrimSpace(c.Request.PathValue("slug")))
-	// Public site currently offers only the JXY2-300 (DB records and admin routes remain intact).
-	if slug != "jxy2-300" {
+
+	var recMap map[string]any
+	var pageTitle string
+
+	switch slug {
+	case "hypercube-200":
+		pageTitle = "HyperCube 200×200×200 CoreXY 3D Printer"
+		recMap = map[string]any{
+			"name":         "HyperCube 200×200×200",
+			"slug":         "hypercube-200",
+			"subtitle":     "Open-frame CoreXY · 200 × 200 × 200 mm",
+			"status":       "Available now",
+			"status_class": "text-whatsapp bg-sage/45",
+			"is_dev":       false,
+			"summary":      "Aluminum extrusion CoreXY 3D printer powered by an Arduino Mega 2560 with a 2004 LCD and 12V PSU. Ships without a heated bed; an optional heated bed add-on is available for +Rs 6,000.",
+			"price_label":  "Rs 68,000",
+			"price_note":   "Heated bed add-on: +Rs 6,000 (Rs 74,000 total) · Prepaid (IBFT / Raast)",
+			"image_main":   "/static/img/machines/hypercube-200-front.jpg",
+			"image_alt":    "HyperCube 200×200×200 open-frame CoreXY 3D printer",
+			"image_second": "/static/img/machines/hypercube-200-angle.jpg",
+			"image_note":   "Photos cleaned up and background removed from real HyperCube units.",
+			"specs": []map[string]string{
+				{"label": "Model", "value": "HyperCube 200×200×200"},
+				{"label": "Build volume", "value": "200 × 200 × 200 mm"},
+				{"label": "Controller", "value": "Arduino Mega 2560"},
+				{"label": "Display", "value": "2004 LCD"},
+				{"label": "Power supply", "value": "12V PSU"},
+				{"label": "Heated bed", "value": "Not included (add-on available for +Rs 6,000)"},
+				{"label": "Price", "value": "Rs 68,000 (Rs 74,000 with heated bed add-on)"},
+			},
+			"wa_text": "Hi Jiddat3D, I'd like to ask about the HyperCube 200x200x200 (Rs 68,000, or +Rs 6,000 with heated bed).",
+		}
+	case "jxy2-300":
+		pageTitle = "JXY2-300 CoreXY 3D Printer (Under Construction)"
+		recMap = map[string]any{
+			"name":         "JXY2-300",
+			"slug":         "jxy2-300",
+			"subtitle":     "CoreXY Version 2 · 300 × 300 × 300 mm",
+			"status":       "Under construction",
+			"status_class": "text-purple bg-plum-mist",
+			"is_dev":       true,
+			"summary":      "Our next-generation sheet metal CoreXY 3D printer is currently under construction in Karachi. Below are CAD views of the design.",
+			"price_label":  "Rs 75,000",
+			"price_note":   "Fixed target price · Currently under construction · Prepaid (IBFT / Raast)",
+			"image_main":   "/static/img/machines/jxy2-300-cad-front.jpg",
+			"image_alt":    "CAD model of JXY2-300 sheet metal CoreXY 3D printer — front isometric view",
+			"image_second": "/static/img/machines/jxy2-300-cad-rear.jpg",
+			"image_note":   "CAD renders of the JXY2-300 sheet metal design (still under construction).",
+			"specs": []map[string]string{
+				{"label": "Model", "value": "JXY2-300 (CoreXY Version 2)"},
+				{"label": "Status", "value": "Under construction (in development)"},
+				{"label": "Build volume", "value": "300 × 300 × 300 mm"},
+				{"label": "Construction", "value": "Sheet metal"},
+				{"label": "Price", "value": "Rs 75,000 (fixed)"},
+			},
+			"wa_text": "Hi Jiddat3D, I'd like updates on the JXY2-300 (CoreXY Version 2, Rs 75,000) currently under construction.",
+		}
+	default:
+		// Public site currently lists only HyperCube 200 and JXY2-300 (DB records and admin routes remain intact).
 		return serveNotFound(c, siteMap)
 	}
 
-	recMap := map[string]any{
-		"name":         "JXY2-300",
-		"slug":         "jxy2-300",
-		"tagline":      "CoreXY Version 2 · 300 × 300 × 300 mm · Sheet metal construction",
-		"price":        75000,
-		"currency":     "PKR",
-		"availability": "in-stock",
-	}
 	data := compiler.TemplateData{
-		Title:  "JXY2-300 CoreXY 3D Printer",
+		Title:  pageTitle,
 		Site:   siteMap,
 		Record: recMap,
 	}
