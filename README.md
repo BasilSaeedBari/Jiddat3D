@@ -172,7 +172,7 @@ docker run -d \
 
 - **Headquarters:** DHA Phase 1, Karachi, Sindh, Pakistan
 - **WhatsApp Business:** [+92 300 1318112](https://wa.me/923001318112) (`0300-1318112`)
-- **Email:** [info@jiddat3d.com](mailto:info@jiddat3d.com)
+- **Email:** [basilsaeed54@gmail.com](mailto:basilsaeed54@gmail.com)
 - **WhatsApp Community:** [https://chat.whatsapp.com/Fgvte09elKICDNzlPVuJTe](https://chat.whatsapp.com/Fgvte09elKICDNzlPVuJTe)
 - **Discord:** [https://discord.gg/rvsaqF2Q7p](https://discord.gg/rvsaqF2Q7p)
 

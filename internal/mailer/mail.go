@@ -27,7 +27,7 @@ func SendContactNotification(name, method, subject, message string) error {
 	adminEmail := sanitizeHeader(os.Getenv("ADMIN_EMAIL"))
 	from = sanitizeHeader(from)
 
-	if host == "" || adminEmail == "" || from == "" {
+	if host == "" || user == "" || pass == "" || adminEmail == "" || from == "" {
 		// Silently skip if SMTP is not configured
 		return nil
 	}

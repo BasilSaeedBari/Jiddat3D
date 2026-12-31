@@ -43,7 +43,7 @@ Unlike resellers that dropship closed-source imported consumer printers (e.g., C
 ## Brand Commitments
 
 - **Brand name:** Jiddat3D (*Jiddat* = innovation / novelty in Urdu).
-- **Primary contact & community channels:** WhatsApp Business `0300-1318112` (`+92 300 1318112`), email `info@jiddat3d.com`, WhatsApp Community, and Discord.
+- **Primary contact & community channels:** WhatsApp Business `0300-1318112` (`+92 300 1318112`), email `basilsaeed54@gmail.com`, WhatsApp Community, and Discord.
 - **Logo asset:** `ui/static/img/logo/JiddatBrightTrasnparent-removebg-preview.png` (dark violet/magenta mark; binding requirement to keep it clearly readable on a light plinth against dark surfaces).
 
 ## Evidence on Hand
