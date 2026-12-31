@@ -1,6 +1,56 @@
 {{ define "content" }}
-<div class="bg-ivory py-12 sm:py-16 min-h-screen">
-	<div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-14">
+<div class="bg-ivory py-12 sm:py-16 min-h-screen"
+	x-data="{
+		lightbox: null,
+		photos: [
+			{
+				src: '/static/img/workshops/habib-cad-2026/room-wide.jpg',
+				alt: 'Presenter explaining the 7 joint types during the Habib University CAD workshop with a HyperCube demo printer on the desk',
+				caption: 'Day 3 session covering the 7 joint types, with our HyperCube 200\u00d7200\u00d7200 demo printer on the desk.'
+			},
+			{
+				src: '/static/img/workshops/habib-cad-2026/students-printer.jpg',
+				alt: 'Habib University students working on laptops behind the Jiddat3D HyperCube demo printer',
+				caption: 'Students following along on laptops beside the HyperCube demo unit.'
+			},
+			{
+				src: '/static/img/workshops/habib-cad-2026/sketch-to-cad.jpg',
+				alt: 'Hand-drawn sensor enclosure sketch beside SolidCraft running on a student laptop and the classroom projector',
+				caption: 'From hand-drawn notebook layout to a shelled enclosure in SolidCraft.'
+			},
+			{
+				src: '/static/img/workshops/habib-cad-2026/slides-solidcraft.jpg',
+				alt: 'Classroom projector showing the top-view internal layout slide above a student opening SolidCraft',
+				caption: 'Walking through the internal layout slide while students start their enclosure in SolidCraft.'
+			},
+			{
+				src: '/static/img/workshops/habib-cad-2026/banner.jpg',
+				alt: 'Takhleeq Office Habib University poster for the CAD and Mechanical Design Workshop, Dec 28-30, 2026',
+				caption: 'Official workshop poster from Takhleeq Office, Habib University.'
+			}
+		],
+		openPhoto(idx) {
+			this.lightbox = idx;
+			document.body.style.overflow = 'hidden';
+		},
+		closePhoto() {
+			this.lightbox = null;
+			document.body.style.overflow = '';
+		},
+		nextPhoto() {
+			if (this.lightbox === null) return;
+			this.lightbox = (this.lightbox + 1) % this.photos.length;
+		},
+		prevPhoto() {
+			if (this.lightbox === null) return;
+			this.lightbox = (this.lightbox - 1 + this.photos.length) % this.photos.length;
+		}
+	}"
+	@keydown.escape.window="closePhoto()"
+	@keydown.arrow-right.window="nextPhoto()"
+	@keydown.arrow-left.window="prevPhoto()"
+>
+	<div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-16">
 
 		<!-- Breadcrumb -->
 		<nav class="flex items-center gap-2 text-xs font-semibold text-ink-muted" aria-label="Breadcrumb">
@@ -15,74 +65,322 @@
 				Workshops: learn by making.
 			</h1>
 			<p class="text-base sm:text-lg text-ink-body leading-relaxed">
-				Hands-on sessions at our DHA Phase 1, Karachi workshop or on your campus. No prior engineering or coding experience needed.
+				Hands-on sessions at our DHA Phase 1, Karachi workshop or on your campus. Everything we teach is built around practical projects students can actually finish and inspect.
 			</p>
 		</div>
 
-		<!-- Sessions Grid -->
-		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+		<!-- FEATURED PAST WORKSHOP: HABIB UNIVERSITY -->
+		<section id="habib-cad-2026" class="space-y-10 scroll-mt-24">
 
-			<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-6">
-				<div class="space-y-2.5">
-					<span class="inline-block text-xs font-bold text-plum bg-pink/60 px-2.5 py-0.5 rounded-full">6 hours</span>
-					<h2 class="font-serif text-xl font-bold text-plum">3D Printing in a Day</h2>
-					<p class="text-sm text-ink-body leading-relaxed">From zero to your first finished print: slicing basics, material choices, calibration, and design tweaks.</p>
-					<p class="text-xs text-ink-muted pt-1">Includes printed object &amp; materials.</p>
+			<!-- Overview card -->
+			<div class="rounded-block bg-white border border-line p-6 sm:p-10 space-y-6 shadow-soft">
+				<div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+					<span class="inline-block text-plum bg-sage/60 px-3 py-1 rounded-full">Completed workshop</span>
+					<span class="inline-block text-plum bg-sky/70 px-3 py-1 rounded-full">Dec 28&ndash;30, 2026</span>
+					<span class="inline-block text-purple bg-plum-mist px-3 py-1 rounded-full">Open-source curriculum</span>
 				</div>
-				<div class="pt-4 border-t border-line space-y-3">
-					<div class="font-serif text-2xl font-bold text-plum">Rs 6,500</div>
-					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27d%20like%20to%20ask%20about%20the%203D%20Printing%20in%20a%20Day%20workshop." target="_blank" rel="noopener noreferrer" class="btn-whatsapp w-full text-xs py-2.5">
-						Ask on WhatsApp
-					</a>
+
+				<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+					<div class="lg:col-span-8 space-y-4">
+						<h2 class="font-serif text-h2 font-bold text-plum leading-[1.1]">
+							Habib University &mdash; CAD &amp; Mechanical Design Workshop
+						</h2>
+						<p class="text-base text-ink-body leading-relaxed max-w-2xl">
+							Hosted with <strong>Takhleeq Office &middot; Habib University</strong> (Room N220, Karachi), this free three-day workshop was built for EE and CE students who wanted practical mechanical CAD skills beyond basic boxes. Taught using
+							<a href="https://solidcraft.io" target="_blank" rel="noopener noreferrer" class="font-bold text-purple underline decoration-purple/40 underline-offset-2 hover:text-plum">SolidCraft</a>,
+							an open-source parametric CAD tool, alongside co-instructor
+							<a href="https://www.linkedin.com/in/wajahat14/" target="_blank" rel="noopener noreferrer" class="font-bold text-purple underline decoration-purple/40 underline-offset-2 hover:text-plum">Wajahat Ahmed</a>.
+						</p>
+						<p class="text-sm font-semibold text-plum">
+							~25 students/day average &middot; 3 days (9 contact hours) &middot; 10:30 AM &ndash; 1:30 PM
+						</p>
+					</div>
+
+					<div class="lg:col-span-4 flex flex-col gap-3 lg:ml-auto lg:w-60">
+						<a
+							href="https://github.com/BasilSaeedBari/jiddat-workshops"
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[9px] bg-plum hover:bg-purple text-white font-bold text-sm transition-colors shadow-soft w-full whitespace-nowrap"
+						>
+							<svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+								<path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+							</svg>
+							<span>View open-source repo</span>
+						</a>
+						<a
+							href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20saw%20the%20Habib%20University%20CAD%20workshop.%20We%27d%20like%20to%20host%20a%20similar%20session."
+							target="_blank"
+							rel="noopener noreferrer"
+							class="btn-whatsapp text-sm px-5 py-2.5 w-full whitespace-nowrap"
+						>
+							Host this at your campus
+						</a>
+					</div>
 				</div>
 			</div>
 
-			<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-6">
-				<div class="space-y-2.5">
-					<span class="inline-block text-xs font-bold text-plum bg-sky/70 px-2.5 py-0.5 rounded-full">2 days</span>
-					<h2 class="font-serif text-xl font-bold text-plum">Teachers&rsquo; STEAM Starter</h2>
-					<p class="text-sm text-ink-body leading-relaxed">Helps school teachers run classroom sessions using Tinkercad and troubleshoot common issues.</p>
-					<p class="text-xs text-ink-muted pt-1">Includes 24 lesson plans.</p>
+			<!-- Photos from the room -->
+			<div class="space-y-5">
+				<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+					<h3 class="font-serif text-2xl font-bold text-plum">Photos from the room</h3>
+					<p class="text-xs text-ink-muted">Click any photo to view larger. Unstaged classroom shots, lightly color-corrected.</p>
 				</div>
-				<div class="pt-4 border-t border-line space-y-3">
-					<div class="font-serif text-xl font-bold text-plum">Group package</div>
-					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20we%27d%20like%20to%20ask%20about%20the%20Teachers%20STEAM%20Starter%20workshop." target="_blank" rel="noopener noreferrer" class="btn-whatsapp w-full text-xs py-2.5">
-						Inquire for school
-					</a>
+
+				<!-- Row 1: 2 landscape room shots -->
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+					<button type="button" @click="openPhoto(0)" class="collage-card text-left w-full group focus:outline-none">
+						<div class="rounded-[10px] p-2.5 bg-sky/75 overflow-hidden">
+							<img src="/static/img/workshops/habib-cad-2026/room-wide.jpg" alt="Presenter explaining the 7 joint types during the Habib University CAD workshop with a HyperCube demo printer on the desk" loading="lazy" class="w-full aspect-[16/10] object-cover rounded-[7px] group-hover:scale-[1.02] transition-transform duration-300">
+						</div>
+						<p class="mt-2.5 px-1 text-sm italic text-ink-body leading-snug">Day 3 session covering the 7 joint types, with our HyperCube demo printer on the desk.</p>
+					</button>
+
+					<button type="button" @click="openPhoto(1)" class="collage-card text-left w-full group focus:outline-none">
+						<div class="rounded-[10px] p-2.5 bg-sage/65 overflow-hidden">
+							<img src="/static/img/workshops/habib-cad-2026/students-printer.jpg" alt="Habib University students working on laptops behind the Jiddat3D HyperCube demo printer" loading="lazy" class="w-full aspect-[16/10] object-cover rounded-[7px] group-hover:scale-[1.02] transition-transform duration-300">
+						</div>
+						<p class="mt-2.5 px-1 text-sm italic text-ink-body leading-snug">Students following along on laptops beside the HyperCube 200&times;200&times;200 demo unit.</p>
+					</button>
+				</div>
+
+				<!-- Row 2: 3 portrait storytelling shots -->
+				<div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+					<button type="button" @click="openPhoto(2)" class="collage-card text-left w-full group focus:outline-none">
+						<div class="rounded-[10px] p-2.5 bg-lavender/75 overflow-hidden">
+							<img src="/static/img/workshops/habib-cad-2026/sketch-to-cad.jpg" alt="Hand-drawn sensor enclosure sketch beside SolidCraft running on a student laptop and the classroom projector" loading="lazy" class="w-full aspect-[4/5] object-cover object-center rounded-[7px] group-hover:scale-[1.02] transition-transform duration-300">
+						</div>
+						<p class="mt-2.5 px-1 text-sm italic text-ink-body leading-snug">Hand-drawn notebook layout to shelled enclosure in SolidCraft.</p>
+					</button>
+
+					<button type="button" @click="openPhoto(3)" class="collage-card text-left w-full group focus:outline-none">
+						<div class="rounded-[10px] p-2.5 bg-pink/65 overflow-hidden">
+							<img src="/static/img/workshops/habib-cad-2026/slides-solidcraft.jpg" alt="Classroom projector showing the top-view internal layout slide above a student opening SolidCraft" loading="lazy" class="w-full aspect-[4/5] object-cover object-center rounded-[7px] group-hover:scale-[1.02] transition-transform duration-300">
+						</div>
+						<p class="mt-2.5 px-1 text-sm italic text-ink-body leading-snug">Internal layout slide above a student opening SolidCraft.</p>
+					</button>
+
+					<button type="button" @click="openPhoto(4)" class="collage-card text-left w-full group focus:outline-none">
+						<div class="rounded-[10px] p-2.5 bg-lilac/70 overflow-hidden">
+							<img src="/static/img/workshops/habib-cad-2026/banner.jpg" alt="Takhleeq Office Habib University poster for the CAD and Mechanical Design Workshop, Dec 28-30, 2026" loading="lazy" class="w-full aspect-[4/5] object-cover object-top rounded-[7px] group-hover:scale-[1.02] transition-transform duration-300">
+						</div>
+						<p class="mt-2.5 px-1 text-sm italic text-ink-body leading-snug">Official event poster from Takhleeq Office, Habib University.</p>
+					</button>
 				</div>
 			</div>
 
-			<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-6">
-				<div class="space-y-2.5">
-					<span class="inline-block text-xs font-bold text-plum bg-lilac/70 px-2.5 py-0.5 rounded-full">2 days</span>
-					<h2 class="font-serif text-xl font-bold text-plum">Start Selling 3D Prints</h2>
-					<p class="text-sm text-ink-body leading-relaxed">Practical economics: pricing per gram, packaging, and finding real customers in Pakistan.</p>
-					<p class="text-xs text-ink-muted pt-1">For makers &amp; small businesses.</p>
+			<!-- What we built (Days 1-3) -->
+			<div class="space-y-6">
+				<div class="space-y-1.5">
+					<h3 class="font-serif text-2xl font-bold text-plum">What students built across the 3 days</h3>
+					<p class="text-sm text-ink-body max-w-2xl">
+						Every exercise was modeled and verified in SolidCraft, with standard <span class="font-semibold text-plum">.step</span> interchange files published openly.
+					</p>
 				</div>
-				<div class="pt-4 border-t border-line space-y-3">
-					<div class="font-serif text-2xl font-bold text-plum">Rs 12,000</div>
-					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27d%20like%20to%20ask%20about%20the%20Start%20Selling%203D%20Prints%20workshop." target="_blank" rel="noopener noreferrer" class="btn-whatsapp w-full text-xs py-2.5">
-						Ask on WhatsApp
-					</a>
+
+				<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+					<!-- Day 1 -->
+					<article class="rounded-card bg-white border border-line overflow-hidden flex flex-col shadow-soft">
+						<div class="bg-[#262b36] relative">
+							<img src="/static/img/workshops/habib-cad-2026/day1-enclosure.png" alt="SolidCraft CAD model of the Day 1 field sensor enclosure with OLED cutout, switch hole, and corner fasteners" loading="lazy" class="w-full aspect-[16/10] object-cover">
+							<span class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-plum text-[11px] font-bold shadow">CAD model</span>
+						</div>
+						<div class="p-6 space-y-2.5 flex-grow">
+							<span class="inline-block text-xs font-bold text-plum bg-pink/60 px-2.5 py-0.5 rounded-full">Day 1</span>
+							<h4 class="font-serif text-xl font-bold text-plum">Field Sensor Enclosure</h4>
+							<p class="text-sm text-ink-body leading-relaxed">
+								Three-part enclosure packaged around a real PCB, USB-C port, 0.96&Prime; OLED, tactile switch, and LiPo battery. Covers tapered cantilever snap-fits (1.38% peak strain), M3 brass heat-set inserts, hole-and-slot alignment, and zero interferences.
+							</p>
+						</div>
+					</article>
+
+					<!-- Day 2 -->
+					<article class="rounded-card bg-white border border-line overflow-hidden flex flex-col shadow-soft">
+						<div class="bg-[#262b36] relative">
+							<img src="/static/img/workshops/habib-cad-2026/day2-actuator.png" alt="SolidCraft CAD model of the Day 2 geared actuator module mounted on 2020 T-slot rails and a steel frame" loading="lazy" class="w-full aspect-[16/10] object-cover">
+							<span class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-plum text-[11px] font-bold shadow">CAD model</span>
+						</div>
+						<div class="p-6 space-y-2.5 flex-grow">
+							<span class="inline-block text-xs font-bold text-plum bg-sky/75 px-2.5 py-0.5 rounded-full">Day 2</span>
+							<h4 class="font-serif text-xl font-bold text-plum">Geared Actuator Module</h4>
+							<p class="text-sm text-ink-body leading-relaxed">
+								NEMA-17 2.5 : 1 involute spur gear drive (16T/40T, m=1.5, C=42 mm) on a mitered 20&times;20&times;2 steel weldment with MISUMI 2020 T-slot rails, 608ZZ bearing race isolation, backside compression-loaded inserts, and a split-collar clamping hub.
+							</p>
+						</div>
+					</article>
+
+					<!-- Day 3 -->
+					<article class="rounded-card bg-white border border-line overflow-hidden flex flex-col shadow-soft">
+						<div class="bg-[#262b36] relative">
+							<img src="/static/img/workshops/habib-cad-2026/day3-arm.png" alt="SolidCraft CAD model of the Day 3 parallelogram robotic arm and geared gripper" loading="lazy" class="w-full aspect-[16/10] object-cover">
+							<span class="absolute bottom-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-white/95 text-plum text-[11px] font-bold shadow">CAD model</span>
+						</div>
+						<div class="p-6 space-y-2.5 flex-grow">
+							<span class="inline-block text-xs font-bold text-plum bg-lilac/70 px-2.5 py-0.5 rounded-full">Day 3</span>
+							<h4 class="font-serif text-xl font-bold text-plum">Parallelogram Arm &amp; Gripper</h4>
+							<p class="text-sm text-ink-body leading-relaxed">
+								Zero-modeling assembly lab from a 19-part .STEP kit exploring all 7 joint types and 4 motion links (gear, rack &amp; pinion, screw, cam), a closed 4-bar loop (80 mm lift, 0&deg; wrist tilt), 1:1 geared gripper, COM checks, and ISO A3 release drawings.
+							</p>
+						</div>
+					</article>
 				</div>
 			</div>
 
-			<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-6">
-				<div class="space-y-2.5">
-					<span class="inline-block text-xs font-bold text-plum bg-sage/65 px-2.5 py-0.5 rounded-full">4 weeks</span>
-					<h2 class="font-serif text-xl font-bold text-plum">CAD for 3D Printing</h2>
-					<p class="text-sm text-ink-body leading-relaxed">Learn Tinkercad and Fusion 360 to design enclosures, snap fits, and threads that print cleanly.</p>
-					<p class="text-xs text-ink-muted pt-1">2 evenings a week.</p>
+			<!-- Outcomes & open-source proof -->
+			<div class="rounded-block bg-lavender/45 border border-line/70 p-7 sm:p-10 space-y-8">
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+					<div class="space-y-4">
+						<h3 class="font-serif text-2xl font-bold text-plum">Core outcomes &amp; design habits</h3>
+						<p class="text-sm text-plum leading-relaxed">
+							Rather than memorizing toolbar icons, students practiced five engineering habits they can carry straight into FYPs, robotics teams, and products:
+						</p>
+						<ul class="space-y-2 text-sm text-plum">
+							<li class="flex items-start gap-2.5">
+								<span class="mt-2 w-1.5 h-1.5 rounded-full bg-purple shrink-0"></span>
+								<span>Never model off-the-shelf hardware &mdash; import verified .STEP files first.</span>
+							</li>
+							<li class="flex items-start gap-2.5">
+								<span class="mt-2 w-1.5 h-1.5 rounded-full bg-purple shrink-0"></span>
+								<span>Use exact constraint (hole-and-slot) so parts fit without fighting tolerances.</span>
+							</li>
+							<li class="flex items-start gap-2.5">
+								<span class="mt-2 w-1.5 h-1.5 rounded-full bg-purple shrink-0"></span>
+								<span>Screws clamp; geometry locates.</span>
+							</li>
+							<li class="flex items-start gap-2.5">
+								<span class="mt-2 w-1.5 h-1.5 rounded-full bg-purple shrink-0"></span>
+								<span>Isolate bearing inner and outer races so shafts spin freely.</span>
+							</li>
+							<li class="flex items-start gap-2.5">
+								<span class="mt-2 w-1.5 h-1.5 rounded-full bg-purple shrink-0"></span>
+								<span>Load brass heat-set inserts in compression, never straight pull-out.</span>
+							</li>
+						</ul>
+					</div>
+
+					<div class="space-y-4">
+						<h3 class="font-serif text-2xl font-bold text-plum">Open-sourced for everyone</h3>
+						<p class="text-sm text-plum leading-relaxed">
+							All workshop materials are published openly on GitHub so any student, lab, or university society in Karachi and beyond can run or adapt the curriculum:
+						</p>
+						<ul class="space-y-2 text-sm text-plum">
+							<li class="flex items-start gap-2.5">
+								<span class="mt-2 w-1.5 h-1.5 rounded-full bg-purple shrink-0"></span>
+								<span>Interactive HTML slide decks and Markdown/PDF build guides for Days 1&ndash;3</span>
+							</li>
+							<li class="flex items-start gap-2.5">
+								<span class="mt-2 w-1.5 h-1.5 rounded-full bg-purple shrink-0"></span>
+								<span>Verified SolidCraft (<span class="font-semibold">.sc</span>) and <span class="font-semibold">.step</span> models, plus the 19-part Day 3 Assembly Kit</span>
+							</li>
+							<li class="flex items-start gap-2.5">
+								<span class="mt-2 w-1.5 h-1.5 rounded-full bg-purple shrink-0"></span>
+								<span>SEPM engineering verification reports and 1080p timeline tutorial videos</span>
+							</li>
+							<li class="flex items-start gap-2.5">
+								<span class="mt-2 w-1.5 h-1.5 rounded-full bg-purple shrink-0"></span>
+								<span>Shop-ready ISO A3 vector PDF drawing pack and CSV BOM (<span class="font-semibold">Release_v1.0/</span>)</span>
+							</li>
+						</ul>
+						<div class="pt-2">
+							<a
+								href="https://github.com/BasilSaeedBari/jiddat-workshops"
+								target="_blank"
+								rel="noopener noreferrer"
+								class="link-ask text-sm"
+							>
+								<span>github.com/BasilSaeedBari/jiddat-workshops</span>
+								<span aria-hidden="true">&rarr;</span>
+							</a>
+						</div>
+					</div>
 				</div>
-				<div class="pt-4 border-t border-line space-y-3">
-					<div class="font-serif text-2xl font-bold text-plum">Rs 16,500</div>
-					<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27d%20like%20to%20ask%20about%20the%20CAD%20for%203D%20Printing%20course." target="_blank" rel="noopener noreferrer" class="btn-whatsapp w-full text-xs py-2.5">
-						Ask on WhatsApp
-					</a>
-				</div>
+
+				<p class="pt-5 border-t border-plum/15 text-xs text-plum/85 leading-relaxed">
+					Built with open-source tools and shared catalogs:
+					<a href="https://solidcraft.io" target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-plum/30 underline-offset-2 hover:decoration-plum">SolidCraft</a>,
+					<a href="https://github.com/TechSquidTV/SolidCraft-Plugins" target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-plum/30 underline-offset-2 hover:decoration-plum">techsquid-extrusions</a>,
+					<a href="https://grabcad.com/library" target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-plum/30 underline-offset-2 hover:decoration-plum">GrabCAD</a>, and
+					<a href="https://www.mcmaster.com/cad-models/" target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-plum/30 underline-offset-2 hover:decoration-plum">McMaster-Carr</a>.
+					Co-taught by Basil Saeed Bari (Jiddat3D) and
+					<a href="https://www.linkedin.com/in/wajahat14/" target="_blank" rel="noopener noreferrer" class="font-bold underline decoration-plum/30 underline-offset-2 hover:decoration-plum">Wajahat Ahmed</a>.
+				</p>
 			</div>
 
-		</div>
+		</section>
+
+		<!-- Other Workshop Formats -->
+		<section class="space-y-8 pt-6 border-t border-line">
+			<div class="space-y-2 max-w-2xl">
+				<h2 class="font-serif text-h2 font-bold text-plum leading-tight">Other workshop formats</h2>
+				<p class="text-sm sm:text-base text-ink-body leading-relaxed">
+					Run privately for groups, schools, or makers at our workshop or on your campus.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-6">
+					<div class="space-y-2.5">
+						<span class="inline-block text-xs font-bold text-plum bg-pink/60 px-2.5 py-0.5 rounded-full">6 hours</span>
+						<h3 class="font-serif text-xl font-bold text-plum">3D Printing in a Day</h3>
+						<p class="text-sm text-ink-body leading-relaxed">From zero to your first finished print: slicing basics, material choices, calibration, and design tweaks.</p>
+						<p class="text-xs text-ink-muted pt-1">Includes printed object &amp; materials.</p>
+					</div>
+					<div class="pt-4 border-t border-line space-y-3">
+						<div class="font-serif text-2xl font-bold text-plum">Rs 6,500</div>
+						<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27d%20like%20to%20ask%20about%20the%203D%20Printing%20in%20a%20Day%20workshop." target="_blank" rel="noopener noreferrer" class="btn-whatsapp w-full text-xs py-2.5">
+							Ask on WhatsApp
+						</a>
+					</div>
+				</div>
+
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-6">
+					<div class="space-y-2.5">
+						<span class="inline-block text-xs font-bold text-plum bg-sky/70 px-2.5 py-0.5 rounded-full">2 days</span>
+						<h3 class="font-serif text-xl font-bold text-plum">Teachers&rsquo; STEAM Starter</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Helps school teachers run classroom sessions using Tinkercad and troubleshoot common issues.</p>
+						<p class="text-xs text-ink-muted pt-1">Includes 24 lesson plans.</p>
+					</div>
+					<div class="pt-4 border-t border-line space-y-3">
+						<div class="font-serif text-xl font-bold text-plum">Group package</div>
+						<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20we%27d%20like%20to%20ask%20about%20the%20Teachers%20STEAM%20Starter%20workshop." target="_blank" rel="noopener noreferrer" class="btn-whatsapp w-full text-xs py-2.5">
+							Inquire for school
+						</a>
+					</div>
+				</div>
+
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-6">
+					<div class="space-y-2.5">
+						<span class="inline-block text-xs font-bold text-plum bg-lilac/70 px-2.5 py-0.5 rounded-full">2 days</span>
+						<h3 class="font-serif text-xl font-bold text-plum">Start Selling 3D Prints</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Practical economics: pricing per gram, packaging, and finding real customers in Pakistan.</p>
+						<p class="text-xs text-ink-muted pt-1">For makers &amp; small businesses.</p>
+					</div>
+					<div class="pt-4 border-t border-line space-y-3">
+						<div class="font-serif text-2xl font-bold text-plum">Rs 12,000</div>
+						<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27d%20like%20to%20ask%20about%20the%20Start%20Selling%203D%20Prints%20workshop." target="_blank" rel="noopener noreferrer" class="btn-whatsapp w-full text-xs py-2.5">
+							Ask on WhatsApp
+						</a>
+					</div>
+				</div>
+
+				<div class="rounded-card bg-white border border-line p-6 flex flex-col justify-between gap-6">
+					<div class="space-y-2.5">
+						<span class="inline-block text-xs font-bold text-plum bg-sage/65 px-2.5 py-0.5 rounded-full">4 weeks</span>
+						<h3 class="font-serif text-xl font-bold text-plum">CAD for 3D Printing</h3>
+						<p class="text-sm text-ink-body leading-relaxed">Design enclosures, snap fits, and threads that print cleanly &mdash; using open-source CAD tools.</p>
+						<p class="text-xs text-ink-muted pt-1">2 evenings a week.</p>
+					</div>
+					<div class="pt-4 border-t border-line space-y-3">
+						<div class="font-serif text-2xl font-bold text-plum">Rs 16,500</div>
+						<a href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%27d%20like%20to%20ask%20about%20the%20CAD%20for%203D%20Printing%20course." target="_blank" rel="noopener noreferrer" class="btn-whatsapp w-full text-xs py-2.5">
+							Ask on WhatsApp
+						</a>
+					</div>
+				</div>
+
+			</div>
+		</section>
 
 		<!-- Campus Invite -->
 		<div class="rounded-block bg-sage/60 p-7 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
@@ -97,6 +395,42 @@
 			</a>
 		</div>
 
+	</div>
+
+	<!-- Workshop Photo Lightbox -->
+	<div
+		x-show="lightbox !== null"
+		x-cloak
+		x-transition:enter="transition ease-out duration-200"
+		x-transition:enter-start="opacity-0"
+		x-transition:enter-end="opacity-100"
+		x-transition:leave="transition ease-in duration-150"
+		x-transition:leave-start="opacity-100"
+		x-transition:leave-end="opacity-0"
+		@click.self="closePhoto()"
+		class="fixed inset-0 z-[100] bg-plum/65 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+		role="dialog"
+		aria-modal="true"
+		aria-label="Workshop photo preview"
+	>
+		<template x-if="lightbox !== null">
+			<div class="relative w-full max-w-4xl rounded-block bg-ivory border border-line shadow-2xl overflow-hidden my-auto p-4 sm:p-6" @click.stop>
+				<button
+					type="button"
+					@click="closePhoto()"
+					aria-label="Close photo preview"
+					class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white hover:bg-ivory-deep text-plum border border-line flex items-center justify-center text-lg font-bold transition-colors"
+				>&times;</button>
+
+				<div class="relative flex items-center justify-center bg-ivory-deep rounded-[12px] overflow-hidden">
+					<img :src="photos[lightbox].src" :alt="photos[lightbox].alt" class="w-full max-h-[72vh] object-contain">
+					<button type="button" @click="prevPhoto()" aria-label="Previous photo" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-plum shadow flex items-center justify-center font-bold">&larr;</button>
+					<button type="button" @click="nextPhoto()" aria-label="Next photo" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-plum shadow flex items-center justify-center font-bold">&rarr;</button>
+				</div>
+
+				<p class="mt-3 text-sm text-plum text-center leading-relaxed" x-text="photos[lightbox].caption"></p>
+			</div>
+		</template>
 	</div>
 </div>
 {{ end }}
