@@ -1,0 +1,59 @@
+3D Print Rig License 1.1
+SPDX-License-Identifier: LicenseRef-3D-Print-Rig-1.1
+
+Copyright (c) 2026 Psych0h3ad
+
+1. Scope
+
+This license applies to the original code, documentation, and project data
+that Psych0h3ad owns and distributes under these terms (the "Work"). This
+includes the viewer, repository tools, original layouts, and original model
+and configuration data to the extent protected by rights Psych0h3ad holds.
+
+Third-party code, CAD, meshes, designs, trademarks, and other third-party
+material keep their own terms. Separately licensed files keep those terms.
+The MIT notice packaged with the selected surface STEP generator covers the
+three generator files identified in that package. It is not a grant for
+the rest of this version of 3D Print Rig. See docs/THIRD_PARTY_NOTICES.md.
+
+This license does not claim rights in users' own inputs or independent
+creations. It does not revoke earlier grants, including MIT licenses for
+previously distributed versions, or restrict rights that do not require
+permission from the copyright holder.
+
+2. Permission
+
+Subject to section 4, permission is granted free of charge to use,
+copy, modify, merge, publish, distribute, sublicense, and sell copies of
+the Work, including for commercial purposes, and to allow recipients to
+do the same on these terms.
+
+3. AI tools
+
+The same permissions apply to all individuals and organizations, including
+AI providers. You may use the Work with any AI tool or service, including
+for training and evaluation, on the same terms as any other use.
+
+4. Notices
+
+Include this license and the copyright notice in all copies or substantial
+portions of the Work. You may not grant rights to the Work beyond those
+granted here.
+
+5. Permission for earlier versions (2026-12-22)
+
+Effective 2026-12-22, Psych0h3ad also offers all material previously
+released under the 3D Print Rig License 1.0 under this version 1.1.
+You may choose version 1.1 in full for that material, including the
+permissions in section 3. This grant replaces both restrictions in
+section 3 of version 1.0 for those who choose version 1.1.
+
+6. Disclaimer
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE
+WORK.

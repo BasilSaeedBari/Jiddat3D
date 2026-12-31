@@ -1,0 +1,46 @@
+{
+  "schema": "jiddat3d-viewer-manifest/v1",
+  "id": "hypercube-200",
+  "title": "HyperCube 200×200×200",
+  "variant_label": "As-built HyperCube (SolidCraft master assembly, As_Built config)",
+  "variant_note": "Exported from HyperCube_AsBuilt.sc (As_Built configuration, 614 bodies, 0.08 mm chord tolerance) with real hardware materials preserved.",
+  "coord_space": "m-y-up",
+  "coordinate_system": "m, right-handed, +X right, +Y up, +Z front (-Z rear)",
+  "models": [
+    {
+      "id": "hypercube_as_built",
+      "file": "hypercube_as_built.glb.gz",
+      "encoding": "gzip",
+      "bytes": 1983961,
+      "sha256": "e2751da4dd755ad96df766a98247566d065ee8861bdfbb92fde6c0f2e497f403",
+      "decoded_bytes": 8614432,
+      "decoded_sha256": "803847e7241a4be5cff7ee005031b43c5e5edc8aadd1e180a0a7dbe41ff39d10"
+    }
+  ],
+  "default_colors": {
+    "primary": "#3B2350",
+    "accent": "#6B3FA0",
+    "frame": "#2A2D34"
+  },
+  "swatches": {
+    "primary": [
+      { "label": "Plum", "hex": "#3B2350" },
+      { "label": "Charcoal", "hex": "#2E3036" },
+      { "label": "Original Olive", "hex": "#53733D" },
+      { "label": "Sage", "hex": "#6E8B66" },
+      { "label": "Slate Blue", "hex": "#4B6982" }
+    ],
+    "accent": [
+      { "label": "Purple", "hex": "#6B3FA0" },
+      { "label": "Lavender", "hex": "#B9A7E6" },
+      { "label": "Original Cream", "hex": "#ECECE6" },
+      { "label": "Original Pink", "hex": "#E588A8" },
+      { "label": "Forest Green", "hex": "#2F6B4F" },
+      { "label": "Warm Gold", "hex": "#C9A24B" }
+    ],
+    "frame": [
+      { "label": "Black Anodized", "hex": "#2A2D34" },
+      { "label": "Silver Aluminum", "hex": "#B9BEC4" }
+    ]
+  }
+}

@@ -14,9 +14,89 @@
 		<!-- Main Split -->
 		<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
 			<div class="lg:col-span-6 space-y-3">
+				{{ if .Record.has_3d_viewer }}
+				<div id="hc-viewer-root" class="space-y-3">
+					<!-- Click-to-load cover (existing photo; no WebGL startup until clicked) -->
+					<div data-viewer-cover class="relative rounded-card overflow-hidden border border-line shadow-soft bg-ivory group">
+						<img src="{{ .Record.image_main }}" alt="{{ .Record.image_alt }}" class="w-full aspect-[4/3] object-cover">
+						<div class="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-ivory/95 via-ivory/75 to-transparent flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+							<p class="text-xs font-semibold text-plum max-w-xs">Rotate, zoom, and preview printed color options right in your browser.</p>
+							<button
+								type="button"
+								data-viewer-load
+								class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-[9px] bg-plum hover:bg-purple text-white font-bold text-sm shadow-soft whitespace-nowrap transition-colors active:scale-[0.985]"
+							>
+								<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+									<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+									<polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+									<line x1="12" y1="22.08" x2="12" y2="12"/>
+								</svg>
+								<span>Load 3D viewer</span>
+							</button>
+						</div>
+					</div>
+
+					<!-- Interactive viewer shell (hidden until Load 3D viewer is clicked) -->
+					<div data-viewer-shell class="hidden rounded-card overflow-hidden border border-line shadow-soft bg-ivory">
+						<!-- Viewport -->
+						<div data-viewer-stage class="relative w-full aspect-[4/3] min-h-[260px] overflow-hidden bg-ivory">
+							<!-- Loading overlay -->
+							<div data-viewer-overlay class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 bg-ivory/95 text-center z-10">
+								<p data-viewer-status class="text-sm font-bold text-plum">Preparing 3D viewer…</p>
+								<div class="w-48 h-2 rounded-full bg-ivory-deep border border-line overflow-hidden">
+									<div data-viewer-progress-bar class="h-full bg-purple rounded-full transition-all duration-150" style="width: 15%"></div>
+								</div>
+								<p class="text-xs text-ink-muted">Drag to orbit &middot; Scroll or pinch to zoom</p>
+							</div>
+							<!-- Fallback / error state -->
+							<div data-viewer-error class="hidden absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 bg-ivory text-center z-20">
+								<p class="font-serif text-lg font-bold text-plum">3D preview unavailable</p>
+								<p data-viewer-error-text class="text-xs text-ink-body max-w-sm leading-relaxed"></p>
+							</div>
+						</div>
+
+						<!-- Minimal camera controls -->
+						<div class="px-3.5 py-2.5 bg-white border-t border-line flex flex-wrap items-center justify-between gap-2">
+							<div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Camera views">
+								<button type="button" data-camera-preset="iso" aria-pressed="true" class="px-2.5 py-1 rounded-[7px] text-xs font-bold border border-line bg-plum text-white transition-colors">Iso</button>
+								<button type="button" data-camera-preset="front" aria-pressed="false" class="px-2.5 py-1 rounded-[7px] text-xs font-bold border border-line bg-white text-plum hover:border-purple hover:text-purple transition-colors">Front</button>
+								<button type="button" data-camera-preset="top" aria-pressed="false" class="px-2.5 py-1 rounded-[7px] text-xs font-bold border border-line bg-white text-plum hover:border-purple hover:text-purple transition-colors">Top</button>
+								<button type="button" data-camera-preset="reset" aria-pressed="false" class="px-2.5 py-1 rounded-[7px] text-xs font-bold border border-line bg-white text-plum hover:border-purple hover:text-purple transition-colors">Reset</button>
+							</div>
+							<button type="button" data-viewer-fullscreen aria-pressed="false" class="hidden px-2.5 py-1 rounded-[7px] text-xs font-bold border border-line bg-ivory text-plum hover:border-purple hover:text-purple transition-colors">Fullscreen</button>
+						</div>
+
+						<!-- Optional basic color swatches (Primary, Accent, Frame) -->
+						<div data-viewer-swatches class="hidden px-3.5 py-2.5 bg-ivory-deep/60 border-t border-line flex flex-wrap items-center justify-between gap-2">
+							<div data-swatch-groups class="flex flex-wrap items-center gap-x-4 gap-y-2"></div>
+							<button type="button" data-swatch-reset class="text-xs font-bold text-purple hover:text-plum transition-colors">Reset colors</button>
+						</div>
+
+						<!-- Model label -->
+						<div class="px-3.5 py-2 bg-ivory border-t border-line flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+							<span data-viewer-model-note>HyperCube 200×200×200 assembly</span>
+							<span>Drag to orbit &middot; Pinch/scroll to zoom</span>
+						</div>
+					</div>
+
+					<!-- Required attribution -->
+					<p class="text-xs text-ink-muted leading-relaxed">
+						<span class="font-bold text-plum">3D Viewer Credits:</span>
+						Viewer shell adapted from
+						<a href="https://github.com/Psych0h3ad/3d-print-rig" target="_blank" rel="noopener noreferrer" class="text-purple font-semibold hover:underline">3D Print Rig</a>
+						by Psych0h3ad (<a href="/static/viewer/LICENSE_3D_PRINT_RIG.txt" target="_blank" rel="noopener noreferrer" class="hover:text-plum underline">LicenseRef-3D-Print-Rig-1.1</a>)
+						&middot;
+						<a href="/static/viewer/vendor/THREE_LICENSE.txt" target="_blank" rel="noopener noreferrer" class="hover:text-plum underline">Three.js</a> (MIT)
+						&middot;
+						HyperCube original design by Tech2C.
+					</p>
+				</div>
+				<script type="module" src="/static/viewer/viewer.js?v=20"></script>
+				{{ else }}
 				<div class="rounded-card overflow-hidden border border-line shadow-soft {{ if .Record.is_dev }}bg-[#262b36]{{ else }}bg-ivory{{ end }}">
 					<img src="{{ .Record.image_main }}" alt="{{ .Record.image_alt }}" class="w-full aspect-[4/3] object-cover">
 				</div>
+				{{ end }}
 				{{ if .Record.image_second }}
 				<div class="rounded-card overflow-hidden border border-line shadow-soft {{ if .Record.is_dev }}bg-[#262b36]{{ else }}bg-ivory{{ end }}">
 					<img src="{{ .Record.image_second }}" alt="{{ .Record.name }} — alternate view" loading="lazy" class="w-full aspect-[4/3] object-cover">

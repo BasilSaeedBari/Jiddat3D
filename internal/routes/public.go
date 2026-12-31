@@ -93,6 +93,11 @@ func RegisterPublicRoutes(app core.App) {
 		// Serve static assets from ui/static
 		e.Router.GET("/static/{path...}", func(c *core.RequestEvent) error {
 			path := strings.TrimPrefix(c.Request.URL.Path, "/static/")
+			if strings.HasSuffix(strings.ToLower(path), ".mjs") {
+				c.Response.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+			} else if strings.HasSuffix(strings.ToLower(path), ".glb") {
+				c.Response.Header().Set("Content-Type", "model/gltf-binary")
+			}
 			http.ServeFile(c.Response, c.Request, filepath.Join("ui", "static", path))
 			return nil
 		})
@@ -269,7 +274,8 @@ func serveProductDetail(app core.App, c *core.RequestEvent) error {
 			"image_main":   "/static/img/machines/hypercube-200-front.jpg",
 			"image_alt":    "HyperCube 200×200×200 open-frame CoreXY 3D printer",
 			"image_second": "/static/img/machines/hypercube-200-angle.jpg",
-			"image_note":   "Photos cleaned up and background removed from real HyperCube units.",
+			"image_note":    "Photos cleaned up and background removed from real HyperCube units.",
+			"has_3d_viewer": true,
 			"specs": []map[string]string{
 				{"label": "Model", "value": "HyperCube 200×200×200"},
 				{"label": "Build volume", "value": "200 × 200 × 200 mm"},

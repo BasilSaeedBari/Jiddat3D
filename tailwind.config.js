@@ -3,6 +3,7 @@ module.exports = {
   content: [
     "./ui/templates/**/*.html",
     "./ui/static/js/**/*.js",
+    "./ui/static/viewer/**/*.js",
     "./internal/routes/**/*.go"
   ],
   theme: {
