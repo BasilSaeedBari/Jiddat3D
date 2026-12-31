@@ -1,0 +1,154 @@
+{{ define "content" }}
+<div class="bg-ivory py-12 sm:py-16 min-h-screen">
+	<div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+
+		<!-- Breadcrumb -->
+		<nav class="flex flex-wrap items-center gap-2 text-xs font-semibold text-ink-muted" aria-label="Breadcrumb">
+			<a href="/" class="hover:text-purple">Home</a>
+			<span aria-hidden="true">/</span>
+			<a href="/workshops" class="hover:text-purple">Workshops</a>
+			<span aria-hidden="true">/</span>
+			<span class="text-plum">Heuser College CS CRP (2025)</span>
+		</nav>
+
+		<!-- Overview card -->
+		<div class="rounded-block bg-white border border-line p-6 sm:p-10 space-y-6 shadow-soft">
+			<div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+				<span class="text-plum bg-sky/75 px-3 py-1 rounded-full">Heuser College, Karachi</span>
+				<span class="text-plum bg-pink/60 px-3 py-1 rounded-full">Aug 2025 &ndash; Feb 2026</span>
+				<span class="text-plum bg-ivory-deep px-3 py-1 rounded-full">1 batch &times; 60 hrs</span>
+				<span class="text-purple bg-plum-mist px-3 py-1 rounded-full">$0 student software cost</span>
+			</div>
+
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+				<div class="lg:col-span-8 space-y-4">
+					<h1 class="font-serif text-h1 font-bold text-plum leading-[1.06]">
+						Programming &amp; Logical Problem Solving (2025)
+					</h1>
+					<p class="text-base text-ink-body leading-relaxed max-w-2xl">
+						A 60-hour deep vertical software engineering course for AS-Level beginners at Heuser College, Karachi. Starting from first-principles Python grounded in MIT OCW 6.100L, students climbed straight into 60 FPS 2D game engineering in raylib-py, live NASA web APIs, SQLite relational databases, and multi-threaded client-server IRC chat systems.
+					</p>
+					<p class="text-sm font-semibold text-plum">
+						~30 two-hour sessions &middot; Pure Python 3 toolchain &middot; Zero prior experience required
+					</p>
+				</div>
+
+				<div class="lg:col-span-4 flex flex-col gap-3 lg:ml-auto lg:w-64">
+					<a
+						href="/workshops/heuser-cs-crp-2026"
+						class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[9px] bg-plum hover:bg-purple text-white font-bold text-sm transition-colors shadow-soft w-full whitespace-nowrap"
+					>
+						<span>See 2026 evolution &rarr;</span>
+					</a>
+					<a
+						href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20saw%20the%20Heuser%20College%20CS%20CRP%202025%20course.%20We%27d%20like%20to%20ask%20about%20a%20similar%20program."
+						target="_blank"
+						rel="noopener noreferrer"
+						class="btn-whatsapp text-sm px-5 py-2.5 w-full whitespace-nowrap"
+					>
+						Ask about this course
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- 4-Phase Curriculum -->
+		<section class="space-y-6">
+			<div class="space-y-1.5">
+				<h2 class="font-serif text-h2 font-bold text-plum leading-tight">4-phase, 30-session curriculum</h2>
+				<p class="text-sm text-ink-body max-w-2xl">
+					Designed to give a single cohort 60 uninterrupted hours to climb from their first print statement to networked database-backed applications.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+				<article class="rounded-card bg-white border border-line p-6 sm:p-7 space-y-3 shadow-soft">
+					<span class="inline-block text-xs font-bold text-plum bg-pink/60 px-2.5 py-0.5 rounded-full">Phase 1 &middot; Sessions 1&ndash;9 (18 hrs)</span>
+					<h3 class="font-serif text-xl font-bold text-plum">Python Core &amp; Algorithmic Thinking</h3>
+					<p class="text-sm text-ink-body leading-relaxed">
+						Anchored on MIT 6.100L: variables, strings &amp; input, branching, loops, nested loops, floating-point approximation (Newton&rsquo;s method intro), linear vs. bisection search, modular functions, and passing functions as objects.
+					</p>
+				</article>
+
+				<article class="rounded-card bg-white border border-line p-6 sm:p-7 space-y-3 shadow-soft">
+					<span class="inline-block text-xs font-bold text-plum bg-sky/75 px-2.5 py-0.5 rounded-full">Phase 2 &middot; Sessions 10&ndash;21 (24 hrs)</span>
+					<h3 class="font-serif text-xl font-bold text-plum">Real-Time 2D Graphics in raylib-py</h3>
+					<p class="text-sm text-ink-body leading-relaxed">
+						60 FPS game loops, keyboard input, dicts &amp; lists, AABB collisions, 2D tile grids, custom mouse-driven Map Maker with File I/O persistence, sprite animation, frame-rate-independent delta-time, parallax scrolling, and linear interpolation (LERP).
+					</p>
+				</article>
+
+				<article class="rounded-card bg-white border border-line p-6 sm:p-7 space-y-3 shadow-soft">
+					<span class="inline-block text-xs font-bold text-plum bg-lilac/70 px-2.5 py-0.5 rounded-full">Phase 3 &middot; Sessions 22&ndash;25 (8 hrs)</span>
+					<h3 class="font-serif text-xl font-bold text-plum">Web APIs &amp; Relational Databases</h3>
+					<p class="text-sm text-ink-body leading-relaxed">
+						Breaking out of local scripts into global HTTP 1.0 APIs, JSON parsing, fetching live NASA APOD space imagery into Raylib, SQLite CRUD tables, and Model-View database-driven UI architecture.
+					</p>
+				</article>
+
+				<article class="rounded-card bg-white border border-line p-6 sm:p-7 space-y-3 shadow-soft">
+					<span class="inline-block text-xs font-bold text-plum bg-sage/65 px-2.5 py-0.5 rounded-full">Phase 4 &middot; Sessions 26&ndash;30 (10 hrs)</span>
+					<h3 class="font-serif text-xl font-bold text-plum">Concurrency &amp; Client-Server IRC</h3>
+					<p class="text-sm text-ink-body leading-relaxed">
+						Client-server vs. peer architectures, Python threading with SQLite shared state, HTTP polling with Flask, and separating server and client logic into a multi-channel IRC chat system.
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<!-- 6 Signature Projects -->
+		<section class="space-y-6">
+			<h2 class="font-serif text-h2 font-bold text-plum leading-tight">Signature projects built</h2>
+			<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+				<div class="rounded-card bg-white border border-line p-6 space-y-2 shadow-soft">
+					<h3 class="font-serif text-lg font-bold text-plum">Falling Coins &amp; Catch-or-Dodge</h3>
+					<p class="text-sm text-ink-body leading-relaxed">60 FPS arcade games built with Python dictionaries, dynamic entity lists, AABB collision checks, and structured traceback debugging.</p>
+				</div>
+				<div class="rounded-card bg-white border border-line p-6 space-y-2 shadow-soft">
+					<h3 class="font-serif text-lg font-bold text-plum">2D Platformer &amp; Tile Map Maker</h3>
+					<p class="text-sm text-ink-body leading-relaxed">Playable side-view coin maze paired with a mouse-driven GUI level editor that saves and loads custom layouts via File I/O.</p>
+				</div>
+				<div class="rounded-card bg-white border border-line p-6 space-y-2 shadow-soft">
+					<h3 class="font-serif text-lg font-bold text-plum">Parallax Engine &amp; LERP Suite</h3>
+					<p class="text-sm text-ink-body leading-relaxed">Multi-layer scrolling worlds with animated character sprites, delta-time motion, and side-by-side linear interpolation visualizers.</p>
+				</div>
+				<div class="rounded-card bg-white border border-line p-6 space-y-2 shadow-soft">
+					<h3 class="font-serif text-lg font-bold text-plum">NASA APOD Space Explorer</h3>
+					<p class="text-sm text-ink-body leading-relaxed">Live HTTP client fetching NASA Astronomy Picture of the Day metadata and rendering downloaded space photography inside Raylib.</p>
+				</div>
+				<div class="rounded-card bg-white border border-line p-6 space-y-2 shadow-soft">
+					<h3 class="font-serif text-lg font-bold text-plum">SQLite Movie Browser</h3>
+					<p class="text-sm text-ink-body leading-relaxed">Desktop database UI following the Model-View pattern with dynamic live SQL filtering.</p>
+				</div>
+				<div class="rounded-card bg-white border border-line p-6 space-y-2 shadow-soft">
+					<h3 class="font-serif text-lg font-bold text-plum">Multi-Room Flask IRC Chat</h3>
+					<p class="text-sm text-ink-body leading-relaxed">Progression from a 50-line threaded local chat peer to a client-server multi-channel Flask IRC app.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Toolchain & Archival Transparency -->
+		<section class="rounded-block bg-lavender/45 border border-line/70 p-7 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+			<div class="space-y-3">
+				<h2 class="font-serif text-2xl font-bold text-plum">Zero-cost stack</h2>
+				<p class="text-sm text-plum leading-relaxed">
+					Python 3 &middot; Visual Studio Code &middot; raylib-py (pyray) &middot; HTTP 1.0 &amp; requests &middot; NASA APOD Public API &middot; SQLite (sqlite3) &middot; Python threading &middot; Flask.
+				</p>
+			</div>
+			<div class="space-y-3">
+				<h2 class="font-serif text-2xl font-bold text-plum">Archival notes</h2>
+				<p class="text-sm text-plum leading-relaxed">
+					Sessions 1&ndash;26 are verified completed in the master course tracker; Sessions 27&ndash;28 courseware is archived as HTML bundles. Attendance rosters and Sessions 29&ndash;30 files were not stored in the 2025 archive.
+				</p>
+			</div>
+		</section>
+
+		<!-- Bottom navigation -->
+		<div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line">
+			<a href="/workshops" class="btn-outline text-sm px-5 py-2.5">&larr; All workshops &amp; courses</a>
+			<a href="/workshops/heuser-cs-crp-2026" class="link-ask text-sm">See the 2026 cohort &rarr;</a>
+		</div>
+
+	</div>
+</div>
+{{ end }}

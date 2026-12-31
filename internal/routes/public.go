@@ -119,6 +119,9 @@ func RegisterPublicRoutes(app core.App) {
 		e.Router.GET("/printers/{slug}", func(c *core.RequestEvent) error {
 			return serveProductDetail(app, c)
 		})
+		e.Router.GET("/workshops/{slug}", func(c *core.RequestEvent) error {
+			return serveWorkshopDetail(app, c)
+		})
 
 		// Catch-all route for static pages and top-level dynamic pages
 		e.Router.GET("/{path...}", func(c *core.RequestEvent) error {
@@ -317,6 +320,45 @@ func serveProductDetail(app core.App, c *core.RequestEvent) error {
 	htmlOut, err := compiler.RenderTemplate("product_detail.html", data)
 	if err != nil {
 		app.Logger().Error("Template render error for product_detail.html: " + err.Error())
+		return serveNotFound(c, siteMap)
+	}
+	return c.HTML(http.StatusOK, htmlOut)
+}
+
+func serveWorkshopDetail(app core.App, c *core.RequestEvent) error {
+	siteMap := loadSiteMap(app)
+	slug := strings.ToLower(strings.TrimSpace(c.Request.PathValue("slug")))
+
+	var tmplName string
+	var pageTitle string
+	var pageDesc string
+
+	switch slug {
+	case "habib-cad-2026":
+		tmplName = "workshop_habib_cad_2026.html"
+		pageTitle = "Habib University — CAD & Mechanical Design Workshop"
+		pageDesc = "Three-day open-source SolidCraft CAD & Mechanical Design workshop hosted with Takhleeq Office at Habib University, Karachi."
+	case "heuser-cs-crp-2026":
+		tmplName = "workshop_heuser_2026.html"
+		pageTitle = "Heuser College CS CRP (2026) — Programming & Logical Problem Solving"
+		pageDesc = "60-hour dual-cohort computer science and AI-era engineering course for AS-Level students at Heuser College, Karachi."
+	case "heuser-cs-crp-2025":
+		tmplName = "workshop_heuser_2025.html"
+		pageTitle = "Heuser College CS CRP (2025) — Programming & Logical Problem Solving"
+		pageDesc = "60-hour deep vertical Python, raylib-py 2D game dev, NASA APIs, SQLite, and Flask IRC course at Heuser College, Karachi."
+	default:
+		return serveNotFound(c, siteMap)
+	}
+
+	data := compiler.TemplateData{
+		Title:       pageTitle,
+		Description: pageDesc,
+		Site:        siteMap,
+	}
+
+	htmlOut, err := compiler.RenderTemplate(tmplName, data)
+	if err != nil {
+		app.Logger().Error("Template render error for " + tmplName + ": " + err.Error())
 		return serveNotFound(c, siteMap)
 	}
 	return c.HTML(http.StatusOK, htmlOut)

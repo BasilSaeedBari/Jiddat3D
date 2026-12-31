@@ -1,0 +1,355 @@
+{{ define "content" }}
+<div class="bg-ivory py-12 sm:py-16 min-h-screen"
+	x-data="{
+		lightbox: null,
+		shots: [
+			{
+				src: '/static/img/workshops/heuser-cs-crp-2026/portal-hero.jpg',
+				alt: 'Heuser27 Arcade homepage showing 59 students, 256 submissions, and 194 playable games',
+				caption: 'Heuser27 Arcade homepage — 59 students, 256 submissions, and 194 playable games.'
+			},
+			{
+				src: '/static/img/workshops/heuser-cs-crp-2026/portal-gallery.jpg',
+				alt: 'Student gallery grid on Heuser27 Arcade with homework and batch filters',
+				caption: 'Filterable student gallery across Batches A & B and Homeworks 1–11.'
+			},
+			{
+				src: '/static/img/workshops/heuser-cs-crp-2026/portal-student-game.jpg',
+				alt: 'Live playable student game Dewdrop the Sproutling inside Heuser27 Arcade',
+				caption: 'Student submission page running Dewdrop the Sproutling live in the browser.'
+			},
+			{
+				src: '/static/img/workshops/heuser-cs-crp-2026/nn-diagram.png',
+				alt: 'Three-layer neural network diagram from Session 14 showing input weights, hidden ReLU layer, and output sigmoid probability',
+				caption: 'Session 14 lecture visual: intuitive 3-layer neural network used to teach zero-math AI & computer vision.'
+			}
+		],
+		openShot(i) { this.lightbox = i; document.body.style.overflow = 'hidden'; },
+		closeShot() { this.lightbox = null; document.body.style.overflow = ''; },
+		nextShot() { if (this.lightbox !== null) this.lightbox = (this.lightbox + 1) % this.shots.length; },
+		prevShot() { if (this.lightbox !== null) this.lightbox = (this.lightbox - 1 + this.shots.length) % this.shots.length; }
+	}"
+	@keydown.escape.window="closeShot()"
+	@keydown.arrow-right.window="nextShot()"
+	@keydown.arrow-left.window="prevShot()"
+>
+	<div class="max-w-6xl mx-auto px-5 sm:px-8 space-y-12">
+
+		<!-- Breadcrumb -->
+		<nav class="flex flex-wrap items-center gap-2 text-xs font-semibold text-ink-muted" aria-label="Breadcrumb">
+			<a href="/" class="hover:text-purple">Home</a>
+			<span aria-hidden="true">/</span>
+			<a href="/workshops" class="hover:text-purple">Workshops</a>
+			<span aria-hidden="true">/</span>
+			<span class="text-plum">Heuser College CS CRP (2026)</span>
+		</nav>
+
+		<!-- Overview card -->
+		<div class="rounded-block bg-white border border-line p-6 sm:p-10 space-y-6 shadow-soft">
+			<div class="flex flex-wrap items-center gap-2.5 text-xs font-bold">
+				<span class="text-plum bg-lavender/70 px-3 py-1 rounded-full">Heuser College, Karachi</span>
+				<span class="text-plum bg-sky/70 px-3 py-1 rounded-full">Aug&ndash;Dec 2026</span>
+				<span class="text-plum bg-sage/60 px-3 py-1 rounded-full">2 batches &times; 30 hrs</span>
+				<span class="text-purple bg-plum-mist px-3 py-1 rounded-full">$0 student software cost</span>
+			</div>
+
+			<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+				<div class="lg:col-span-8 space-y-4">
+					<h1 class="font-serif text-h1 font-bold text-plum leading-[1.06]">
+						Programming &amp; Logical Problem Solving (2026)
+					</h1>
+					<p class="text-base text-ink-body leading-relaxed max-w-2xl">
+						A 60-hour dual-cohort Computer Science Career Readiness Program (CS CRP) for AS-Level students at Heuser College, Karachi. Designed for complete beginners on low-resource laptops (&ge; 2 GB RAM), taking students from Karachi-grounded problem solving and visual blocks through Pure Python, AI agentic workflows, GitHub Pages, live Render backends, Wokwi ESP32 embedded hardware, client-side browser computer vision, and a civic capstone.
+					</p>
+					<p class="text-sm font-semibold text-plum">
+						60&ndash;68 unique active submitters &middot; 58 verified @heusercollege.edu.pk IDs &middot; 277 HW submissions &middot; Capstone open through June 2027
+					</p>
+				</div>
+
+				<div class="lg:col-span-4 flex flex-col gap-3 lg:ml-auto lg:w-64">
+					<a
+						href="https://heuser27.basilsaeedbari.com/"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[9px] bg-plum hover:bg-purple text-white font-bold text-sm transition-colors shadow-soft w-full whitespace-nowrap"
+					>
+						<span>Visit student portal &#8599;</span>
+					</a>
+					<a
+						href="https://wa.me/923001318112?text=Hi%20Jiddat3D%2C%20I%20saw%20the%20Heuser%20College%20CS%20CRP%202026%20course.%20We%27d%20like%20to%20discuss%20a%20similar%20program."
+						target="_blank"
+						rel="noopener noreferrer"
+						class="btn-whatsapp text-sm px-5 py-2.5 w-full whitespace-nowrap"
+					>
+						Ask about this course
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- Student Showcase Portal (Heuser27 Arcade) -->
+		<section class="space-y-6">
+			<div class="rounded-block bg-lavender/45 border border-line/70 p-7 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+				<div class="space-y-2.5 max-w-2xl">
+					<span class="inline-block text-xs font-bold text-plum bg-white/80 px-3 py-1 rounded-full">Live Student Showcase</span>
+					<h2 class="font-serif text-2xl sm:text-3xl font-bold text-plum leading-tight">
+						Heuser27 Arcade &mdash; Play what they built
+					</h2>
+					<p class="text-sm sm:text-base text-plum leading-relaxed">
+						<strong>59 students &middot; 256 submissions &middot; 194 playable games</strong> &mdash; browse, filter by homework or batch, and play student-built web games, apps, and circuits right in the browser at heuser27.basilsaeedbari.com.
+					</p>
+				</div>
+				<a
+					href="https://heuser27.basilsaeedbari.com/"
+					target="_blank"
+					rel="noopener noreferrer"
+					class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-[9px] bg-plum hover:bg-purple text-white font-bold text-sm transition-colors shadow-soft whitespace-nowrap shrink-0"
+				>
+					<span>Open Heuser27 Arcade &#8599;</span>
+				</a>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+				<button type="button" @click="openShot(0)" class="collage-card text-left w-full group focus:outline-none">
+					<div class="rounded-[10px] p-2 bg-lavender/65 overflow-hidden">
+						<img src="/static/img/workshops/heuser-cs-crp-2026/portal-hero.jpg" alt="Heuser27 Arcade homepage" loading="lazy" class="w-full aspect-[16/10] object-cover object-top rounded-[7px] group-hover:scale-[1.02] transition-transform duration-300">
+					</div>
+					<p class="mt-2 px-1 text-xs italic text-ink-body leading-snug">Heuser27 Arcade hero &amp; live stats.</p>
+				</button>
+
+				<button type="button" @click="openShot(1)" class="collage-card text-left w-full group focus:outline-none">
+					<div class="rounded-[10px] p-2 bg-sky/70 overflow-hidden">
+						<img src="/static/img/workshops/heuser-cs-crp-2026/portal-gallery.jpg" alt="Heuser27 Arcade student gallery" loading="lazy" class="w-full aspect-[16/10] object-cover object-top rounded-[7px] group-hover:scale-[1.02] transition-transform duration-300">
+					</div>
+					<p class="mt-2 px-1 text-xs italic text-ink-body leading-snug">Filterable student gallery (HW 1&ndash;11).</p>
+				</button>
+
+				<button type="button" @click="openShot(2)" class="collage-card text-left w-full group focus:outline-none">
+					<div class="rounded-[10px] p-2 bg-pink/65 overflow-hidden">
+						<img src="/static/img/workshops/heuser-cs-crp-2026/portal-student-game.jpg" alt="Playable student game inside Heuser27 Arcade" loading="lazy" class="w-full aspect-[16/10] object-cover object-top rounded-[7px] group-hover:scale-[1.02] transition-transform duration-300">
+					</div>
+					<p class="mt-2 px-1 text-xs italic text-ink-body leading-snug">Live playable student web game.</p>
+				</button>
+
+				<button type="button" @click="openShot(3)" class="collage-card text-left w-full group focus:outline-none">
+					<div class="rounded-[10px] p-2 bg-sage/55 overflow-hidden">
+						<img src="/static/img/workshops/heuser-cs-crp-2026/nn-diagram.png" alt="Session 14 three-layer neural network diagram" loading="lazy" class="w-full aspect-[16/10] object-contain bg-white rounded-[7px] group-hover:scale-[1.02] transition-transform duration-300">
+					</div>
+					<p class="mt-2 px-1 text-xs italic text-ink-body leading-snug">Session 14 neural network diagram.</p>
+				</button>
+			</div>
+		</section>
+
+		<!-- 5-Phase Curriculum -->
+		<section class="space-y-6">
+			<div class="space-y-1.5">
+				<h2 class="font-serif text-h2 font-bold text-plum leading-tight">Course structure (5 phases)</h2>
+				<p class="text-sm text-ink-body max-w-2xl">
+					14 core two-hour sessions delivered across two batches, plus capstone launch and final showcase.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+				<article class="rounded-card bg-white border border-line p-6 space-y-2.5 shadow-soft">
+					<span class="inline-block text-xs font-bold text-plum bg-pink/60 px-2.5 py-0.5 rounded-full">Phase 1 &middot; S1&ndash;S6 (12 hrs)</span>
+					<h3 class="font-serif text-xl font-bold text-plum">Thinking &amp; Visual Blocks</h3>
+					<p class="text-sm text-ink-body leading-relaxed">
+						Unplugged computational thinking grounded in Karachi&rsquo;s everyday water-tank problem (Khuwari), MakeCode Arcade sprites, states, events, interactive storytelling, and a deliberate pivot into Pure Python.
+					</p>
+				</article>
+
+				<article class="rounded-card bg-white border border-line p-6 space-y-2.5 shadow-soft">
+					<span class="inline-block text-xs font-bold text-plum bg-sky/75 px-2.5 py-0.5 rounded-full">Phase 2 &middot; S7&ndash;S9 (6 hrs)</span>
+					<h3 class="font-serif text-xl font-bold text-plum">Pure Python, Graphics &amp; OOP</h3>
+					<p class="text-sm text-ink-body leading-relaxed">
+						Thonny IDE, functions, loops, package managers (pip), 60 FPS raylib-py Pong graphics, lists, dictionaries, classes, and OOP inheritance.
+					</p>
+				</article>
+
+				<article class="rounded-card bg-white border border-line p-6 space-y-2.5 shadow-soft">
+					<span class="inline-block text-xs font-bold text-plum bg-lilac/70 px-2.5 py-0.5 rounded-full">Phase 3 &middot; S10&ndash;S11 (4 hrs)</span>
+					<h3 class="font-serif text-xl font-bold text-plum">AI Agents &amp; Version Control</h3>
+					<p class="text-sm text-ink-body leading-relaxed">
+						Tokens, context windows, and 5-stage Architect/Builder workflows where students own and debug every line, followed by Git, GitHub Desktop, and live GitHub Pages deployment.
+					</p>
+				</article>
+
+				<article class="rounded-card bg-white border border-line p-6 space-y-2.5 shadow-soft">
+					<span class="inline-block text-xs font-bold text-plum bg-sage/65 px-2.5 py-0.5 rounded-full">Phase 4 &middot; S12&ndash;S14 (6 hrs)</span>
+					<h3 class="font-serif text-xl font-bold text-plum">Backend, ESP32 &amp; Browser CV</h3>
+					<p class="text-sm text-ink-body leading-relaxed">
+						Python stdlib web servers on Render (HTTP GET/POST, JSON, SQLite with injection protection), Wokwi ESP32 circuits across 10 hardware protocols, and &lt;50 MB private client-side computer vision.
+					</p>
+				</article>
+
+				<article class="rounded-card bg-white border border-line p-6 space-y-2.5 shadow-soft md:col-span-2 lg:col-span-2">
+					<span class="inline-block text-xs font-bold text-plum bg-lavender/75 px-2.5 py-0.5 rounded-full">Phase 5 &middot; S15&ndash;S16 (Capstone)</span>
+					<h3 class="font-serif text-xl font-bold text-plum">Build Something That Matters</h3>
+					<p class="text-sm text-ink-body leading-relaxed">
+						Open-stack final project backed by 200 Pakistan civic problem prompts across 10 domains (water, waste, climate, agriculture, energy, mobility, health, education, labor, civic governance). Four non-negotiable rules: public GitHub repo + README, live deployed website, transparent AI assistance with student ownership, and a real-world problem.
+					</p>
+				</article>
+			</div>
+		</section>
+
+		<!-- Cumulative Single-Repo Portfolio Journey -->
+		<section class="rounded-block bg-white border border-line p-7 sm:p-10 space-y-6 shadow-soft">
+			<div class="space-y-1.5">
+				<h2 class="font-serif text-2xl font-bold text-plum">One evolving repository (HW 6 &rarr; HW 12)</h2>
+				<p class="text-sm text-ink-body">Starting at HW 6, students grow one persistent public GitHub repo and live URL through seven connected milestones:</p>
+			</div>
+
+			<div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-center">
+				<div class="rounded-card bg-pink/40 p-3.5 space-y-1">
+					<span class="block text-xs font-bold text-purple">HW 6</span>
+					<span class="block text-xs font-semibold text-plum leading-snug">3-File Agentic Browser Game</span>
+				</div>
+				<div class="rounded-card bg-sky/45 p-3.5 space-y-1">
+					<span class="block text-xs font-bold text-purple">HW 7</span>
+					<span class="block text-xs font-semibold text-plum leading-snug">Live GitHub Pages Deploy</span>
+				</div>
+				<div class="rounded-card bg-lilac/45 p-3.5 space-y-1">
+					<span class="block text-xs font-bold text-purple">HW 8</span>
+					<span class="block text-xs font-semibold text-plum leading-snug">Personal Portfolio Site</span>
+				</div>
+				<div class="rounded-card bg-sage/45 p-3.5 space-y-1">
+					<span class="block text-xs font-bold text-purple">HW 9</span>
+					<span class="block text-xs font-semibold text-plum leading-snug">Python Server on Render</span>
+				</div>
+				<div class="rounded-card bg-lavender/45 p-3.5 space-y-1">
+					<span class="block text-xs font-bold text-purple">HW 10</span>
+					<span class="block text-xs font-semibold text-plum leading-snug">Wokwi ESP32 on /embedded</span>
+				</div>
+				<div class="rounded-card bg-pink/40 p-3.5 space-y-1">
+					<span class="block text-xs font-bold text-purple">HW 11</span>
+					<span class="block text-xs font-semibold text-plum leading-snug">Browser CV (&lt;50 MB)</span>
+				</div>
+				<div class="rounded-card bg-sage/65 p-3.5 space-y-1 col-span-2 sm:col-span-1">
+					<span class="block text-xs font-bold text-plum">HW 12</span>
+					<span class="block text-xs font-semibold text-plum leading-snug">Civic Capstone (200 Ideas)</span>
+				</div>
+			</div>
+		</section>
+
+		<!-- Verified Student Analytics -->
+		<section class="space-y-6">
+			<div class="space-y-1.5">
+				<h2 class="font-serif text-h2 font-bold text-plum leading-tight">Verified student reach &amp; feedback</h2>
+				<p class="text-sm text-ink-body max-w-2xl">
+					All analytics are strictly anonymized and aggregated across 277 archived submissions in 11 Google Forms (Batches 1 &amp; 2). No student names, emails, or IDs are published.
+				</p>
+			</div>
+
+			<div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+				<!-- Satisfaction Bars -->
+				<div class="rounded-block bg-white border border-line p-6 sm:p-8 space-y-4 shadow-soft">
+					<h3 class="font-serif text-xl font-bold text-plum">Student satisfaction by module</h3>
+					<div class="space-y-3 text-sm">
+						<div class="space-y-1">
+							<div class="flex justify-between text-xs font-semibold text-plum"><span>HW 11 &middot; Browser Computer Vision (n=6)</span><span>100%</span></div>
+							<div class="h-2.5 rounded-full bg-ivory-deep overflow-hidden"><div class="h-full rounded-full bg-whatsapp" style="width: 100%"></div></div>
+						</div>
+						<div class="space-y-1">
+							<div class="flex justify-between text-xs font-semibold text-plum"><span>HW 8 &middot; Personal Portfolio (n=29)</span><span>89.7%</span></div>
+							<div class="h-2.5 rounded-full bg-ivory-deep overflow-hidden"><div class="h-full rounded-full bg-purple" style="width: 89.7%"></div></div>
+						</div>
+						<div class="space-y-1">
+							<div class="flex justify-between text-xs font-semibold text-plum"><span>HW 1 &middot; S1&ndash;S2 Intro (n=53)</span><span>86.8%</span></div>
+							<div class="h-2.5 rounded-full bg-ivory-deep overflow-hidden"><div class="h-full rounded-full bg-purple" style="width: 86.8%"></div></div>
+						</div>
+						<div class="space-y-1">
+							<div class="flex justify-between text-xs font-semibold text-plum"><span>HW 7 &middot; Git &amp; GitHub Pages (n=37)</span><span>81.1%</span></div>
+							<div class="h-2.5 rounded-full bg-ivory-deep overflow-hidden"><div class="h-full rounded-full bg-purple" style="width: 81.1%"></div></div>
+						</div>
+						<div class="space-y-1">
+							<div class="flex justify-between text-xs font-semibold text-plum"><span>HW 9 &middot; Render Python Backend (n=19)</span><span>78.9%</span></div>
+							<div class="h-2.5 rounded-full bg-ivory-deep overflow-hidden"><div class="h-full rounded-full bg-purple" style="width: 78.9%"></div></div>
+						</div>
+						<div class="space-y-1">
+							<div class="flex justify-between text-xs font-semibold text-plum"><span>HW 6 &middot; S10 AI Agents (n=32)</span><span>71.9%</span></div>
+							<div class="h-2.5 rounded-full bg-ivory-deep overflow-hidden"><div class="h-full rounded-full bg-purple" style="width: 71.9%"></div></div>
+						</div>
+					</div>
+				</div>
+
+				<!-- Track Preference + Persistence -->
+				<div class="rounded-block bg-white border border-line p-6 sm:p-8 space-y-5 shadow-soft flex flex-col justify-between">
+					<div class="space-y-4">
+						<h3 class="font-serif text-xl font-bold text-plum">CS field preference poll (HW 10, n=16)</h3>
+						<div class="space-y-3 text-sm">
+							<div class="space-y-1">
+								<div class="flex justify-between text-xs font-semibold text-plum"><span>Front-End Web</span><span>25.0% (4)</span></div>
+								<div class="h-2.5 rounded-full bg-ivory-deep overflow-hidden"><div class="h-full rounded-full bg-sage" style="width: 25%"></div></div>
+							</div>
+							<div class="space-y-1">
+								<div class="flex justify-between text-xs font-semibold text-plum"><span>Embedded / IoT</span><span>25.0% (4)</span></div>
+								<div class="h-2.5 rounded-full bg-ivory-deep overflow-hidden"><div class="h-full rounded-full bg-sage" style="width: 25%"></div></div>
+							</div>
+							<div class="space-y-1">
+								<div class="flex justify-between text-xs font-semibold text-plum"><span>Game Development</span><span>25.0% (4)</span></div>
+								<div class="h-2.5 rounded-full bg-ivory-deep overflow-hidden"><div class="h-full rounded-full bg-sage" style="width: 25%"></div></div>
+							</div>
+							<div class="space-y-1">
+								<div class="flex justify-between text-xs font-semibold text-plum"><span>Back-End Web</span><span>12.5% (2)</span></div>
+								<div class="h-2.5 rounded-full bg-ivory-deep overflow-hidden"><div class="h-full rounded-full bg-sky" style="width: 12.5%"></div></div>
+							</div>
+							<div class="space-y-1">
+								<div class="flex justify-between text-xs font-semibold text-plum"><span>Full-Stack Web / Undecided</span><span>6.3% each (1+1)</span></div>
+								<div class="h-2.5 rounded-full bg-ivory-deep overflow-hidden"><div class="h-full rounded-full bg-lavender" style="width: 12.5%"></div></div>
+							</div>
+						</div>
+					</div>
+
+					<p class="pt-4 border-t border-line text-xs text-ink-body leading-relaxed">
+						<strong class="text-plum">Persistence tiers (10 active HWs):</strong> 15 high-mastery students submitted 8&ndash;10 HWs, 13 steady mid-tier students submitted 4&ndash;7, and 40 clusters participated in 1&ndash;3 early modules. After HW 5 hit free AI token limits (6 submissions), Session 10 redesigned workflows around token economics and HW 6 rebounded <strong>5.3&times; to 32 submissions</strong>.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Toolchain -->
+		<section class="rounded-block bg-sage/45 p-7 sm:p-10 space-y-4">
+			<h2 class="font-serif text-2xl font-bold text-plum">Zero-cost student stack</h2>
+			<p class="text-sm sm:text-base text-plum leading-relaxed max-w-3xl">
+				MakeCode Arcade (web &amp; offline) &middot; Thonny IDE &amp; Python 3 &middot; raylib-py &middot; AI coding agents (Antigravity, Claude Code, Codex, Cursor, Gemini, Qwen) &middot; Git, GitHub Desktop &amp; GitHub Pages &middot; Render cloud backends (http.server, sqlite3, urllib) &middot; Wokwi ESP32 simulator &middot; Teachable Machine, TensorFlow.js, ONNX &amp; MediaPipe.
+			</p>
+		</section>
+
+		<!-- Bottom navigation -->
+		<div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-line">
+			<a href="/workshops" class="btn-outline text-sm px-5 py-2.5">&larr; All workshops &amp; courses</a>
+			<a href="/workshops/heuser-cs-crp-2025" class="link-ask text-sm">Compare with the 2025 cohort &rarr;</a>
+		</div>
+
+	</div>
+
+	<!-- Screenshot Lightbox -->
+	<div
+		x-show="lightbox !== null"
+		x-cloak
+		x-transition:enter="transition ease-out duration-200"
+		x-transition:enter-start="opacity-0"
+		x-transition:enter-end="opacity-100"
+		x-transition:leave="transition ease-in duration-150"
+		x-transition:leave-start="opacity-100"
+		x-transition:leave-end="opacity-0"
+		@click.self="closeShot()"
+		class="fixed inset-0 z-[100] bg-plum/65 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+		role="dialog"
+		aria-modal="true"
+		aria-label="Course screenshot preview"
+	>
+		<template x-if="lightbox !== null">
+			<div class="relative w-full max-w-4xl rounded-block bg-ivory border border-line shadow-2xl overflow-hidden my-auto p-4 sm:p-6" @click.stop>
+				<button type="button" @click="closeShot()" aria-label="Close preview" class="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white hover:bg-ivory-deep text-plum border border-line flex items-center justify-center text-lg font-bold transition-colors">&times;</button>
+				<div class="relative flex items-center justify-center bg-ivory-deep rounded-[12px] overflow-hidden">
+					<img :src="shots[lightbox].src" :alt="shots[lightbox].alt" class="w-full max-h-[72vh] object-contain">
+					<button type="button" @click="prevShot()" aria-label="Previous screenshot" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-plum shadow flex items-center justify-center font-bold">&larr;</button>
+					<button type="button" @click="nextShot()" aria-label="Next screenshot" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-plum shadow flex items-center justify-center font-bold">&rarr;</button>
+				</div>
+				<p class="mt-3 text-sm text-plum text-center leading-relaxed" x-text="shots[lightbox].caption"></p>
+			</div>
+		</template>
+	</div>
+</div>
+{{ end }}
