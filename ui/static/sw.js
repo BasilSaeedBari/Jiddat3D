@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jiddat3d-cache-v21';
+const CACHE_NAME = 'jiddat3d-cache-v22';
 
 const STATIC_ASSETS = [
 	'/static/css/output.css?v=20',

@@ -18,7 +18,7 @@ import { loadModel } from './model-loader.js';
 import { setResponsiveAspect, settleCameraPose, frameResponsiveView } from './responsive-camera.mjs';
 import { createAppearanceController } from './appearance.js?v=20';
 
-const MANIFEST_URL = '/static/models/hypercube/manifest.json?v=20';
+const MANIFEST_URL = '/static/models/hypercube/manifest.json?v=22';
 const BG_COLOR = 0xfbf7f0; // Jiddat3D Ivory
 
 const mount = document.getElementById('hc-viewer-root');

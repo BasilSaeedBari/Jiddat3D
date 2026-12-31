@@ -3,7 +3,7 @@
   "id": "hypercube-200",
   "title": "HyperCube 200×200×200",
   "variant_label": "As-built HyperCube (SolidCraft master assembly, As_Built config)",
-  "variant_note": "Exported from HyperCube_AsBuilt.sc (As_Built configuration, 614 bodies, 0.08 mm chord tolerance) with real hardware materials preserved.",
+  "variant_note": "Exported from HyperCube_AsBuilt.sc (As_Built configuration, 620 bodies incl. full E3D V6 hotend, 0.08 mm chord tolerance) with real hardware materials preserved.",
   "coord_space": "m-y-up",
   "coordinate_system": "m, right-handed, +X right, +Y up, +Z front (-Z rear)",
   "models": [
@@ -11,10 +11,10 @@
       "id": "hypercube_as_built",
       "file": "hypercube_as_built.glb.gz",
       "encoding": "gzip",
-      "bytes": 1983961,
-      "sha256": "e2751da4dd755ad96df766a98247566d065ee8861bdfbb92fde6c0f2e497f403",
-      "decoded_bytes": 8614432,
-      "decoded_sha256": "803847e7241a4be5cff7ee005031b43c5e5edc8aadd1e180a0a7dbe41ff39d10"
+      "bytes": 2136804,
+      "sha256": "759eef8da55376a392f1efbe1f485123c75085617ead6bec7f4b10d9fb079729",
+      "decoded_bytes": 9068380,
+      "decoded_sha256": "fb64ab8819f92535aa3bb4d7a41f5cfa3daa34f10ce99b1122563679e6afc66b"
     }
   ],
   "default_colors": {
